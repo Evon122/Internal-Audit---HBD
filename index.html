@@ -1593,7 +1593,8 @@ body.pc #menu-btn{display:none}
 .acc-pic{width:34px;height:34px;border-radius:50%;background:#dbe7f5;color:#1d4f86;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
 
 /* PC: full screen */
-body.pc #set-modal,body.pc #admin-modal,body.pc #inbox-modal,body.pc #dr-modal{left:248px!important}
+body.pc .modal-bg{left:248px!important}
+body.pc #tour{left:248px}
 body.pc #set-modal .sp-wrap,body.pc #admin-modal .sp-wrap,body.pc #dr-modal .sp-wrap{max-width:980px;padding:0 32px}
 #fs-btn{display:none}body.pc #fs-btn{display:flex}
 #dr-modal{padding:0!important;display:block!important;background:var(--s-bg)!important;backdrop-filter:none!important;z-index:250!important;overflow:auto}
@@ -5370,7 +5371,7 @@ function setPendingBadge(n) {
   var g = document.getElementById('menu-btn'); if (!g) return;
   ['mn-pend', 'mn-pend2'].forEach(function (id) { var mp = document.getElementById(id); if (mp) { mp.hidden = !(n > 0); mp.textContent = n; } });
   g.classList.toggle('has-pend', n > 0); g.setAttribute('data-n', n > 0 ? n : '');
-  if (n > 0 && lsGet('hird_pendseen', 0) !== n) { lsSet('hird_pendseen', n); toast(n + ' new user request' + (n > 1 ? 's' : '') + ' waiting. Open ⋮ → Users & approvals.', 'ok'); }
+  if (n > 0 && lsGet('hird_pendseen', 0) !== n) { lsSet('hird_pendseen', n); toast(n + ' new user request' + (n > 1 ? 's' : '') + ' waiting. Open Settings to approve.', 'ok'); }
 }
 function syncAccountUi() {
   var u = userInfo(), adm = isAdmin() && cloudOn();
@@ -5603,7 +5604,7 @@ function buildSettings() {
   grp('HELP'); put(rowBy('System check'));
   grp('ADMIN', 'sp-admin-g'); put(rowBy('Cloud sync')); put(document.getElementById('users-sec'));
   var b = document.createElement('div');
-  b.innerHTML = '<button class="sp-btn" id="sp-out" onclick="spOut()">Log out</button><p class="sp-ver" id="sp-ver" onclick="spVer()">Audit Management · version 29</p>';
+  b.innerHTML = '<button class="sp-btn" id="sp-out" onclick="spOut()">Log out</button><p class="sp-ver" id="sp-ver" onclick="spVer()">Audit Management · version 31</p>';
   wrap.appendChild(b);
   // anything left (safety) goes at the end
   [].slice.call(body.children).forEach(function (n) { if (n !== wrap) wrap.insertBefore(n, b); });
@@ -7139,6 +7140,87 @@ function initV29() {
   paintOverdue(); overdueToast(); flushSnaps();
 }
 initV29();
+
+// ═══ v30: side menu / bottom bar work from any open page (no need to press Back first) ═══
+function closeAllPages() {
+  try { closeMenu(); } catch (e) {}
+  try { closeTour(); } catch (e) {}
+  [].forEach.call(document.querySelectorAll('.modal-bg'), function (m) { if (!m.classList.contains('hidden') && m.id) closeM(m.id); });
+  try { if (typeof closeExp === 'function') closeExp(); } catch (e) {}
+}
+function initV30() {
+  ['.side', '.bnav'].forEach(function (sel) {
+    var bar = document.querySelector(sel); if (!bar) return;
+    bar.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b || b.id === 'sd-out') return;
+      closeAllPages();
+      if (sel === '.side' && b.classList.contains('sn')) {
+        [].forEach.call(bar.querySelectorAll('.sn'), function (x) { x.classList.remove('on'); });
+        b.classList.add('on');
+      }
+    }, true);
+  });
+}
+initV30();
+
+// ═══ v31: one place — Admin panel is now inside Settings (admin sees an ADMIN part at the top) ═══
+function mergeAdminIntoSettings() {
+  var wrap = document.querySelector('#set-modal .sp-wrap'), src = document.querySelector('#admin-modal .sp-wrap');
+  if (!wrap || !src) return null;
+  var box = document.getElementById('adm-in-set');
+  if (!box) {
+    box = document.createElement('div'); box.id = 'adm-in-set';
+    box.innerHTML = '<div class="adm-ttl"><span>&#128737;</span><b>Admin</b><small>Only you see this part</small></div>';
+    [].slice.call(src.children).forEach(function (ch) {
+      if (ch.classList.contains('sp-top') || ch.classList.contains('sp-title') || ch.classList.contains('copy')) return;
+      box.appendChild(ch);
+    });
+    var acct = document.getElementById('sp-acct');
+    wrap.insertBefore(box, acct ? acct.nextSibling : wrap.children[2] || null);
+  }
+  return box;
+}
+var _openAdminChain = openAdmin;
+function adminFill() {           // run all the admin loaders without opening a separate page
+  var _o = openM;
+  openM = function (id) { if (id !== 'admin-modal') _o(id); };
+  try { _openAdminChain(); } finally { openM = _o; }
+}
+openAdmin = function () {
+  if (!(isAdmin() && cloudOn())) { showAuth('admin'); return; }
+  openSettings();
+  setTimeout(function () { var b = document.getElementById('adm-in-set'); if (b && b.scrollIntoView) b.scrollIntoView({ block: 'start' }); }, 80);
+};
+var _os31 = openSettings;
+openSettings = function () {
+  _os31();
+  var box = mergeAdminIntoSettings(), adm = isAdmin() && cloudOn();
+  if (box) box.hidden = !adm;
+  if (adm) adminFill();
+};
+admSync = function () { syncNow(); setTimeout(function () { if (!document.getElementById('set-modal').classList.contains('hidden') && isAdmin()) { renderUnits(); adminFill(); } }, 4000); };
+var _ms31 = menuGo;
+menuGo = function (what) { if (what === 'admin') { closeMenu(); setTimeout(openAdmin, 30); return; } _ms31(what); };
+// pending approvals badge now sits on Settings
+var _spb31 = setPendingBadge;
+setPendingBadge = function (n) {
+  _spb31(n);
+  [['.side .sn[onclick="openSettings()"]', 'sd-set-b'], ['.mnu .mi[onclick="menuGo(\'settings\')"]', 'mn-set-b']].forEach(function (x) {
+    var host = document.querySelector(x[0]); if (!host) return;
+    var b = document.getElementById(x[1]); if (!b) { b = document.createElement('span'); b.className = 'bdg'; b.id = x[1]; host.appendChild(b); }
+    b.hidden = !(n > 0 && isAdmin()); b.textContent = n || '';
+  });
+};
+function initV31() {
+  // remove the separate "Admin panel" entries
+  var mi = document.querySelector('.mnu .mi[onclick="menuGo(\'admin\')"]'); if (mi) mi.remove();
+  var st = document.createElement('style');
+  st.textContent = '#sd-admin{display:none!important}#adm-in-set[hidden]{display:none!important}.adm-ttl{display:flex;align-items:center;gap:8px;margin:18px 0 0;padding:10px 14px;border-radius:12px;background:#1d4f91;color:#fff}' +
+    '.adm-ttl b{font-size:15px}.adm-ttl small{margin-left:auto;font-size:12px;color:#cfe0f5}#adm-in-set .sp-btn{margin-top:14px}';
+  document.head.appendChild(st);
+  mergeAdminIntoSettings();
+}
+initV31();
 
 
 
