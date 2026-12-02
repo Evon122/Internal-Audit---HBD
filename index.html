@@ -1217,6 +1217,34 @@ body{background:#f2f5f9!important}
 [data-theme=dark] .resp-ta,[data-theme=dark] #gas-code{background:#0c1830;border-color:#263a60;color:var(--c-text)}
 [data-theme=dark] .sv-ic{background:#14302a}
 @media(max-width:960px){.dg{grid-template-columns:22px 1fr}.dg em{grid-column:2}.sv{flex-wrap:wrap}.sv-a{width:100%;justify-content:flex-start;padding-left:52px}}
+
+/* ═══ v15 accounts ═══ */
+#auth{position:fixed;inset:0;z-index:1900;background:linear-gradient(160deg,#1f3550,#2f4d70);display:none;align-items:flex-start;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 16px 24px;overflow:auto}
+#auth.show{display:flex}
+.au-box{background:#fff;color:#142235;border-radius:22px;padding:24px 22px;width:100%;max-width:400px;box-shadow:0 20px 50px rgba(0,0,0,.3);margin:auto 0}
+.au-logo{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.au-logo img{width:46px;height:46px;border-radius:12px;background:#fff;object-fit:contain;border:1px solid #e2e8f0}
+.au-logo b{display:block;font-size:16px}.au-logo span{font-size:12px;color:#5b6b80}
+#auth .seg{display:flex;width:100%;margin-bottom:16px}#auth .seg button{flex:1;padding:9px}
+#auth label{display:block;font-size:12px;font-weight:700;color:#5b6b80;margin:10px 0 4px}
+#auth input,#auth select{width:100%;padding:11px 13px;border:1.5px solid #d6deea;border-radius:11px;font:inherit;font-size:16px;background:#fbfcfe;color:#142235}
+#auth input:focus,#auth select:focus{outline:none;border-color:#4a7bb0}
+#auth .btn-full{margin-top:16px;padding:12px;font-size:14.5px}
+.au-err{color:#c4575a;font-size:13px;font-weight:600;min-height:18px;margin-top:10px}
+.au-note{font-size:12.5px;color:#5b6b80;margin-top:12px;line-height:1.55}
+.au-wait{text-align:center;padding:8px 0}
+.au-wait .big{font-size:44px}
+.au-skip{display:block;text-align:center;margin-top:14px;font-size:12.5px;color:#5b6b80}
+.usr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:10px 0;border-bottom:1px solid var(--c-border);align-items:center}
+.usr-b b{display:block;font-size:13px}.usr-b span{font-size:11.5px;color:var(--c-muted);overflow-wrap:anywhere}
+.usr-st{font-size:11px;font-weight:800;border-radius:99px;padding:2px 9px;background:#e2e8f0;color:#475569;justify-self:end}
+.usr.pending .usr-st{background:#fdf0d5;color:#8a5a0b}.usr.approved .usr-st{background:#d7efe5;color:#1f5a46}.usr.blocked .usr-st,.usr.rejected .usr-st{background:#f7dcdc;color:#8f2f31}
+.usr-a{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
+.usr.pending{background:#fffaf0;margin:0 -8px;padding:10px 8px;border-radius:10px}
+.hdr-btn.has-pend{position:relative}
+.hdr-btn.has-pend::after{content:attr(data-n);position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:99px;background:#c4575a;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 4px;border:2px solid #223a56}
+#inv-text{width:100%;min-height:90px;font-size:12px;padding:8px;border:1px solid var(--c-border);border-radius:10px;margin-top:8px}
+[data-theme=dark] .usr.pending{background:#2b220e}
 </style>
 <script>/*! ExcelJS 19-10-2023 */
 
@@ -1595,13 +1623,9 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 ══════════════════════════════════════ -->
 <div class="page" id="tab-saved">
   <div class="card" style="margin-bottom:16px">
-    <div class="card-header"><div class="card-title"><div class="icon">&#128193;</div> Saved Audits (this device)</div></div>
+    <div class="card-header"><div class="card-title"><div class="icon">&#128193;</div> Saved Audits (this device)</div><button class="btn btn-ghost btn-sm" onclick="chooseFolder()">&#128194; Choose folder</button></div>
+    <p class="muted-p" id="saved-folder" style="padding-bottom:0"></p>
     <div id="saved-list"></div>
-  </div>
-  <div class="card">
-    <div class="card-header"><div class="card-title"><div class="icon">&#9729;</div> Saved Audits in Google Drive</div>
-      <button class="btn btn-ghost btn-sm" onclick="loadCloudArchives()">&#8635; Load list</button></div>
-    <div id="cloud-arch"><p class="muted-p">Tap "Load list" to see audits saved by all your devices and team.</p></div>
   </div>
 </div>
 
@@ -1689,14 +1713,29 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         <div id="ai-prov" style="font-size:11.5px;color:var(--c-muted)"></div>
         <input class="set-in" type="text" id="ai-model" placeholder="Model (optional)" autocomplete="off" oninput="saveAiCfg()">
       </div></div>
-    <div class="set-row" style="align-items:flex-start"><div style="max-width:360px"><h4>&#9729; Cloud sync &amp; team (Google Drive)</h4><p>Keeps phone and PC in sync and saves a safe copy automatically in the admin's Google Drive. The <b>admin key</b> sees all units; a <b>unit key</b> sees only its own unit. <a href="#" onclick="openM('gas-modal');return false">Setup guide (5 min)</a></p></div>
+    <div class="set-row" style="align-items:flex-start"><div style="max-width:360px"><h4>&#128194; Save folder (PC)</h4><p id="fold-name"></p></div>
+      <div class="set-btns"><button class="btn btn-primary btn-sm" id="fold-pick" onclick="chooseFolder()">Choose folder</button><button class="btn btn-ghost btn-sm" id="fold-rm" onclick="removeFolder()">Remove</button></div></div>
+    <div class="set-row" style="align-items:flex-start"><div style="max-width:360px"><h4>&#9729; Cloud sync &amp; team (Google Drive)</h4><p>Keeps phone and PC in sync and saves a safe copy automatically in the admin's Google Drive. The admin sees all units; approved auditors see only their own unit. <a href="#" onclick="openM('gas-modal');return false">Setup guide (5 min)</a></p></div>
       <div class="set-col">
+        <div id="acct-admin" class="set-col" style="max-width:none">
         <input class="set-in" type="text" id="cl-url" placeholder="Google Script web app URL (.../exec)" autocomplete="off">
-        <input class="set-in" type="password" id="cl-key" placeholder="Access key (admin key or unit key)" autocomplete="off">
+        <input class="set-in" type="password" id="cl-key" placeholder="Admin key" autocomplete="off">
         <label class="keep-row" style="margin:0"><input type="checkbox" id="cl-auto" checked> Sync automatically</label>
         <div class="set-btns"><button class="btn btn-primary btn-sm" onclick="saveCloud()">Connect &amp; test</button><button class="btn btn-outline btn-sm" onclick="syncNow()">&#8635; Sync now</button><button class="btn btn-ghost btn-sm" onclick="disconnectCloud()">Turn off</button></div>
+        <a href="#" onclick="closeM('set-modal');showAuth('login');return false" style="font-size:12px;color:var(--c-accent)">Auditor? Log in or register instead</a>
+        </div>
+        <div id="acct-user" hidden>
+          <p style="font-size:13px">Signed in as <b id="acct-who"></b></p>
+          <div class="set-btns" style="margin-top:8px"><button class="btn btn-outline btn-sm" onclick="syncNow()">&#8635; Sync now</button><button class="btn btn-ghost btn-sm" onclick="signOut()">Sign out</button></div>
+        </div>
         <div id="cl-st" style="font-size:11.5px;color:var(--c-muted)"></div>
       </div></div>
+    <div class="set-row" id="users-sec" hidden style="flex-direction:column;align-items:stretch">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><h4>&#128101; Users (admin)</h4><p>Auditors register with their own ID. Approve them here; block any time.</p></div>
+        <div class="set-btns"><button class="btn btn-primary btn-sm" onclick="shareInvite()">&#10150; Share invite link</button><button class="btn btn-ghost btn-sm" onclick="loadUsers()">&#8635;</button></div></div>
+      <textarea id="inv-text" readonly hidden></textarea>
+      <div id="users-list"></div>
+    </div>
     <div class="set-row" style="align-items:flex-start"><div style="max-width:360px"><h4>Responsible persons (your unit)</h4><p>Each auditor adds the people of their own unit, one per line, e.g. <i>Name - (Designation)</i>. Only your unit's names are suggested. Optional.</p><p id="resp-unit" style="font-weight:700;color:var(--c-accent)"></p></div>
       <div class="set-col"><textarea class="resp-ta" id="resp-list" placeholder="Name - (Designation)"></textarea><button class="btn btn-primary btn-sm" onclick="saveRespList()">Save list</button></div></div>
     <div class="set-row" style="align-items:flex-start;flex-direction:column"><div style="display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><h4>System check</h4><p>Tests camera, voice, AI key, cloud, offline and storage on this phone.</p></div><button class="btn btn-outline btn-sm" onclick="runDiag()">Run check</button></div><div id="diag" style="width:100%"></div></div>
@@ -1786,7 +1825,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 <div class="modal-bg hidden" id="end-modal"><div class="modal">
   <div class="modal-hdr"><h3>&#10004; End audit &amp; save</h3><button class="modal-x" onclick="closeM('end-modal')">&#215;</button></div>
   <div class="modal-body"><p id="end-info" style="font-size:13.5px;line-height:1.7"></p>
-    <p style="font-size:12px;color:var(--c-muted);margin-top:10px">The Excel also downloads now. You can download or share it again any time from <b>Saved Audits</b>. With Cloud sync on, it is stored in Google Drive too.</p></div>
+    <p style="font-size:12px;color:var(--c-muted);margin-top:10px">The Excel is saved in your chosen folder (or Downloads if no folder is set). A copy stays in <b>Saved Audits</b>, where you can export it again any time.</p></div>
   <div class="modal-foot"><button class="btn btn-ghost btn-sm" onclick="closeM('end-modal')">Cancel</button><button class="btn btn-end btn-sm" onclick="doEndAudit()">&#10004; End audit</button></div>
 </div></div>
 
@@ -1794,80 +1833,50 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   <div class="modal-hdr"><h3>&#9729; Set up Cloud sync (free)</h3><button class="modal-x" onclick="closeM('gas-modal')">&#215;</button></div>
   <div class="modal-body scroll">
     <ol class="steps">
-      <li><b>Admin only, once:</b> on a computer open <b>script.google.com</b> with the admin Google account &rarr; <b>New project</b>.</li>
-      <li>Delete the sample code, tap <b>Copy script</b> below and paste it there. Save.</li>
-      <li>At the top choose the function <b>makeKeys</b> &rarr; <b>Run</b> (allow access). Open <b>Execution log</b>, copy the two lines and replace the <code>ADMIN_KEY</code> and <code>UNIT_KEYS</code> lines with them. Save.</li>
-      <li><b>Deploy &rarr; New deployment</b> &rarr; <b>Web app</b>. Execute as: <b>Me</b>. Who has access: <b>Anyone</b>. Deploy, then copy the <b>Web app URL</b> (ends with <code>/exec</code>).</li>
-      <li>In this app: Settings &rarr; Cloud sync &rarr; paste the URL and the <b>admin key</b> &rarr; Connect &amp; test.</li>
-      <li>Give each unit auditor the same URL and <b>only their unit key</b>. Never share the admin key.</li>
-      <li>To block someone: change that unit's key in the script, Save, then <b>Deploy &rarr; Manage deployments &rarr; Edit &rarr; New version &rarr; Deploy</b>, and send the new key to the right person.</li>
+      <li><b>Admin only, once.</b> On a computer open <b>script.google.com</b> with the admin Google account &rarr; <b>New project</b>.</li>
+      <li>Delete the sample code, tap <b>Copy script</b> below, paste it there. Change <code>CHANGE-ME-ADMIN</code> to your own secret admin key. Save.</li>
+      <li><b>Deploy &rarr; New deployment</b> &rarr; <b>Web app</b>. Execute as <b>Me</b>, access <b>Anyone</b> &rarr; Deploy. Copy the <b>Web app URL</b> (ends with <code>/exec</code>).</li>
+      <li>In this app: Settings &rarr; Cloud sync &rarr; paste the URL and your admin key &rarr; <b>Connect &amp; test</b>.</li>
+      <li>Settings &rarr; <b>Users</b> &rarr; <b>Share invite link</b> to your auditors on WhatsApp.</li>
+      <li>Each auditor opens the link, registers with their own ID and password. You tap <b>Approve</b>. Done.</li>
     </ol>
     <textarea id="gas-code" readonly>/**
- * Hirdaramani Audit Manager — Cloud Sync (Google Apps Script)
- * All data is stored in the Google Drive of the ADMIN who deploys this script,
- * in a folder called &quot;HB Audit Sync&quot;.
+ * Hirdaramani Audit Manager — Cloud server (Google Apps Script)
+ * Data is stored in the ADMIN&#x27;s Google Drive, folder &quot;HB Audit Sync&quot;.
  *
- * ACCESS
- *  - ADMIN_KEY : only the admin. Sees and manages ALL units.
- *  - UNIT_KEYS : one key per unit. A unit key can only read and write its own
- *                unit&#x27;s findings, photos and Saved Audits.
+ * HOW ACCESS WORKS (like Facebook)
+ *  - Each auditor registers in the app with their own User ID + password.
+ *  - The request waits until the ADMIN approves it in the app (Settings &gt; Users).
+ *  - An approved auditor sees only their own unit. The admin sees all units.
+ *  - The admin can block or delete any user at any time.
  *
  * SETUP (admin, once)
- *  1. Run the function makeKeys once (select it at the top, press Run) and copy
- *     the random keys from the log into ADMIN_KEY and UNIT_KEYS below. Save.
- *  2. Deploy &gt; New deployment &gt; Web app
- *       Execute as: Me      Who has access: Anyone
- *  3. In the app (Settings &gt; Cloud sync) paste the Web app URL and YOUR admin key.
- *  4. Give each unit auditor the same URL and ONLY their unit key.
- *  To block someone: change that unit&#x27;s key here, Save, then Deploy &gt; Manage
- *  deployments &gt; Edit &gt; Version: New version &gt; Deploy.
+ *  1. Put your own secret in ADMIN_KEY below (or run makeKeys and copy the line). Save.
+ *  2. Deploy &gt; New deployment &gt; Web app.  Execute as: Me.  Who has access: Anyone.
+ *  3. In the app: Settings &gt; Cloud sync &gt; paste the Web app URL + ADMIN_KEY &gt; Connect.
+ *  4. Settings &gt; Users &gt; &quot;Share invite link&quot; and send it to your auditors.
+ *  After changing this script: Deploy &gt; Manage deployments &gt; Edit &gt; New version &gt; Deploy.
  */
 var ADMIN_KEY = &#x27;CHANGE-ME-ADMIN&#x27;;
-var UNIT_KEYS = {
-  K1: &#x27;CHANGE-ME-K1&#x27;,
-  K2: &#x27;CHANGE-ME-K2&#x27;,
-  K3: &#x27;CHANGE-ME-K3&#x27;,
-  K5: &#x27;CHANGE-ME-K5&#x27;,
-  R1: &#x27;CHANGE-ME-R1&#x27;,
-  R2: &#x27;CHANGE-ME-R2R5&#x27;,
-  R5: &#x27;CHANGE-ME-R2R5&#x27;,
-  R4: &#x27;CHANGE-ME-R4&#x27;
-};
 var ROOT = &#x27;HB Audit Sync&#x27;;
 
 function makeKeys() {
-  var rnd = function () { return Utilities.getUuid().replace(/-/g, &#x27;&#x27;).slice(0, 16); };
-  var r25 = rnd();
-  Logger.log(&quot;var ADMIN_KEY = &#x27;&quot; + rnd() + &quot;&#x27;;&quot;);
-  Logger.log(&quot;var UNIT_KEYS = { K1: &#x27;&quot; + rnd() + &quot;&#x27;, K2: &#x27;&quot; + rnd() + &quot;&#x27;, K3: &#x27;&quot; + rnd() + &quot;&#x27;, K5: &#x27;&quot; + rnd() +
-    &quot;&#x27;, R1: &#x27;&quot; + rnd() + &quot;&#x27;, R2: &#x27;&quot; + r25 + &quot;&#x27;, R5: &#x27;&quot; + r25 + &quot;&#x27;, R4: &#x27;&quot; + rnd() + &quot;&#x27; };&quot;);
+  Logger.log(&quot;var ADMIN_KEY = &#x27;&quot; + Utilities.getUuid().replace(/-/g, &#x27;&#x27;).slice(0, 16) + &quot;&#x27;;&quot;);
 }
 
-function doGet() { return out({ ok: true, app: &#x27;hb-audit-sync&#x27;, v: 2 }); }
-
-function whoIs(key) {
-  if (!key || String(key).indexOf(&#x27;CHANGE-ME&#x27;) === 0) return null;
-  if (key === ADMIN_KEY) return { admin: true, units: [] };
-  var units = Object.keys(UNIT_KEYS).filter(function (u) { return UNIT_KEYS[u] === key; });
-  return units.length ? { admin: false, units: units } : null;
-}
-function codesOf(unitText) {
-  return (String(unitText || &#x27;&#x27;).match(/\(([A-Z]\d+)\)/g) || []).map(function (x) { return x.replace(/[()]/g, &#x27;&#x27;); });
-}
-function allowed(who, item) {
-  if (who.admin) return true;
-  return codesOf(item &amp;&amp; item.unit).some(function (c) { return who.units.indexOf(c) !== -1; });
-}
+function doGet() { return out({ ok: true, app: &#x27;hb-audit-sync&#x27;, v: 3 }); }
 
 function doPost(e) {
   var req;
   try { req = JSON.parse(e.postData.contents); } catch (x) { return out({ ok: false, error: &#x27;Bad request&#x27; }); }
-  if (String(ADMIN_KEY).indexOf(&#x27;CHANGE-ME&#x27;) === 0) return out({ ok: false, error: &#x27;Admin has not set the keys in the script yet&#x27; });
-  var who = whoIs(req &amp;&amp; req.key);
-  if (!who) return out({ ok: false, error: &#x27;Wrong access key&#x27; });
+  if (String(ADMIN_KEY).indexOf(&#x27;CHANGE-ME&#x27;) === 0) return out({ ok: false, error: &#x27;Admin has not set ADMIN_KEY in the script yet&#x27; });
   try {
+    if (req.action === &#x27;register&#x27;) return out(register(req));
+    if (req.action === &#x27;login&#x27;) return out(login(req));
+    var who = whoIs(req &amp;&amp; req.key);
+    if (!who) return out({ ok: false, error: &#x27;Not signed in or access removed by admin&#x27;, code: &#x27;auth&#x27; });
     switch (req.action) {
-      case &#x27;hello&#x27;:         return out({ ok: true, time: Date.now(), role: who.admin ? &#x27;admin&#x27; : &#x27;unit&#x27;, units: who.units });
+      case &#x27;hello&#x27;:         return out({ ok: true, time: Date.now(), role: who.admin ? &#x27;admin&#x27; : &#x27;unit&#x27;, units: who.units, name: who.name, pending: who.admin ? pendingCount() : 0 });
       case &#x27;missingPhotos&#x27;: return out({ ok: true, missing: missingPhotos(req.pids || []) });
       case &#x27;putPhoto&#x27;:      putPhoto(req.pid, req.data); return out({ ok: true });
       case &#x27;getPhotos&#x27;:     return out({ ok: true, photos: getPhotos(who, req.pids || []) });
@@ -1875,32 +1884,104 @@ function doPost(e) {
       case &#x27;putArchive&#x27;:    return out({ ok: true, url: putArchive(who, req.name, req.b64) });
       case &#x27;listArchives&#x27;:  return out({ ok: true, items: listArchives(who) });
       case &#x27;getArchive&#x27;:    return out({ ok: true, b64: getArchive(who, req.id) });
+      case &#x27;listUsers&#x27;:     if (!who.admin) break; return out({ ok: true, users: listUsers() });
+      case &#x27;setUser&#x27;:       if (!who.admin) break; setUser(req.userId, req.status); return out({ ok: true, users: listUsers() });
     }
-    return out({ ok: false, error: &#x27;Unknown action&#x27; });
+    return out({ ok: false, error: &#x27;Not allowed&#x27; });
   } catch (err) {
     return out({ ok: false, error: String(err) });
   }
 }
 
-function out(o) {
-  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
-}
-function getOrCreate(parent, name) {
-  var it = parent.getFoldersByName(name);
-  return it.hasNext() ? it.next() : parent.createFolder(name);
-}
-function folder(name) {
-  var root = getOrCreate(DriveApp.getRootFolder(), ROOT);
-  return name ? getOrCreate(root, name) : root;
-}
+function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+function getOrCreate(parent, name) { var it = parent.getFoldersByName(name); return it.hasNext() ? it.next() : parent.createFolder(name); }
+function folder(name) { var root = getOrCreate(DriveApp.getRootFolder(), ROOT); return name ? getOrCreate(root, name) : root; }
 function readDb() {
   var f = folder(), it = f.getFilesByName(&#x27;db.json&#x27;);
-  var file = it.hasNext() ? it.next() : f.createFile(&#x27;db.json&#x27;, &#x27;{&quot;items&quot;:{},&quot;config&quot;:null}&#x27;, &#x27;application/json&#x27;);
+  var file = it.hasNext() ? it.next() : f.createFile(&#x27;db.json&#x27;, &#x27;{&quot;items&quot;:{},&quot;config&quot;:null,&quot;users&quot;:{}}&#x27;, &#x27;application/json&#x27;);
   var db = JSON.parse(file.getBlob().getDataAsString() || &#x27;{}&#x27;);
-  db.items = db.items || {};
+  db.items = db.items || {}; db.users = db.users || {};
   return { file: file, db: db };
 }
+function withDb(fn) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try { var r = readDb(); var res = fn(r.db); r.file.setContent(JSON.stringify(r.db)); return res; }
+  finally { lock.releaseLock(); }
+}
 
+// ── Users ──
+function hashPw(id, pw) {
+  var d = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, &#x27;hb|&#x27; + String(id).toLowerCase() + &#x27;|&#x27; + pw);
+  return d.map(function (b) { return (&#x27;0&#x27; + (b &amp; 255).toString(16)).slice(-2); }).join(&#x27;&#x27;);
+}
+function cleanId(id) { return String(id || &#x27;&#x27;).trim().toLowerCase(); }
+function register(req) {
+  var id = cleanId(req.userId), pw = String(req.password || &#x27;&#x27;);
+  if (id.length &lt; 3 || id.length &gt; 60) return { ok: false, error: &#x27;User ID must be 3 to 60 characters&#x27; };
+  if (pw.length &lt; 4) return { ok: false, error: &#x27;Password must be at least 4 characters&#x27; };
+  if (!req.name || !codesOf(req.unit).length) return { ok: false, error: &#x27;Choose your name and unit&#x27; };
+  return withDb(function (db) {
+    var u = db.users[id];
+    if (u &amp;&amp; u.status !== &#x27;rejected&#x27;) return { ok: false, error: &#x27;This User ID already exists. Please log in.&#x27; };
+    db.users[id] = { id: id, name: String(req.name).slice(0, 80), unit: String(req.unit).slice(0, 120), hash: hashPw(id, pw), status: &#x27;pending&#x27;, created: Date.now() };
+    return { ok: true, status: &#x27;pending&#x27; };
+  });
+}
+function login(req) {
+  var id = cleanId(req.userId);
+  return withDb(function (db) {
+    var u = db.users[id];
+    if (!u || u.hash !== hashPw(id, String(req.password || &#x27;&#x27;))) return { ok: false, error: &#x27;Wrong User ID or password&#x27; };
+    if (u.status === &#x27;pending&#x27;) return { ok: true, status: &#x27;pending&#x27;, name: u.name };
+    if (u.status === &#x27;rejected&#x27;) return { ok: false, error: &#x27;Admin did not approve this request. You can register again.&#x27; };
+    if (u.status === &#x27;blocked&#x27;) return { ok: false, error: &#x27;Your access is blocked. Please contact the admin.&#x27; };
+    if (!u.token) u.token = Utilities.getUuid().replace(/-/g, &#x27;&#x27;);
+    u.lastLogin = Date.now();
+    return { ok: true, status: &#x27;approved&#x27;, token: u.token, name: u.name, unit: u.unit };
+  });
+}
+function listUsers() {
+  var db = readDb().db;
+  return Object.keys(db.users).map(function (k) {
+    var u = db.users[k];
+    return { id: u.id, name: u.name, unit: u.unit, status: u.status, created: u.created, lastLogin: u.lastLogin || 0 };
+  }).sort(function (a, b) { return (a.status === &#x27;pending&#x27; ? 0 : 1) - (b.status === &#x27;pending&#x27; ? 0 : 1) || b.created - a.created; });
+}
+function setUser(id, status) {
+  id = cleanId(id);
+  withDb(function (db) {
+    var u = db.users[id]; if (!u) throw &#x27;User not found&#x27;;
+    if (status === &#x27;delete&#x27;) { delete db.users[id]; return; }
+    if ([&#x27;approved&#x27;, &#x27;blocked&#x27;, &#x27;rejected&#x27;, &#x27;pending&#x27;].indexOf(status) === -1) throw &#x27;Bad status&#x27;;
+    u.status = status;
+    if (status !== &#x27;approved&#x27;) delete u.token;   // signs the user out at once
+  });
+}
+function pendingCount() {
+  var db = readDb().db, n = 0;
+  Object.keys(db.users).forEach(function (k) { if (db.users[k].status === &#x27;pending&#x27;) n++; });
+  return n;
+}
+function whoIs(key) {
+  if (!key) return null;
+  if (key === ADMIN_KEY) return { admin: true, units: [], name: &#x27;Admin&#x27; };
+  var db = readDb().db;
+  var ids = Object.keys(db.users);
+  for (var i = 0; i &lt; ids.length; i++) {
+    var u = db.users[ids[i]];
+    if (u.token &amp;&amp; u.token === key &amp;&amp; u.status === &#x27;approved&#x27;) return { admin: false, units: codesOf(u.unit), name: u.name };
+  }
+  return null;
+}
+
+function codesOf(unitText) { return (String(unitText || &#x27;&#x27;).match(/\(([A-Z]\d+)\)/g) || []).map(function (x) { return x.replace(/[()]/g, &#x27;&#x27;); }); }
+function allowed(who, item) {
+  if (who.admin) return true;
+  return codesOf(item &amp;&amp; item.unit).some(function (c) { return who.units.indexOf(c) !== -1; });
+}
+
+// ── Photos ──
 function missingPhotos(pids) {
   var have = {}, it = folder(&#x27;photos&#x27;).getFiles();
   while (it.hasNext()) have[it.next().getName()] = 1;
@@ -1916,7 +1997,7 @@ function putPhoto(pid, data) {
 }
 function getPhotos(who, pids) {
   var ok = null;
-  if (!who.admin) {           // unit keys may only fetch photos of their own unit&#x27;s findings
+  if (!who.admin) {
     ok = {};
     var db = readDb().db;
     Object.keys(db.items).forEach(function (k) {
@@ -1928,19 +2009,14 @@ function getPhotos(who, pids) {
   pids.slice(0, 12).forEach(function (p) {
     if (ok &amp;&amp; !ok[p]) return;
     var it = f.getFilesByName(p + &#x27;.img&#x27;);
-    if (it.hasNext()) {
-      var b = it.next().getBlob();
-      res[p] = &#x27;data:&#x27; + b.getContentType() + &#x27;;base64,&#x27; + Utilities.base64Encode(b.getBytes());
-    }
+    if (it.hasNext()) { var b = it.next().getBlob(); res[p] = &#x27;data:&#x27; + b.getContentType() + &#x27;;base64,&#x27; + Utilities.base64Encode(b.getBytes()); }
   });
   return res;
 }
 
+// ── Findings ──
 function sync(who, req) {
-  var lock = LockService.getScriptLock();
-  lock.waitLock(30000);
-  try {
-    var r = readDb(), db = r.db;
+  return withDb(function (db) {
     (req.items || []).forEach(function (it) {
       if (!allowed(who, it)) return;
       var cur = db.items[it.id];
@@ -1953,13 +2029,11 @@ function sync(who, req) {
       if (cur &amp;&amp; !cur.deleted &amp;&amp; !allowed(who, cur)) return;
       if (!cur || tombs[id] &gt;= (cur.updatedAt || 0)) db.items[id] = { id: Number(id) || id, deleted: true, updatedAt: tombs[id], unit: cur ? cur.unit : &#x27;&#x27; };
     });
-    // config: shared templates; responsible-person lists are kept per unit
     var inc = req.config;
     if (inc) {
       db.config = db.config || { resp: {}, templates: [], updatedAt: 0 };
       if (typeof db.config.resp !== &#x27;object&#x27; || Array.isArray(db.config.resp)) db.config.resp = {};
-      var newer = (inc.updatedAt || 0) &gt; (db.config.updatedAt || 0);
-      if (newer) {
+      if ((inc.updatedAt || 0) &gt; (db.config.updatedAt || 0)) {
         if (inc.resp &amp;&amp; typeof inc.resp === &#x27;object&#x27; &amp;&amp; !Array.isArray(inc.resp)) {
           Object.keys(inc.resp).forEach(function (u) { if (allowed(who, { unit: u })) db.config.resp[u] = inc.resp[u]; });
         }
@@ -1967,7 +2041,6 @@ function sync(who, req) {
         db.config.updatedAt = inc.updatedAt;
       }
     }
-    r.file.setContent(JSON.stringify(db));
     var items = Object.keys(db.items).map(function (k) { return db.items[k]; })
       .filter(function (it) { return allowed(who, it) || (it.deleted &amp;&amp; !it.unit); });
     var cfg = null;
@@ -1976,12 +2049,13 @@ function sync(who, req) {
       Object.keys(db.config.resp || {}).forEach(function (u) { if (allowed(who, { unit: u })) resp[u] = db.config.resp[u]; });
       cfg = { resp: resp, templates: db.config.templates || [], updatedAt: db.config.updatedAt || 0 };
     }
-    return { ok: true, items: items, config: cfg, time: Date.now(), role: who.admin ? &#x27;admin&#x27; : &#x27;unit&#x27; };
-  } finally {
-    lock.releaseLock();
-  }
+    var pend = 0;
+    if (who.admin) Object.keys(db.users).forEach(function (k) { if (db.users[k].status === &#x27;pending&#x27;) pend++; });
+    return { ok: true, items: items, config: cfg, time: Date.now(), role: who.admin ? &#x27;admin&#x27; : &#x27;unit&#x27;, units: who.units, pending: pend };
+  });
 }
 
+// ── Saved Audits ──
 function archiveAllowed(who, name) {
   if (who.admin) return true;
   var head = String(name || &#x27;&#x27;).split(&#x27;Internal Audit&#x27;)[0];
@@ -1989,8 +2063,7 @@ function archiveAllowed(who, name) {
 }
 function putArchive(who, name, b64) {
   if (!archiveAllowed(who, name)) throw &#x27;You can only save audits of your own unit&#x27;;
-  var blob = Utilities.newBlob(Utilities.base64Decode(b64),
-    &#x27;application/vnd.openxmlformats-officedocument.spreadsheetml.sheet&#x27;, String(name || &#x27;Audit.xlsx&#x27;));
+  var blob = Utilities.newBlob(Utilities.base64Decode(b64), &#x27;application/vnd.openxmlformats-officedocument.spreadsheetml.sheet&#x27;, String(name || &#x27;Audit.xlsx&#x27;));
   return folder(&#x27;Saved Audits&#x27;).createFile(blob).getUrl();
 }
 function listArchives(who) {
@@ -2004,15 +2077,44 @@ function listArchives(who) {
 }
 function getArchive(who, id) {
   var x = DriveApp.getFileById(id);
-  var inFolder = false, ps = x.getParents();
-  while (ps.hasNext()) if (ps.next().getId() === folder(&#x27;Saved Audits&#x27;).getId()) inFolder = true;
+  var inFolder = false, ps = x.getParents(), target = folder(&#x27;Saved Audits&#x27;).getId();
+  while (ps.hasNext()) if (ps.next().getId() === target) inFolder = true;
   if (!inFolder || !archiveAllowed(who, x.getName())) throw &#x27;Not allowed&#x27;;
   return Utilities.base64Encode(x.getBlob().getBytes());
 }
 </textarea>
     <div style="margin-top:8px"><button class="btn btn-primary btn-sm" onclick="copyGas()">&#128203; Copy script</button></div>
-    <p style="font-size:11.5px;color:var(--c-muted);margin-top:10px">Data is stored in a folder called "HB Audit Sync" in the admin's Google Drive. Unit auditors can only sync, see and download their own unit. Only the admin key can see all units.</p>
+    <p style="font-size:11.5px;color:var(--c-muted);margin-top:10px">Data is stored in a folder called "HB Audit Sync" in the admin's Google Drive. Approved auditors only see their own unit. Only the admin key sees all units and approves users.</p>
   </div>
+</div></div>
+
+<div id="auth"><div class="au-box">
+  <div class="au-logo"><img id="au-logo" alt=""><div><b>Audit Manager</b><span>Hirdaramani Bangladesh &middot; Kenpark &amp; Regency</span></div></div>
+  <div class="seg" id="au-tabs"><button data-v="register" onclick="authTab('register')">Register</button><button data-v="login" onclick="authTab('login')">Log in</button></div>
+  <form id="au-register" onsubmit="doRegister(event)">
+    <label for="rg-name">Your name</label><select id="rg-name" onchange="rgNameChange()"></select>
+    <div id="rg-other-wrap" hidden><label for="rg-other">Full name</label><input id="rg-other" autocomplete="name"></div>
+    <label for="rg-unit">Unit</label><select id="rg-unit"></select>
+    <label for="rg-id">User ID (phone number or email)</label><input id="rg-id" autocomplete="username" inputmode="email">
+    <label for="rg-pw">Password</label><input id="rg-pw" type="password" autocomplete="new-password">
+    <label for="rg-pw2">Password again</label><input id="rg-pw2" type="password" autocomplete="new-password">
+    <button class="btn btn-primary btn-full" type="submit">Send request to admin</button>
+    <p class="au-note">The admin will approve your ID. Then log in once and the app is ready.</p>
+  </form>
+  <form id="au-login" onsubmit="doLogin(event)" hidden>
+    <label for="li-id">User ID</label><input id="li-id" autocomplete="username" inputmode="email">
+    <label for="li-pw">Password</label><input id="li-pw" type="password" autocomplete="current-password">
+    <button class="btn btn-primary btn-full" type="submit">Log in</button>
+    <p class="au-note">Forgot password? Ask the admin to delete your ID, then register again.</p>
+  </form>
+  <div id="au-wait" hidden class="au-wait">
+    <div class="big">&#9203;</div>
+    <h3 style="margin:8px 0 4px">Request sent</h3>
+    <p class="au-note" style="margin-top:4px"><b id="wait-name"></b>, your request is waiting for the admin's approval. After approval, log in with your ID and password.</p>
+    <button class="btn btn-primary btn-full" onclick="authTab('login')">I am approved &mdash; Log in</button>
+  </div>
+  <div class="au-err" id="au-err"></div>
+  <a href="#" class="au-skip" onclick="skipAuth();return false">Use offline on this phone only</a>
 </div></div>
 
 <div id="lock"><div class="lock-box"><div style="font-size:38px">&#128274;</div><h2>Audit Manager locked</h2><p>Enter your PIN to continue</p>
@@ -2241,6 +2343,7 @@ function showChip(name) {
 }
 
 function changeAuditor() {
+  if (typeof userInfo === 'function' && userInfo()) { toast('Your name comes from your login. Sign out in Settings to change it.', 'err'); return; }
   globalAuditor = '';
   document.getElementById('global-auditor').value = '';
   document.getElementById('aud-select-wrap').style.display = '';
@@ -2602,13 +2705,15 @@ async function buildXlsx(list, opts) {
     a.download = exportName(list);
     var fname = a.download, furl = a.href;
     lastUrl = furl;
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    if (opts && opts.endAudit) { await finishEndAudit(list, buffer, fname, furl); return; }
+    setOverlay(true, 'Saving file...', 96);
+    var savedPath = (typeof saveOut === 'function') ? await saveOut(blob, fname, list) : null;
+    if (!savedPath) { document.body.appendChild(a); a.click(); document.body.removeChild(a); }
+    if (opts && opts.endAudit) { await finishEndAudit(list, buffer, fname, furl, savedPath); return; }
     var photoCount = 0;
     var stamp = new Date().toISOString();
     list.forEach(function(f){ photoCount += getPhotos(f).length; f.exportedAt = stamp; saveOneFinding(f); });
     renderAll();
-    showExpDone('Excel ready \u2714', list.length + ' findings, ' + photoCount + ' photos embedded. If the download did not start, tap the button below.', furl, fname);
+    showExpDone('Excel ready \u2714', list.length + ' findings, ' + photoCount + ' photos embedded. ' + (savedPath ? 'Saved in your folder: ' + savedPath : 'If the download did not start, tap the button below.'), furl, fname);
 
   } catch(e) {
     console.error(e);
@@ -3499,8 +3604,9 @@ function updateXCount() {
   document.getElementById('x-go').disabled = !n;
   document.getElementById('x-end').disabled = !n;
 }
-function runExport() {
+async function runExport() {
   var list = exportList(); if (!list.length) return;
+  if (typeof prepFolder === 'function') await prepFolder();
   closeM('exp-modal');
   setOverlay(true, 'Preparing...', 5);
   setTimeout(function() { buildXlsx(list); }, 80);
@@ -3524,7 +3630,7 @@ function syncSeg() {
   document.getElementById('btn-lock').style.display = hasPin ? '' : 'none';
 }
 function openSettings() {
-  syncSeg(); syncAi(); syncCfgUi();
+  syncSeg(); syncAi(); syncCfgUi(); if (typeof syncAccountUi === 'function') syncAccountUi();
   if (navigator.storage && navigator.storage.estimate) {
     navigator.storage.estimate().then(function(e) {
       document.getElementById('stor-info').textContent = findings.length + ' findings · about ' + Math.round((e.usage || 0) / 1048576) + ' MB used';
@@ -3545,7 +3651,7 @@ var BN = {
   'Findings Overview':'ফাইন্ডিং ওভারভিউ','Status & Closure':'স্ট্যাটাস ও সমাধান','Top Categories':'শীর্ষ ক্যাটাগরি','Settings':'সেটিংস','Templates':'টেমপ্লেট',
   'Backup now':'ব্যাকআপ নিন','Restore':'রিস্টোর','Dark mode':'ডার্ক মোড','Language':'ভাষা','Voice typing language':'ভয়েস টাইপিং ভাষা','Select':'সিলেক্ট',
   'Keep date, area & location for the next finding':'পরের ফাইন্ডিং-এর জন্য তারিখ, এরিয়া ও লোকেশন রাখুন','Auditor Session':'অডিটর সেশন','Change':'পরিবর্তন',
-  'Export':'এক্সপোর্ট','Saved Audits':'সংরক্ষিত অডিট','Clear All':'সব মুছুন','Delete':'মুছুন','Save':'সেভ','Unit':'ইউনিট','No findings yet':'এখনো কোনো ফাইন্ডিং নেই'
+  'Export':'এক্সপোর্ট','Choose folder':'ফোল্ডার বাছুন','Saved Audits':'সংরক্ষিত অডিট','Clear All':'সব মুছুন','Delete':'মুছুন','Save':'সেভ','Unit':'ইউনিট','No findings yet':'এখনো কোনো ফাইন্ডিং নেই'
 };
 function applyLang() {
   var tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
@@ -3669,8 +3775,9 @@ function askEndAudit() {
   document.getElementById('end-info').textContent = n + ' finding' + (n === 1 ? '' : 's') + ' (with photos) will be saved as one Excel file in "Saved Audits" and then cleared from your working list.';
   closeM('exp-modal'); openM('end-modal');
 }
-function doEndAudit() {
+async function doEndAudit() {
   var list = exportList(); if (!list.length) return;
+  await prepFolder();
   closeM('end-modal');
   setOverlay(true, 'Preparing...', 5);
   setTimeout(function () { buildXlsx(list, { endAudit: true }); }, 80);
@@ -3680,7 +3787,7 @@ function bufToB64(buf) {
   for (var i = 0; i < bytes.length; i += CH) s += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
   return btoa(s);
 }
-async function finishEndAudit(list, buffer, fname, furl) {
+async function finishEndAudit(list, buffer, fname, furl, savedPath) {
   var units = {}; list.forEach(function (f) { if (f.unit) units[f.unit] = 1; });
   var rec = { id: Date.now(), name: fname, created: new Date().toISOString(), count: list.length,
               units: Object.keys(units).join(', '), size: buffer.byteLength, data: buffer, cloudUrl: '' };
@@ -3689,25 +3796,19 @@ async function finishEndAudit(list, buffer, fname, furl) {
   findings = findings.filter(function (f) { return !ids[f.id]; });
   for (var i = 0; i < list.length; i++) { await idbDelete(DB_STORE, list[i].id); addTomb(list[i].id); }
   resetForm(); renderAll();
-  showExpDone('Audit closed ✔', '"' + fname + '" is saved in Saved Audits. ' + list.length + ' findings were cleared from the working list.', furl, fname);
-  if (cloudOn()) {
-    try {
-      var r = await cloudCall({ action: 'putArchive', name: fname, b64: bufToB64(buffer) });
-      rec.cloudUrl = r.url; await idbPut('archives', rec);
-      toast('Saved Audit also stored in Google Drive.', 'ok');
-    } catch (e) { toast('Drive upload failed: ' + e.message + ' (file is still saved on this device)', 'err'); }
-    scheduleSync(true);
-  }
+  showExpDone('Audit closed ✔', (savedPath ? 'Excel saved in your folder: ' + savedPath + '. ' : '') + 'A copy is in Saved Audits. ' + list.length + ' findings were cleared from the working list.', furl, fname);
+  if (cloudOn()) scheduleSync(true);
   if (curTab === 'saved') renderSaved();
 }
 function fmtSize(b) { return b > 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB'; }
 function renderSaved() {
   var box = document.getElementById('saved-list'); if (!box) return;
+  if (typeof syncFolderUi === 'function') syncFolderUi();
   idbGetAll('archives').then(function (arr) {
     arr.sort(function (a, b) { return b.id - a.id; });
     document.getElementById('tc-saved').textContent = arr.length;
     if (!arr.length) {
-      box.innerHTML = '<div class="empty-state"><div class="empty-icon">&#128193;</div><h3>No saved audits yet</h3><p>When an audit is finished, open <b>Export Excel</b> and tap <b>End Audit &amp; Save</b>. The Excel file is kept here and the findings are cleared.</p></div>';
+      box.innerHTML = '<div class="empty-state"><div class="empty-icon">&#128193;</div><h3>No saved audits yet</h3><p>When an audit is finished, open <b>Export Excel</b> and tap <b>End Audit &amp; Save</b>. The Excel goes to your folder, a copy stays here, and the findings are cleared.</p></div>';
       return;
     }
     box.innerHTML = arr.map(function (a) {
@@ -3718,7 +3819,7 @@ function renderSaved() {
         ' &middot; ' + a.count + ' findings &middot; ' + fmtSize(a.size) + (a.units ? ' &middot; ' + esc(a.units) : '') +
         (a.cloudUrl ? ' &middot; ' + (lsGet('hird_role', '') !== 'admin' ? '&#9729; in Drive' : '<a href="' + esc(a.cloudUrl) + '" target="_blank" rel="noopener">&#9729; in Drive</a>') : '') + '</div></div>' +
         '<div class="sv-a">' +
-          '<button class="btn btn-primary btn-xs" onclick="dlArchive(' + a.id + ')">&#11015; Download</button>' +
+          '<button class="btn btn-primary btn-xs" onclick="dlArchive(' + a.id + ')">&#11015; Export Excel</button>' +
           (navigator.share ? '<button class="btn btn-ghost btn-xs" onclick="shareArchive(' + a.id + ')">&#10150; Share</button>' : '') +
           '<button class="btn btn-ghost btn-xs" style="color:var(--c-red)" onclick="delArchive(' + a.id + ')">&#128465;</button>' +
         '</div></div>';
@@ -3726,13 +3827,17 @@ function renderSaved() {
   }).catch(function (e) { box.innerHTML = '<p style="padding:16px">Could not read saved audits: ' + esc(e.message) + '</p>'; });
 }
 function archBlob(a) { return new Blob([a.data], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }); }
-function dlArchive(id) {
-  idbGet('archives', id).then(function (a) {
-    if (!a) return;
+async function dlArchive(id) {
+  var a = await idbGet('archives', id); if (!a) return;
+  if (await prepFolder()) {
+    var p = await saveOut(archBlob(a), a.name, [{ unit: a.units }]);
+    if (p) { toast('Saved in your folder: ' + p, 'ok'); return; }
+  }
+  (function () {
     var url = URL.createObjectURL(archBlob(a)), l = document.createElement('a');
     l.href = url; l.download = a.name; document.body.appendChild(l); l.click(); document.body.removeChild(l);
     setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
-  });
+  })();
 }
 function shareArchive(id) {
   idbGet('archives', id).then(function (a) {
@@ -3782,7 +3887,11 @@ async function cloudCall(body) {
   } catch (e) { throw new Error(navigator.onLine ? 'Cannot reach Google Script (check the URL and that access is "Anyone")' : 'No internet'); }
   var t = await r.text(), d;
   try { d = JSON.parse(t); } catch (e) { throw new Error('Unexpected reply from Google Script. Check the URL ends with /exec and access is "Anyone".'); }
-  if (!d.ok) throw new Error(d.error || 'Cloud error');
+  if (!d.ok) {
+    if (d.code === 'auth' && typeof userInfo === 'function' && userInfo()) { var cc = cloudCfg(); cc.key = ''; lsSet('hird_cloud', cc); lsSet('hird_user', null); setTimeout(function () { showAuth('login'); }, 300); }
+    throw new Error(d.error || 'Cloud error');
+  }
+  if (d.role === 'admin' && typeof d.pending === 'number' && typeof setPendingBadge === 'function') setPendingBadge(d.pending);
   if (d.role) { lsSet('hird_role', d.role); if (d.units) lsSet('hird_units', d.units); }
   return d;
 }
@@ -3992,6 +4101,253 @@ renderAll = function () {
   var s = document.getElementById('flt-scope'); if (s) { s.value = getScope(); s.style.display = (curUnit() && canSeeAll()) ? '' : 'none'; }
 };
 renderAll();
+// ═══ v15: accounts — register, admin approval, invite link ═══
+function userInfo() { return lsGet('hird_user', null); }
+function isAdmin() { return lsGet('hird_role', '') === 'admin'; }
+function serverUrl() { return cloudCfg().url || lsGet('hird_server', ''); }
+async function serverCall(body) {
+  var url = serverUrl();
+  if (!url) throw new Error('No server link. Open the invite link from your admin.');
+  var r;
+  try { r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), redirect: 'follow' }); }
+  catch (e) { throw new Error(navigator.onLine ? 'Cannot reach the server. Try again.' : 'No internet'); }
+  var d; try { d = JSON.parse(await r.text()); } catch (e) { throw new Error('Server link is not working. Ask your admin.'); }
+  if (!d.ok) throw new Error(d.error || 'Server error');
+  return d;
+}
+function knownUnits() {
+  var s = {};
+  Object.keys(AUDITORS).forEach(function (n) { s[AUDITORS[n].unit] = 1; });
+  return Object.keys(s);
+}
+function ensureAuditor(name, unit) {
+  if (!name) return;
+  if (!AUDITORS[name]) AUDITORS[name] = { unit: unit, desig: 'Executive - Compliance' };
+  var sel = document.getElementById('global-auditor');
+  if (sel && ![].some.call(sel.options, function (o) { return o.value === name; })) {
+    var o = document.createElement('option'); o.value = name; o.textContent = name + ' (' + unit.replace(/.*\(([^)]+)\)\s*$/, '$1') + ')'; sel.appendChild(o);
+  }
+}
+function applyUser(u) {
+  if (!u) return;
+  ensureAuditor(u.name, u.unit);
+  if (globalAuditor !== u.name) {
+    document.getElementById('global-auditor').value = u.name;
+    globalAuditor = u.name;
+    idbPut('meta', { key: 'auditor', value: u.name }).catch(function () {});
+    showChip(u.name); refreshSuggestions(); renderAll();
+  }
+  var ch = document.querySelector('.aud-chip-change'); if (ch) ch.style.display = 'none';
+}
+
+// ── Auth screen ──
+function showAuth(tab) {
+  document.getElementById('auth').classList.add('show');
+  authTab(tab || (lsGet('hird_regid', '') ? 'login' : 'register'));
+}
+function hideAuth() { document.getElementById('auth').classList.remove('show'); }
+function authTab(t) {
+  ['register', 'login', 'wait'].forEach(function (k) { document.getElementById('au-' + k).hidden = (k !== t); });
+  document.querySelectorAll('#auth .seg button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-v') === t); });
+  document.getElementById('au-tabs').hidden = (t === 'wait');
+  document.getElementById('au-err').textContent = '';
+  if (t === 'login') document.getElementById('li-id').value = lsGet('hird_regid', '');
+}
+function authErr(m) { document.getElementById('au-err').textContent = m; }
+function fillRegForm() {
+  var ns = document.getElementById('rg-name');
+  ns.innerHTML = '<option value="">— Select your name —</option>' + Object.keys(AUDITORS).map(function (n) { return '<option>' + esc(n) + '</option>'; }).join('') + '<option value="__other">Other (new auditor)</option>';
+  document.getElementById('rg-unit').innerHTML = '<option value="">— Select unit —</option>' + knownUnits().map(function (u) { return '<option>' + esc(u) + '</option>'; }).join('');
+}
+function rgNameChange() {
+  var v = document.getElementById('rg-name').value, other = v === '__other';
+  document.getElementById('rg-other-wrap').hidden = !other;
+  if (v && !other) document.getElementById('rg-unit').value = AUDITORS[v].unit;
+}
+async function doRegister(e) {
+  e.preventDefault();
+  var nv = document.getElementById('rg-name').value;
+  var name = nv === '__other' ? document.getElementById('rg-other').value.trim() : nv;
+  var unit = document.getElementById('rg-unit').value;
+  var id = document.getElementById('rg-id').value.trim(), pw = document.getElementById('rg-pw').value, pw2 = document.getElementById('rg-pw2').value;
+  if (!name || !unit) return authErr('Select your name and unit.');
+  if (id.length < 3) return authErr('Write a User ID (your phone number or email).');
+  if (pw.length < 4) return authErr('Password must be at least 4 characters.');
+  if (pw !== pw2) return authErr('The two passwords are not the same.');
+  var btn = e.submitter || document.querySelector('#au-register button[type=submit]'); btn.disabled = true;
+  try {
+    await serverCall({ action: 'register', userId: id, password: pw, name: name, unit: unit });
+    lsSet('hird_regid', id);
+    document.getElementById('wait-name').textContent = name;
+    authTab('wait');
+  } catch (err) { authErr(err.message); }
+  btn.disabled = false;
+}
+async function doLogin(e) {
+  if (e) e.preventDefault();
+  var id = document.getElementById('li-id').value.trim(), pw = document.getElementById('li-pw').value;
+  if (!id || !pw) return authErr('Write your User ID and password.');
+  var btn = document.querySelector('#au-login button[type=submit]'); btn.disabled = true;
+  try {
+    var r = await serverCall({ action: 'login', userId: id, password: pw });
+    lsSet('hird_regid', id);
+    if (r.status === 'pending') { document.getElementById('wait-name').textContent = r.name || id; authTab('wait'); }
+    else {
+      var c = cloudCfg(); c.url = serverUrl(); c.key = r.token; c.auto = true; lsSet('hird_cloud', c);
+      lsSet('hird_role', 'unit');
+      var u = { id: id, name: r.name, unit: r.unit }; lsSet('hird_user', u);
+      document.getElementById('li-pw').value = '';
+      hideAuth(); applyUser(u); setCloud('busy');
+      toast('Welcome ' + r.name + '! Approved for ' + r.unit + '.', 'ok');
+      syncNow(true);
+    }
+  } catch (err) { authErr(err.message); }
+  btn.disabled = false;
+}
+function skipAuth() {
+  lsSet('hird_authskip', true); hideAuth();
+  toast('Working offline on this phone only. Log in from Settings any time.', 'ok');
+}
+function signOut() {
+  if (!confirm('Sign out? Findings already synced stay safe in the cloud.')) return;
+  var c = cloudCfg(); c.key = ''; lsSet('hird_cloud', c);
+  lsSet('hird_user', null); lsSet('hird_role', ''); lsSet('hird_authskip', false);
+  var ch = document.querySelector('.aud-chip-change'); if (ch) ch.style.display = '';
+  closeM('set-modal'); setCloud('off'); showAuth('login');
+}
+
+// ── Admin: users & invite ──
+function inviteLink() {
+  return location.origin + location.pathname + '#join=' + btoa(serverUrl()).replace(/=+$/, '');
+}
+function shareInvite() {
+  if (!serverUrl()) { toast('Connect cloud sync first.', 'err'); return; }
+  var link = inviteLink();
+  var text = 'Hirdaramani Audit Manager\n1. Open this link in Chrome: ' + link + '\n2. Register with your name, unit, a User ID (phone/email) and password.\n3. After I approve, log in. Then tap ⋮ > Install app.';
+  if (navigator.share) { navigator.share({ title: 'Audit Manager invite', text: text }).catch(function () {}); return; }
+  var t = document.getElementById('inv-text'); t.hidden = false; t.value = text; t.select();
+  try { navigator.clipboard.writeText(text).then(function () { toast('Invite copied. Paste it in WhatsApp.', 'ok'); }); } catch (e) {}
+}
+async function loadUsers() {
+  var box = document.getElementById('users-list');
+  if (!isAdmin()) { box.innerHTML = ''; return; }
+  box.innerHTML = '<p class="muted-p">Loading users...</p>';
+  try { renderUsers((await cloudCall({ action: 'listUsers' })).users); }
+  catch (e) { box.innerHTML = '<p class="muted-p" style="color:var(--c-red)">' + esc(e.message) + '</p>'; }
+}
+function renderUsers(users) {
+  var box = document.getElementById('users-list');
+  var pend = users.filter(function (u) { return u.status === 'pending'; }).length;
+  setPendingBadge(pend);
+  if (!users.length) { box.innerHTML = '<p class="muted-p">No users yet. Share the invite link with your auditors.</p>'; return; }
+  var lbl = { pending: 'Waiting', approved: 'Approved', blocked: 'Blocked', rejected: 'Rejected' };
+  box.innerHTML = users.map(function (u) {
+    var id = esc(u.id).replace(/'/g, '');
+    var b = function (st, t, cls) { return '<button class="btn btn-xs ' + cls + '" onclick="setUserStatus(\'' + id + '\',\'' + st + '\')">' + t + '</button>'; };
+    var acts = u.status === 'pending' ? b('approved', '✔ Approve', 'btn-end') + b('rejected', 'Reject', 'btn-ghost')
+             : u.status === 'approved' ? b('blocked', 'Block', 'btn-ghost')
+             : b('approved', 'Approve', 'btn-end') + b('delete', 'Delete', 'btn-ghost');
+    return '<div class="usr ' + u.status + '"><div class="usr-b"><b>' + esc(u.name) + '</b><span>' + esc(u.unit) + ' · ID: ' + esc(u.id) +
+      (u.lastLogin ? ' · last login ' + new Date(u.lastLogin).toLocaleDateString('en-GB') : '') + '</span></div>' +
+      '<span class="usr-st">' + lbl[u.status] + '</span><div class="usr-a">' + acts + '</div></div>';
+  }).join('');
+}
+async function setUserStatus(id, st) {
+  if (st === 'delete' && !confirm('Delete this user? They will need to register again.')) return;
+  try { renderUsers((await cloudCall({ action: 'setUser', userId: id, status: st })).users); toast(st === 'approved' ? 'User approved.' : 'Saved.', 'ok'); }
+  catch (e) { toast(e.message, 'err'); }
+}
+function setPendingBadge(n) {
+  var g = document.querySelector('.hdr-btn[title=Settings]'); if (!g) return;
+  g.classList.toggle('has-pend', n > 0); g.setAttribute('data-n', n > 0 ? n : '');
+  if (n > 0 && lsGet('hird_pendseen', 0) !== n) { lsSet('hird_pendseen', n); toast(n + ' new user request' + (n > 1 ? 's' : '') + ' waiting. Open Settings → Users.', 'ok'); }
+}
+function syncAccountUi() {
+  var u = userInfo(), adm = isAdmin() && cloudOn();
+  document.getElementById('acct-admin').hidden = !!u;
+  document.getElementById('acct-user').hidden = !u;
+  if (u) document.getElementById('acct-who').textContent = u.name + ' · ' + u.unit;
+  document.getElementById('users-sec').hidden = !adm;
+  if (adm) loadUsers();
+}
+
+function initV15() {
+  // invite link: #join=<base64 server url>
+  var m = location.hash.match(/#join=([A-Za-z0-9+/_-]+)/);
+  if (m) {
+    try {
+      var url = atob(m[1].replace(/-/g, '+').replace(/_/g, '/'));
+      if (/^https:\/\/script\.google(usercontent)?\.com\//.test(url)) {
+        lsSet('hird_server', url);
+        var c = cloudCfg(); if (!c.key) { c.url = url; lsSet('hird_cloud', c); }
+        lsSet('hird_authskip', false);
+      }
+    } catch (e) {}
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}
+  }
+  fillRegForm();
+  var u = userInfo(); if (u) applyUser(u);
+  var c2 = cloudCfg();
+  if (serverUrl() && !c2.key && !lsGet('hird_authskip', false)) showAuth();
+}
+initV15();
+
+document.getElementById('au-logo').src='data:image/png;base64,'+LOGO_B64;
+// ═══ v16: save Excel files straight into a folder on the PC ═══
+var folderHandle = null, folderOk = false;
+function folderSupported() { return typeof window.showDirectoryPicker === 'function'; }
+async function loadFolder() {
+  try { var m = await idbGet('meta', 'folder'); folderHandle = (m && m.value) || null; } catch (e) {}
+  if (folderHandle) { try { folderOk = (await folderHandle.queryPermission({ mode: 'readwrite' })) === 'granted'; } catch (e) { folderOk = false; } }
+  syncFolderUi();
+}
+function syncFolderUi() {
+  var nm = folderHandle ? folderHandle.name : '';
+  var t = !folderSupported() && !folderHandle ? 'This browser cannot pick a folder (phones). Files go to Downloads.'
+        : nm ? ('Saving to folder: ' + nm + '  (one sub-folder per unit, e.g. ' + nm + '/R4)') : 'No folder chosen. Files go to Downloads.';
+  ['fold-name', 'saved-folder'].forEach(function (id) { var el = document.getElementById(id); if (el) el.textContent = t; });
+  var rm = document.getElementById('fold-rm'); if (rm) rm.style.display = nm ? '' : 'none';
+  var ch = document.getElementById('fold-pick'); if (ch) ch.disabled = !folderSupported();
+}
+async function chooseFolder() {
+  if (!folderSupported()) { toast('Choosing a folder works in Chrome or Edge on a PC. On a phone, files go to Downloads.', 'err'); return; }
+  try {
+    var h = await window.showDirectoryPicker({ id: 'hb-audit', mode: 'readwrite' });
+    folderHandle = h; folderOk = true;
+    await idbPut('meta', { key: 'folder', value: h });
+    syncFolderUi(); toast('Folder set: ' + h.name, 'ok');
+  } catch (e) { if (e.name !== 'AbortError') toast('Could not use this folder: ' + e.message, 'err'); }
+}
+function removeFolder() { folderHandle = null; folderOk = false; idbDelete('meta', 'folder').catch(function () {}); syncFolderUi(); toast('Files will go to Downloads.', 'ok'); }
+// must run inside a tap/click, because the browser may ask "Allow this site to save in the folder?"
+async function prepFolder() {
+  if (!folderHandle) return false;
+  try {
+    var o = { mode: 'readwrite' };
+    if ((await folderHandle.queryPermission(o)) === 'granted') { folderOk = true; return true; }
+    folderOk = (await folderHandle.requestPermission(o)) === 'granted';
+  } catch (e) { folderOk = false; }
+  if (!folderOk) toast('Folder access was not allowed, so the file goes to Downloads.', 'err');
+  return folderOk;
+}
+async function freeName(dir, name) {
+  var base = name.replace(/\.xlsx$/i, ''), n = name, i = 2;
+  for (;;) { try { await dir.getFileHandle(n); n = base + ' (' + (i++) + ').xlsx'; } catch (e) { return n; } }
+}
+async function saveOut(blob, name, list) {
+  if (!folderHandle || !folderOk) return null;
+  try {
+    var codes = [];
+    (list || []).forEach(function (f) { ((f.unit || '').match(/\(([A-Z]\d+)\)/g) || []).forEach(function (x) { x = x.replace(/[()]/g, ''); if (codes.indexOf(x) === -1) codes.push(x); }); });
+    var sub = codes.join('-'), dir = folderHandle;
+    if (sub) dir = await folderHandle.getDirectoryHandle(sub, { create: true });
+    var fn = await freeName(dir, name);
+    var fh = await dir.getFileHandle(fn, { create: true });
+    var w = await fh.createWritable(); await w.write(blob); await w.close();
+    return folderHandle.name + '/' + (sub ? sub + '/' : '') + fn;
+  } catch (e) { toast('Could not save in the folder (' + e.message + '). Downloading instead.', 'err'); return null; }
+}
+loadFolder();
 
 
 
