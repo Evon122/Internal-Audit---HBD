@@ -1532,7 +1532,19 @@ body.pc .copy.main-copy{padding-bottom:24px}
 .au-acts button{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;border-radius:99px;padding:8px 14px;font:600 13px Inter,Roboto,'Segoe UI',Arial,sans-serif;cursor:pointer;display:flex;align-items:center;gap:6px}
 .au-acts button:hover{background:rgba(255,255,255,.2)}
 .au-acts button.tour{background:#f08c46;border-color:#f08c46}
-#auth .au-box{max-width:420px;margin:0;background:rgba(255,255,255,.97)}
+#auth .au-box{max-width:420px;margin:0;background:rgba(255,255,255,.12)!important;backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border:1px solid rgba(255,255,255,.28);box-shadow:0 20px 50px rgba(0,0,0,.35)!important;color:#fff!important}
+#auth .au-box label{color:#dbe6f3!important}
+#auth .au-box input,#auth .au-box select{background:rgba(255,255,255,.14)!important;border:1.5px solid rgba(255,255,255,.32)!important;color:#fff!important}
+#auth .au-box input::placeholder{color:rgba(255,255,255,.6)}
+#auth .au-box select option{color:#142235}
+#auth .au-box input:focus,#auth .au-box select:focus{border-color:#fff!important;background:rgba(255,255,255,.2)!important}
+#auth .au-box .seg{background:rgba(255,255,255,.14)!important}#auth .au-box .seg button{color:#e6eef8!important}#auth .au-box .seg button.on{background:#fff!important;color:#1d4f91!important}
+#auth .au-box .au-note,#auth .au-box p{color:#cfdcec!important}
+#auth .au-box .au-adm,#auth .au-box .au-skip,#auth .au-box a{color:#fff!important}
+#auth .au-box .au-err{color:#ffb4ab!important}
+#auth .au-box h3{color:#fff}
+#auth label.au-agree{color:#e6eef8!important}#auth label.au-agree a{color:#ffd58a!important}
+#auth .au-box .btn-primary{background:#f08c46!important;box-shadow:0 6px 16px rgba(240,140,70,.35)!important}
 #auth .au-box .au-logo{display:none}
 .au-copy{color:#c4d3e6;font-size:12px;text-align:center;padding:6px 0 4px;width:100%}
 #auth label.au-agree{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:#33445a;margin:14px 0 0}
@@ -2179,6 +2191,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     <div class="adm-card" id="adm-units"></div>
     <div class="sp-g">WHO HAS ACCESS</div>
     <div class="adm-card" id="adm-access"><p class="muted-p">Loading...</p></div>
+    <div class="sp-g">STORAGE</div>
+    <div class="adm-card" id="adm-store"><p class="muted-p">Loading...</p></div>
     <div class="sp-g">CONTACT INFO (EVERYONE SEES THIS)</div>
     <form class="adm-card" onsubmit="saveContact(event)" style="display:grid;gap:8px">
       <span style="font-size:12.5px;color:#6b717a">Shown on the login page and in "Contact admin" on every phone and PC. Change it here and everyone gets the update.</span>
@@ -2199,7 +2213,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     </form>
     <div class="sp-g">REPORTS</div>
     <div class="adm-card adm-srv"><span>All units in one Excel<br><span style="font-size:12.5px;color:#6b717a">Summary sheet + one sheet per unit</span></span>
-      <span class="set-btns"><button class="btn btn-primary btn-sm" onclick="exportAllUnits()">&#11015; All units Excel</button><button class="btn btn-ghost btn-sm" onclick="emailReportNow()">&#9993; Email overdue list</button></span></div>
+      <span class="set-btns"><button class="btn btn-primary btn-sm" onclick="exportAllUnits()">&#11015; All units Excel</button></span></div>
     <div class="sp-g">USERS &amp; APPROVALS</div>
     <div class="adm-card" id="adm-users-slot"></div>
     <div class="sp-g">ADMIN ACCOUNT</div>
@@ -2277,7 +2291,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       <li>Findings, photos and reports are confidential company information. Do not share them outside the company without permission.</li>
       <li>Take photos of the workplace issue, not of people. If a person must be in a photo, avoid showing their face.</li>
       <li>Write findings honestly and correctly. Do not delete or change another auditor&#39;s work without reason.</li>
-      <li>Data is stored in the company admin&#39;s Google Drive. The admin can see all units, and can approve, block or remove any user or device.</li>
+      <li>Data is stored on the company&#39;s private server, managed by the admin. The admin can see all units, and can approve, block or remove any user or device.</li>
       <li>The admin can see which devices use your ID and when they were last used, to keep the app safe.</li>
       <li>If you leave the company or lose your phone, tell the admin at once so your access can be removed.</li>
     </ol>
@@ -2422,12 +2436,12 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       </div></div>
     <div class="set-row" style="align-items:flex-start"><div style="max-width:360px"><h4>&#128194; Save folder (PC)</h4><p id="fold-name"></p></div>
       <div class="set-btns"><button class="btn btn-primary btn-sm" id="fold-pick" onclick="chooseFolder()">Choose folder</button><button class="btn btn-ghost btn-sm" id="fold-rm" onclick="removeFolder()">Remove</button></div></div>
-    <div class="set-row" style="align-items:flex-start"><div style="max-width:360px"><h4>&#9729; Cloud sync &amp; team (Google Drive)</h4><p>Keeps phone and PC in sync and saves a safe copy automatically in the admin's Google Drive. The admin sees all units; approved auditors see only their own unit. <a href="#" onclick="openM('gas-modal');return false">Setup guide (5 min)</a></p></div>
+    <div class="set-row" style="align-items:flex-start"><div style="max-width:360px"><h4>&#9729; Cloud sync &amp; team</h4><p>Keeps phone and PC in sync and keeps a safe copy on the company's private server. The admin sees all units; approved auditors see only their own unit. <a href="#" onclick="openM('gas-modal');return false">Setup guide (5 min)</a></p></div>
       <div class="set-col">
         <div id="acct-admin" class="set-col" style="max-width:none">
         <div id="cl-done" class="cl-done" hidden><span>&#10004; Server connected</span><button class="btn btn-ghost btn-sm" onclick="showCloudFields()">Change server</button></div>
         <div id="cl-fields" class="set-col" style="max-width:none">
-        <input class="set-in" type="text" id="cl-url" name="hb-srv" placeholder="Google Script web app URL (.../exec)" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore>
+        <input class="set-in" type="text" id="cl-url" name="hb-srv" placeholder="Server link (https://audit-api.<your-name>.workers.dev)" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore>
         <input class="set-in key-mask" type="text" id="cl-key" name="hb-akey" placeholder="Admin key" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore>
         </div>
         <label class="keep-row" style="margin:0"><input type="checkbox" id="cl-auto" checked onchange="var c=cloudCfg();c.auto=this.checked;lsSet('hird_cloud',c)"> Sync automatically</label>
@@ -2544,516 +2558,505 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 </div></div>
 
 <div class="modal-bg hidden" id="gas-modal"><div class="modal wide">
-  <div class="modal-hdr"><h3>&#9729; Set up Cloud sync (free)</h3><button class="modal-x" onclick="closeM('gas-modal')">&#215;</button></div>
+  <div class="modal-hdr"><h3>&#9729; Set up the server (free, Cloudflare)</h3><button class="modal-x" onclick="closeM('gas-modal')">&#215;</button></div>
   <div class="modal-body scroll">
     <ol class="steps">
-      <li><b>Admin only, once.</b> On a computer open <b>script.google.com</b> with the admin Google account &rarr; <b>New project</b>.</li>
-      <li>Delete the sample code, tap <b>Copy script</b> below, paste it there. Change <code>CHANGE-ME-ADMIN</code> to your own secret admin key. Save.</li>
-      <li><b>Deploy &rarr; New deployment</b> &rarr; <b>Web app</b>. Execute as <b>Me</b>, access <b>Anyone</b> &rarr; Deploy. Copy the <b>Web app URL</b> (ends with <code>/exec</code>).</li>
-      <li>In this app: Settings &rarr; Cloud sync &rarr; paste the URL and your admin key &rarr; <b>Connect &amp; test</b>.</li>
-      <li>Settings &rarr; <b>Users</b> &rarr; <b>Share invite link</b> to your auditors on WhatsApp.</li>
-      <li>Each auditor opens the link, registers with their own ID and password. You tap <b>Approve</b>. Done.</li>
+      <li><b>Admin only, once, on a computer.</b> Open <b>dash.cloudflare.com</b> &rarr; <b>Sign up</b> (free, no card).</li>
+      <li><b>Storage &amp; Databases &rarr; D1</b> &rarr; <b>Create database</b> &rarr; name <code>hb-main</code> &rarr; Create. Again: <code>hb-photos-1</code>.</li>
+      <li><b>Compute (Workers) &rarr; Workers &amp; Pages &rarr; Create</b> &rarr; <b>Start with Hello World</b> &rarr; name <code>audit-api</code> &rarr; <b>Deploy</b>.</li>
+      <li>Open the worker &rarr; <b>Edit code</b>. Delete everything, tap <b>Copy server code</b> below and paste. Change <code>CHANGE-ME-ADMIN</code> to your own secret admin key &rarr; <b>Deploy</b>.</li>
+      <li>Worker &rarr; <b>Settings &rarr; Bindings &rarr; Add &rarr; D1 database</b>: Variable name <code>DB</code> &rarr; database <code>hb-main</code> &rarr; Add. Again: variable <code>PHOTOS1</code> &rarr; <code>hb-photos-1</code>.</li>
+      <li>Copy the worker link, e.g. <code>https://audit-api.yourname.workers.dev</code>.</li>
+      <li>In this app: &#9776; menu &rarr; <b>Admin login</b> &rarr; <b>First-time setup</b> &rarr; paste the link and your admin key &rarr; choose your admin User ID and password.</li>
+      <li>Admin panel &rarr; <b>Share invite link</b> to your auditors. They register, you tap <b>Approve</b>. Done.</li>
     </ol>
-    <textarea id="gas-code" readonly>/**
- * Hirdaramani Audit Management — Cloud server (Google Apps Script)
- * Data is stored in the ADMIN&#x27;s Google Drive, folder &quot;HB Audit Sync&quot;.
- *
- * HOW ACCESS WORKS (like Facebook)
- *  - Each auditor registers in the app with their own User ID + password.
- *  - The request waits until the ADMIN approves it in the app (Settings &gt; Users).
- *  - An approved auditor sees only their own unit. The admin sees all units.
- *  - The admin can block or delete any user at any time.
- *
- *  - Central (independent) auditors register as &quot;Central (All units)&quot; and can
- *    audit any unit after approval.
- *
- * SETUP (admin, once)
- *  1. Put your own secret in ADMIN_KEY below (or run makeKeys and copy the line). Save.
- *     ADMIN_KEY is the master key: it is used once to create your admin User ID and
- *     password, and later only to reset them if you forget the password.
- *  2. Deploy &gt; New deployment &gt; Web app.  Execute as: Me.  Who has access: Anyone.
- *  3. In the app: menu &gt; Admin login &gt; First-time setup: server link + ADMIN_KEY +
- *     your new admin User ID and password.
- *  4. Admin panel &gt; &quot;Share invite link&quot; and send it to your auditors.
- *  5. (Optional) Weekly overdue email: choose the function setupWeeklyEmail at the
- *     top and press Run once (allow access). Every Sunday morning the admin&#x27;s Gmail
- *     gets the overdue findings of every unit.
- *  Direct reports go by WhatsApp; the server keeps a separate copy for the admin.
- *  Admin panel &gt; &quot;Who has access&quot; shows approved people, who is online now and each
- *  person&#x27;s devices (the admin can sign one device out).
- *  After changing this script: Deploy &gt; Manage deployments &gt; Edit &gt; New version &gt; Deploy.
- */
-var ADMIN_KEY = &#x27;CHANGE-ME-ADMIN&#x27;;
-var ROOT = &#x27;HB Audit Sync&#x27;;
-var CENTRAL = &#x27;Central (All units)&#x27;;
+    <p style="font-size:12px;color:var(--c-muted)">Free plan: each database holds 500 MB. Photos go to the photo databases. When the Admin panel shows photos are nearly full, create <code>hb-photos-2</code> and bind it as <code>PHOTOS2</code> (up to <code>PHOTOS9</code>). Nothing sleeps or pauses.</p>
+    <textarea id="gas-code" readonly>// Hirdaramani Audit Management — server (Cloudflare Worker + D1, free plan)
+// No Google. Your data stays in your own Cloudflare account.
+//
+// HOW ACCESS WORKS (like Facebook)
+//  - Each auditor registers in the app with their own User ID + password.
+//  - The request waits until the ADMIN approves it in the app (Admin panel &gt; Users).
+//  - An approved auditor sees only their own unit. Central auditors and the admin see all units.
+//  - The admin can block or delete any user, or sign out any single device.
+//
+// STORAGE
+//  - DB       : main database (users, findings text, reports, settings). Bind as &quot;DB&quot;.
+//  - PHOTOS1… : photo databases. Bind as &quot;PHOTOS1&quot;, &quot;PHOTOS2&quot; … up to &quot;PHOTOS9&quot;.
+//    Each free database holds 500 MB. When one is full, new photos go to the next one.
+//    Add one more any time: create a D1 database, bind it with the next number.
+//
+// ADMIN_KEY is the master key: used once to create your admin login (and to reset it if
+// you forget the password). Never give it to auditors.
 
-function makeKeys() {
-  Logger.log(&quot;var ADMIN_KEY = &#x27;&quot; + Utilities.getUuid().replace(/-/g, &#x27;&#x27;).slice(0, 16) + &quot;&#x27;;&quot;);
-}
+const ADMIN_KEY = &#x27;CHANGE-ME-ADMIN&#x27;;
+const CENTRAL = &#x27;Central (All units)&#x27;;
+const ONLINE_MS = 5 * 60 * 1000;
 
-function doGet() { return out({ ok: true, app: &#x27;hb-audit-sync&#x27;, v: 3 }); }
+const CORS = {
+  &#x27;Access-Control-Allow-Origin&#x27;: &#x27;*&#x27;,
+  &#x27;Access-Control-Allow-Headers&#x27;: &#x27;content-type&#x27;,
+  &#x27;Access-Control-Allow-Methods&#x27;: &#x27;POST, GET, OPTIONS&#x27;,
+};
+const SCHEMA = [
+  &#x27;CREATE TABLE IF NOT EXISTS users (id TEXT PRIMARY KEY, name TEXT, unit TEXT, hash TEXT, status TEXT, created INTEGER, token TEXT, last_login INTEGER DEFAULT 0, must_change INTEGER DEFAULT 0, pic TEXT DEFAULT \&#x27;\&#x27;)&#x27;,
+  &#x27;CREATE INDEX IF NOT EXISTS users_token ON users (token)&#x27;,
+  &#x27;CREATE TABLE IF NOT EXISTS admins (id TEXT PRIMARY KEY, hash TEXT, token TEXT, created INTEGER, last_login INTEGER DEFAULT 0, pic TEXT DEFAULT \&#x27;\&#x27;)&#x27;,
+  &#x27;CREATE TABLE IF NOT EXISTS items (id TEXT PRIMARY KEY, unit TEXT, code TEXT, deleted INTEGER DEFAULT 0, num INTEGER DEFAULT 0, updated_at INTEGER DEFAULT 0, srv_at INTEGER DEFAULT 0, data TEXT)&#x27;,
+  &#x27;CREATE INDEX IF NOT EXISTS items_srv ON items (srv_at)&#x27;,
+  &#x27;CREATE INDEX IF NOT EXISTS items_code ON items (code)&#x27;,
+  &#x27;CREATE TABLE IF NOT EXISTS counters (code TEXT PRIMARY KEY, n INTEGER)&#x27;,
+  &#x27;CREATE TABLE IF NOT EXISTS config (k TEXT PRIMARY KEY, v TEXT)&#x27;,
+  &#x27;CREATE TABLE IF NOT EXISTS reports (id TEXT PRIMARY KEY, by_user TEXT, time INTEGER, data TEXT)&#x27;,
+  &#x27;CREATE TABLE IF NOT EXISTS files (id TEXT PRIMARY KEY, kind TEXT, name TEXT, data TEXT, created INTEGER)&#x27;,
+  &#x27;CREATE TABLE IF NOT EXISTS devices (ukey TEXT, dev TEXT, name TEXT, first INTEGER, last INTEGER, kicked INTEGER DEFAULT 0, PRIMARY KEY (ukey, dev))&#x27;,
+];
+const PHOTO_SCHEMA = [&#x27;CREATE TABLE IF NOT EXISTS photos (id TEXT PRIMARY KEY, data TEXT, created INTEGER)&#x27;];
 
-function doPost(e) {
-  var req;
-  try { req = JSON.parse(e.postData.contents); } catch (x) { return out({ ok: false, error: &#x27;Bad request&#x27; }); }
-  if (String(ADMIN_KEY).indexOf(&#x27;CHANGE-ME&#x27;) === 0) return out({ ok: false, error: &#x27;Admin has not set ADMIN_KEY in the script yet&#x27; });
-  try {
-    if (req.action === &#x27;register&#x27;) return out(register(req));
-    if (req.action === &#x27;login&#x27;) return out(login(req));
-    if (req.action === &#x27;adminSetup&#x27;) return out(adminSetup(req));
-    if (req.action === &#x27;adminLogin&#x27;) return out(adminLogin(req));
-    if (req.action === &#x27;publicInfo&#x27;) { var cf = readDb().db.config || {}; return out({ ok: true, contact: cf.contact || null }); }
-    var who = whoIs(req &amp;&amp; req.key);
-    if (!who) return out({ ok: false, error: &#x27;Not signed in or access removed by admin&#x27;, code: &#x27;auth&#x27; });
-    if (!touchDevice(who, req)) return out({ ok: false, error: &#x27;The admin signed this device out. Please log in again.&#x27;, code: &#x27;auth&#x27; });
-    switch (req.action) {
-      case &#x27;setPic&#x27;:        return out(setPic(who, req.pic));
-      case &#x27;hello&#x27;:         return out({ ok: true, pic: who.pic || &#x27;&#x27;, time: Date.now(), role: roleOf(who), units: who.units, name: who.name, adminId: who.adminId || &#x27;&#x27;, pending: who.admin ? pendingCount() : 0, inbox: inboxCount(who), receiver: isReceiver(who) });
-      case &#x27;missingPhotos&#x27;: return out({ ok: true, missing: missingPhotos(req.pids || []) });
-      case &#x27;putPhoto&#x27;:      putPhoto(req.pid, req.data); return out({ ok: true });
-      case &#x27;getPhotos&#x27;:     return out({ ok: true, photos: getPhotos(who, req.pids || []) });
-      case &#x27;sync&#x27;:          return out(sync(who, req));
-      case &#x27;putArchive&#x27;:    return out({ ok: true, url: putArchive(who, req.name, req.b64) });
-      case &#x27;listArchives&#x27;:  return out({ ok: true, items: listArchives(who) });
-      case &#x27;getArchive&#x27;:    return out({ ok: true, b64: getArchive(who, req.id) });
-      case &#x27;listUsers&#x27;:     if (!who.admin) break; return out({ ok: true, users: listUsers() });
-      case &#x27;setUser&#x27;:       if (!who.admin) break; setUser(req.userId, req.status); return out({ ok: true, users: listUsers() });
-      case &#x27;adminChange&#x27;:   if (!who.admin) break; return out(adminChange(req));
-      case &#x27;resetPw&#x27;:       if (!who.admin) break; return out(resetPw(req.userId));
-      case &#x27;emailReport&#x27;:   if (!who.admin) break; return out({ ok: true, sent: weeklyOverdueEmail() });
-      case &#x27;access&#x27;:        if (!who.admin) break; return out(accessInfo());
-      case &#x27;kickDevice&#x27;:    if (!who.admin) break; kickDevice(req.who, req.target); return out(accessInfo());
-      case &#x27;delReport&#x27;:     if (!who.admin) break; return out(delReport(req.id));
-      case &#x27;sendReport&#x27;:    return out(sendReport(who, req));
-      case &#x27;listReports&#x27;:   return out(listReports(who));
-      case &#x27;reportFile&#x27;:    return out(reportFile(who, req.id));
-      case &#x27;readReport&#x27;:    return out(readReport(who, req.id));
-      case &#x27;changePw&#x27;:      if (who.admin || !who.userId) break; return out(changePw(who.userId, req.oldPassword, req.newPassword));
+let readyMain = false;
+const readyPh = {};
+const seen = new Map();
+const full = {};
+
+export default {
+  async fetch(request, env) {
+    if (request.method === &#x27;OPTIONS&#x27;) return new Response(&#x27;ok&#x27;, { headers: CORS });
+    if (request.method !== &#x27;POST&#x27;) return out({ ok: true, app: &#x27;hb-audit-sync&#x27;, v: 5, db: !!env.DB, photoDbs: photoDbs(env).length });
+    let body;
+    try { body = JSON.parse(await request.text()); } catch (_) { return out({ ok: false, error: &#x27;Bad request&#x27; }); }
+    if (String(ADMIN_KEY).indexOf(&#x27;CHANGE-ME&#x27;) === 0) return out({ ok: false, error: &#x27;Admin has not set ADMIN_KEY in the server code yet&#x27; });
+    if (!env.DB) return out({ ok: false, error: &#x27;Server setup: bind the D1 database as &quot;DB&quot;&#x27; });
+    try {
+      if (!readyMain) { await env.DB.batch(SCHEMA.map((q) =&gt; env.DB.prepare(q))); readyMain = true; }
+      return out(await handle(env, body || {}));
+    } catch (err) {
+      return out({ ok: false, error: String((err &amp;&amp; err.message) || err) });
     }
-    return out({ ok: false, error: &#x27;Not allowed&#x27; });
-  } catch (err) {
-    return out({ ok: false, error: String(err) });
-  }
-}
+  },
+};
 
-function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
-function getOrCreate(parent, name) { var it = parent.getFoldersByName(name); return it.hasNext() ? it.next() : parent.createFolder(name); }
-function folder(name) { var root = getOrCreate(DriveApp.getRootFolder(), ROOT); return name ? getOrCreate(root, name) : root; }
-function readDb() {
-  var f = folder(), it = f.getFilesByName(&#x27;db.json&#x27;);
-  var file = it.hasNext() ? it.next() : f.createFile(&#x27;db.json&#x27;, &#x27;{&quot;items&quot;:{},&quot;config&quot;:null,&quot;users&quot;:{}}&#x27;, &#x27;application/json&#x27;);
-  var db = JSON.parse(file.getBlob().getDataAsString() || &#x27;{}&#x27;);
-  db.items = db.items || {}; db.users = db.users || {};
-  return { file: file, db: db };
+// ── helpers ──
+function out(o) { return new Response(typeof o === &#x27;string&#x27; ? o : JSON.stringify(o), { headers: { ...CORS, &#x27;Content-Type&#x27;: &#x27;application/json&#x27; } }); }
+function uid(n) { return crypto.randomUUID().replace(/-/g, &#x27;&#x27;).slice(0, n || 32); }
+async function sha256hex(s) {
+  const d = await crypto.subtle.digest(&#x27;SHA-256&#x27;, new TextEncoder().encode(s));
+  return Array.from(new Uint8Array(d)).map((b) =&gt; (&#x27;0&#x27; + b.toString(16)).slice(-2)).join(&#x27;&#x27;);
 }
-function withDb(fn) {
-  var lock = LockService.getScriptLock();
-  lock.waitLock(30000);
-  try { var r = readDb(); var res = fn(r.db); r.file.setContent(JSON.stringify(r.db)); return res; }
-  finally { lock.releaseLock(); }
+function hashPw(id, pw) { return sha256hex(&#x27;hb|&#x27; + String(id).toLowerCase() + &#x27;|&#x27; + pw); }
+function cleanId(id) { return String(id || &#x27;&#x27;).trim().toLowerCase(); }
+function codesOf(unitText) { return (String(unitText || &#x27;&#x27;).match(/\(([A-Z]\d+)\)/g) || []).map((x) =&gt; x.replace(/[()]/g, &#x27;&#x27;)); }
+function roleOf(who) { return who.admin ? &#x27;admin&#x27; : who.central ? &#x27;central&#x27; : &#x27;unit&#x27;; }
+function allowed(who, item) {
+  if (who.admin || who.central) return true;
+  return codesOf(item &amp;&amp; item.unit).some((c) =&gt; who.units.indexOf(c) !== -1);
+}
+function photoDbs(env) { const a = []; for (let i = 1; i &lt;= 9; i++) if (env[&#x27;PHOTOS&#x27; + i]) a.push({ n: i, db: env[&#x27;PHOTOS&#x27; + i] }); return a; }
+async function phReady(p) { if (!readyPh[p.n]) { await p.db.batch(PHOTO_SCHEMA.map((q) =&gt; p.db.prepare(q))); readyPh[p.n] = true; } }
+function chunks(a, n) { const r = []; for (let i = 0; i &lt; a.length; i += n) r.push(a.slice(i, i + n)); return r; }
+function qs(n) { return new Array(n).fill(&#x27;?&#x27;).join(&#x27;,&#x27;); }
+async function pendingCount(env) { const r = await env.DB.prepare(&quot;SELECT COUNT(*) AS n FROM users WHERE status = &#x27;pending&#x27;&quot;).first(); return r ? r.n : 0; }
+async function getConfig(env) { const r = await env.DB.prepare(&quot;SELECT v FROM config WHERE k = &#x27;config&#x27;&quot;).first(); return r ? JSON.parse(r.v) : null; }
+
+// ── entry ──
+async function handle(env, req) {
+  const a = req.action;
+  if (a === &#x27;register&#x27;) return await register(env, req);
+  if (a === &#x27;login&#x27;) return await login(env, req);
+  if (a === &#x27;adminSetup&#x27;) return await adminSetup(env, req);
+  if (a === &#x27;adminLogin&#x27;) return await adminLogin(env, req);
+  if (a === &#x27;publicInfo&#x27;) { const cf = (await getConfig(env)) || {}; return { ok: true, contact: cf.contact || null }; }
+  const who = await whoIs(env, req.key);
+  if (!who) return { ok: false, error: &#x27;Not signed in or access removed by admin&#x27;, code: &#x27;auth&#x27; };
+  if (!(await touchDevice(env, who, req))) return { ok: false, error: &#x27;The admin signed this device out. Please log in again.&#x27;, code: &#x27;auth&#x27; };
+  switch (a) {
+    case &#x27;setPic&#x27;: return await setPic(env, who, req.pic);
+    case &#x27;hello&#x27;: return { ok: true, pic: who.pic || &#x27;&#x27;, time: Date.now(), role: roleOf(who), units: who.units, name: who.name, adminId: who.adminId || &#x27;&#x27;, pending: who.admin ? await pendingCount(env) : 0, inbox: 0, receiver: false };
+    case &#x27;missingPhotos&#x27;: return { ok: true, missing: await missingPhotos(env, req.pids || []) };
+    case &#x27;putPhoto&#x27;: await putPhoto(env, req.pid, req.data); return { ok: true };
+    case &#x27;getPhotos&#x27;: return { ok: true, photos: await getPhotos(env, req.pids || []) };
+    case &#x27;sync&#x27;: return await sync(env, who, req);
+    case &#x27;putArchive&#x27;: return { ok: true, url: await putArchive(env, who, req.name, req.b64) };
+    case &#x27;listArchives&#x27;: return { ok: true, items: await listArchives(env, who) };
+    case &#x27;getArchive&#x27;: return { ok: true, b64: await getArchive(env, who, req.id) };
+    case &#x27;listUsers&#x27;: if (!who.admin) break; return { ok: true, users: await listUsers(env) };
+    case &#x27;setUser&#x27;: if (!who.admin) break; await setUser(env, req.userId, req.status); return { ok: true, users: await listUsers(env) };
+    case &#x27;adminChange&#x27;: if (!who.admin) break; return await adminChange(env, req);
+    case &#x27;resetPw&#x27;: if (!who.admin) break; return await resetPw(env, req.userId);
+    case &#x27;access&#x27;: if (!who.admin) break; return await accessInfo(env);
+    case &#x27;kickDevice&#x27;: if (!who.admin) break; await kickDevice(env, req.who, req.target); return await accessInfo(env);
+    case &#x27;delReport&#x27;: if (!who.admin) break; await env.DB.prepare(&#x27;DELETE FROM reports WHERE id = ?&#x27;).bind(String(req.id || &#x27;&#x27;)).run(); return { ok: true };
+    case &#x27;sendReport&#x27;: return await sendReport(env, who, req);
+    case &#x27;listReports&#x27;: return await listReports(env, who);
+    case &#x27;reportFile&#x27;: return await reportFile(env, who, req.id);
+    case &#x27;readReport&#x27;: return { ok: true };
+    case &#x27;changePw&#x27;: if (who.admin || !who.userId) break; return await changePw(env, who.userId, req.oldPassword, req.newPassword);
+    case &#x27;storage&#x27;: if (!who.admin) break; return await storageInfo(env);
+  }
+  return { ok: false, error: &#x27;Not allowed&#x27; };
 }
 
 // ── Users ──
-function hashPw(id, pw) {
-  var d = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, &#x27;hb|&#x27; + String(id).toLowerCase() + &#x27;|&#x27; + pw);
-  return d.map(function (b) { return (&#x27;0&#x27; + (b &amp; 255).toString(16)).slice(-2); }).join(&#x27;&#x27;);
-}
-function cleanId(id) { return String(id || &#x27;&#x27;).trim().toLowerCase(); }
-function register(req) {
-  var id = cleanId(req.userId), pw = String(req.password || &#x27;&#x27;);
+async function register(env, req) {
+  const id = cleanId(req.userId), pw = String(req.password || &#x27;&#x27;);
   if (id.length &lt; 3 || id.length &gt; 60) return { ok: false, error: &#x27;User ID must be 3 to 60 characters&#x27; };
   if (pw.length &lt; 4) return { ok: false, error: &#x27;Password must be at least 4 characters&#x27; };
   if (!req.name || !(codesOf(req.unit).length || req.unit === CENTRAL)) return { ok: false, error: &#x27;Choose your name and unit&#x27; };
-  return withDb(function (db) {
-    var u = db.users[id];
-    if (u &amp;&amp; u.status !== &#x27;rejected&#x27;) return { ok: false, error: &#x27;This User ID already exists. Please log in.&#x27; };
-    db.users[id] = { id: id, name: String(req.name).slice(0, 80), unit: String(req.unit).slice(0, 120), hash: hashPw(id, pw), status: &#x27;pending&#x27;, created: Date.now() };
-    return { ok: true, status: &#x27;pending&#x27; };
-  });
+  const u = await env.DB.prepare(&#x27;SELECT status FROM users WHERE id = ?&#x27;).bind(id).first();
+  if (u &amp;&amp; u.status !== &#x27;rejected&#x27;) return { ok: false, error: &#x27;This User ID already exists. Please log in.&#x27; };
+  await env.DB.prepare(&quot;INSERT OR REPLACE INTO users (id, name, unit, hash, status, created, token, last_login, must_change, pic) VALUES (?, ?, ?, ?, &#x27;pending&#x27;, ?, NULL, 0, 0, &#x27;&#x27;)&quot;)
+    .bind(id, String(req.name).slice(0, 80), String(req.unit).slice(0, 120), await hashPw(id, pw), Date.now()).run();
+  return { ok: true, status: &#x27;pending&#x27; };
 }
-function login(req) {
-  var id = cleanId(req.userId);
-  return withDb(function (db) {
-    var u = db.users[id];
-    if (!u || u.hash !== hashPw(id, String(req.password || &#x27;&#x27;))) return { ok: false, error: &#x27;Wrong User ID or password&#x27; };
-    if (u.status === &#x27;pending&#x27;) return { ok: true, status: &#x27;pending&#x27;, name: u.name };
-    if (u.status === &#x27;rejected&#x27;) return { ok: false, error: &#x27;Admin did not approve this request. You can register again.&#x27; };
-    if (u.status === &#x27;blocked&#x27;) return { ok: false, error: &#x27;Your access is blocked. Please contact the admin.&#x27; };
-    if (!u.token) u.token = Utilities.getUuid().replace(/-/g, &#x27;&#x27;);
-    u.lastLogin = Date.now();
-    return { ok: true, status: &#x27;approved&#x27;, token: u.token, name: u.name, unit: u.unit, role: u.unit === CENTRAL ? &#x27;central&#x27; : &#x27;unit&#x27;, mustChange: !!u.mustChange, pic: u.pic || &#x27;&#x27; };
-  });
+async function login(env, req) {
+  const id = cleanId(req.userId);
+  const u = await env.DB.prepare(&#x27;SELECT * FROM users WHERE id = ?&#x27;).bind(id).first();
+  if (!u || u.hash !== (await hashPw(id, String(req.password || &#x27;&#x27;)))) return { ok: false, error: &#x27;Wrong User ID or password&#x27; };
+  if (u.status === &#x27;pending&#x27;) return { ok: true, status: &#x27;pending&#x27;, name: u.name };
+  if (u.status === &#x27;rejected&#x27;) return { ok: false, error: &#x27;Admin did not approve this request. You can register again.&#x27; };
+  if (u.status === &#x27;blocked&#x27;) return { ok: false, error: &#x27;Your access is blocked. Please contact the admin.&#x27; };
+  const tok = u.token || uid();
+  await env.DB.prepare(&#x27;UPDATE users SET token = ?, last_login = ? WHERE id = ?&#x27;).bind(tok, Date.now(), id).run();
+  return { ok: true, status: &#x27;approved&#x27;, token: tok, name: u.name, unit: u.unit, role: u.unit === CENTRAL ? &#x27;central&#x27; : &#x27;unit&#x27;, mustChange: !!u.must_change, pic: u.pic || &#x27;&#x27; };
 }
-function listUsers() {
-  var db = readDb().db;
-  return Object.keys(db.users).map(function (k) {
-    var u = db.users[k];
-    return { id: u.id, name: u.name, unit: u.unit, status: u.status, created: u.created, lastLogin: u.lastLogin || 0 };
-  }).sort(function (a, b) { return (a.status === &#x27;pending&#x27; ? 0 : 1) - (b.status === &#x27;pending&#x27; ? 0 : 1) || b.created - a.created; });
+async function listUsers(env) {
+  const r = await env.DB.prepare(&#x27;SELECT id, name, unit, status, created, last_login FROM users&#x27;).all();
+  return r.results.map((u) =&gt; ({ id: u.id, name: u.name, unit: u.unit, status: u.status, created: u.created, lastLogin: u.last_login || 0 }))
+    .sort((a, b) =&gt; (a.status === &#x27;pending&#x27; ? 0 : 1) - (b.status === &#x27;pending&#x27; ? 0 : 1) || b.created - a.created);
 }
-function setUser(id, status) {
+async function setUser(env, id, status) {
   id = cleanId(id);
-  withDb(function (db) {
-    var u = db.users[id]; if (!u) throw &#x27;User not found&#x27;;
-    if (status === &#x27;delete&#x27;) { delete db.users[id]; dropDevices(&#x27;u:&#x27; + id); return; }
-    if ([&#x27;approved&#x27;, &#x27;blocked&#x27;, &#x27;rejected&#x27;, &#x27;pending&#x27;].indexOf(status) === -1) throw &#x27;Bad status&#x27;;
-    u.status = status;
-    if (status !== &#x27;approved&#x27;) { delete u.token; dropDevices(&#x27;u:&#x27; + id); }   // signs the user out at once
-  });
+  const u = await env.DB.prepare(&#x27;SELECT id FROM users WHERE id = ?&#x27;).bind(id).first();
+  if (!u) throw new Error(&#x27;User not found&#x27;);
+  if (status === &#x27;delete&#x27;) {
+    await env.DB.batch([env.DB.prepare(&#x27;DELETE FROM users WHERE id = ?&#x27;).bind(id), env.DB.prepare(&#x27;DELETE FROM devices WHERE ukey = ?&#x27;).bind(&#x27;u:&#x27; + id)]);
+    return;
+  }
+  if ([&#x27;approved&#x27;, &#x27;blocked&#x27;, &#x27;rejected&#x27;, &#x27;pending&#x27;].indexOf(status) === -1) throw new Error(&#x27;Bad status&#x27;);
+  if (status === &#x27;approved&#x27;) await env.DB.prepare(&#x27;UPDATE users SET status = ? WHERE id = ?&#x27;).bind(status, id).run();
+  else await env.DB.batch([   // signs the user out at once
+    env.DB.prepare(&#x27;UPDATE users SET status = ?, token = NULL WHERE id = ?&#x27;).bind(status, id),
+    env.DB.prepare(&#x27;DELETE FROM devices WHERE ukey = ?&#x27;).bind(&#x27;u:&#x27; + id),
+  ]);
 }
-function pendingCount() {
-  var db = readDb().db, n = 0;
-  Object.keys(db.users).forEach(function (k) { if (db.users[k].status === &#x27;pending&#x27;) n++; });
-  return n;
-}
-function roleOf(who) { return who.admin ? &#x27;admin&#x27; : who.central ? &#x27;central&#x27; : &#x27;unit&#x27;; }
-function whoIs(key) {
+async function whoIs(env, key) {
   if (!key) return null;
   if (key === ADMIN_KEY) return { admin: true, units: [], name: &#x27;Admin&#x27; };
-  var db = readDb().db;
-  var ad = db.admins || {};
-  var aids = Object.keys(ad);
-  for (var a = 0; a &lt; aids.length; a++) if (ad[aids[a]].token &amp;&amp; ad[aids[a]].token === key) return { admin: true, units: [], name: &#x27;Admin&#x27;, adminId: aids[a], pic: ad[aids[a]].pic || &#x27;&#x27; };
-  var ids = Object.keys(db.users);
-  for (var i = 0; i &lt; ids.length; i++) {
-    var u = db.users[ids[i]];
-    if (u.token &amp;&amp; u.token === key &amp;&amp; u.status === &#x27;approved&#x27;) return { admin: false, central: u.unit === CENTRAL, units: codesOf(u.unit), name: u.name, userId: u.id, pic: u.pic || &#x27;&#x27; };
-  }
+  const r = await env.DB.batch([
+    env.DB.prepare(&#x27;SELECT id, pic FROM admins WHERE token = ?&#x27;).bind(String(key)),
+    env.DB.prepare(&quot;SELECT id, name, unit, pic FROM users WHERE token = ? AND status = &#x27;approved&#x27;&quot;).bind(String(key)),
+  ]);
+  const ad = r[0].results[0];
+  if (ad) return { admin: true, units: [], name: &#x27;Admin&#x27;, adminId: ad.id, pic: ad.pic || &#x27;&#x27; };
+  const u = r[1].results[0];
+  if (u) return { admin: false, central: u.unit === CENTRAL, units: codesOf(u.unit), name: u.name, userId: u.id, pic: u.pic || &#x27;&#x27; };
   return null;
 }
 
-function codesOf(unitText) { return (String(unitText || &#x27;&#x27;).match(/\(([A-Z]\d+)\)/g) || []).map(function (x) { return x.replace(/[()]/g, &#x27;&#x27;); }); }
-function allowed(who, item) {
-  if (who.admin || who.central) return true;
-  return codesOf(item &amp;&amp; item.unit).some(function (c) { return who.units.indexOf(c) !== -1; });
-}
-
-// ── Photos ──
-function missingPhotos(pids) {
-  var have = {}, it = folder(&#x27;photos&#x27;).getFiles();
-  while (it.hasNext()) have[it.next().getName()] = 1;
-  return pids.filter(function (p) { return !have[p + &#x27;.img&#x27;]; });
-}
-function putPhoto(pid, data) {
-  if (!/^[a-z0-9]{8,64}$/i.test(pid)) throw &#x27;Bad photo id&#x27;;
-  var f = folder(&#x27;photos&#x27;);
-  if (f.getFilesByName(pid + &#x27;.img&#x27;).hasNext()) return;
-  var m = String(data).match(/^data:([^;]+);base64,(.*)$/);
-  if (!m) throw &#x27;Bad photo data&#x27;;
-  f.createFile(Utilities.newBlob(Utilities.base64Decode(m[2]), m[1], pid + &#x27;.img&#x27;));
-}
-function getPhotos(who, pids) {
-  var ok = null;
-  if (!who.admin &amp;&amp; !who.central) {
-    ok = {};
-    var db = readDb().db;
-    if (isReceiverIn(db, who)) (db.reports || []).forEach(function (r) { (r.pids || []).forEach(function (p) { ok[p] = 1; }); });
-    Object.keys(db.items).forEach(function (k) {
-      var it = db.items[k];
-      if (!it.deleted &amp;&amp; allowed(who, it)) (it.pids || []).forEach(function (p) { ok[p] = 1; });
-    });
+// ── Photos (in the photo databases) ──
+const PID = /^[a-z0-9]{8,64}$/i;
+async function missingPhotos(env, pids) {
+  pids = pids.filter((p) =&gt; PID.test(p)).slice(0, 300);
+  const have = {};
+  for (const p of photoDbs(env)) {
+    await phReady(p);
+    for (const c of chunks(pids, 90)) {
+      const r = await p.db.prepare(&#x27;SELECT id FROM photos WHERE id IN (&#x27; + qs(c.length) + &#x27;)&#x27;).bind(...c).all();
+      r.results.forEach((x) =&gt; { have[x.id] = 1; });
+    }
   }
-  var f = folder(&#x27;photos&#x27;), res = {};
-  pids.slice(0, 12).forEach(function (p) {
-    if (ok &amp;&amp; !ok[p]) return;
-    var it = f.getFilesByName(p + &#x27;.img&#x27;);
-    if (it.hasNext()) { var b = it.next().getBlob(); res[p] = &#x27;data:&#x27; + b.getContentType() + &#x27;;base64,&#x27; + Utilities.base64Encode(b.getBytes()); }
-  });
+  return pids.filter((p) =&gt; !have[p]);
+}
+async function putPhoto(env, pid, data) {
+  if (!PID.test(String(pid))) throw new Error(&#x27;Bad photo id&#x27;);
+  data = String(data || &#x27;&#x27;);
+  if (!/^data:[^;]+;base64,[A-Za-z0-9+/=]+$/.test(data)) throw new Error(&#x27;Bad photo data&#x27;);
+  if (data.length &gt; 1900000) throw new Error(&#x27;Photo is too big&#x27;);
+  const dbs = photoDbs(env);
+  if (!dbs.length) throw new Error(&#x27;Server setup: bind a photo database as &quot;PHOTOS1&quot;&#x27;);
+  let last = null;
+  for (const p of dbs) {
+    if (full[p.n]) continue;
+    try {
+      await phReady(p);
+      await p.db.prepare(&#x27;INSERT OR IGNORE INTO photos (id, data, created) VALUES (?, ?, ?)&#x27;).bind(pid, data, Date.now()).run();
+      return;
+    } catch (e) {
+      last = e;
+      if (/full|SQLITE_FULL|too large|exceed|storage/i.test(String(e &amp;&amp; e.message))) { full[p.n] = true; continue; }
+      throw e;
+    }
+  }
+  throw new Error(&#x27;Photo storage is full. Admin: add one more photo database (PHOTOS&#x27; + (dbs.length + 1) + &#x27;). &#x27; + (last ? last.message : &#x27;&#x27;));
+}
+async function getPhotos(env, pids) {
+  pids = pids.filter((p) =&gt; PID.test(p)).slice(0, 24);
+  const res = {};
+  if (!pids.length) return res;
+  for (const p of photoDbs(env)) {
+    const left = pids.filter((x) =&gt; !res[x]); if (!left.length) break;
+    await phReady(p);
+    const r = await p.db.prepare(&#x27;SELECT id, data FROM photos WHERE id IN (&#x27; + qs(left.length) + &#x27;)&#x27;).bind(...left).all();
+    r.results.forEach((x) =&gt; { res[x.id] = x.data; });
+  }
   return res;
 }
 
 // ── Findings ──
-function sync(who, req) {
-  return withDb(function (db) {
-    var now = Date.now();
-    db.counters = db.counters || {};
-    (req.items || []).forEach(function (it) {
-      if (!allowed(who, it)) return;
-      var cur = db.items[it.id];
-      if (cur &amp;&amp; !cur.deleted &amp;&amp; !allowed(who, cur)) return;
-      if (!cur || (it.updatedAt || 0) &gt; (cur.updatedAt || 0)) {
-        if (!cur) {                       // new on the server: give it the next number of its unit
-          var code = codesOf(it.unit)[0] || &#x27;X&#x27;;
-          if (!db.counters[code]) {
-            var mx = 0;
-            Object.keys(db.items).forEach(function (k) { var o = db.items[k]; if (!o.deleted &amp;&amp; codesOf(o.unit)[0] === code &amp;&amp; (o.num || 0) &gt; mx) mx = o.num; });
-            db.counters[code] = mx;
-          }
-          db.counters[code]++;
-          if (it.num !== db.counters[code]) { it.num = db.counters[code]; it.updatedAt = (it.updatedAt || 0) + 1; }
-        }
-        it.srvAt = now;
-        db.items[it.id] = it;
-      }
-    });
-    var tombs = req.tombs || {};
-    Object.keys(tombs).forEach(function (id) {
-      var cur = db.items[id];
-      if (cur &amp;&amp; !cur.deleted &amp;&amp; !allowed(who, cur)) return;
-      if (!cur || tombs[id] &gt;= (cur.updatedAt || 0)) db.items[id] = { id: Number(id) || id, deleted: true, updatedAt: tombs[id], unit: cur ? cur.unit : &#x27;&#x27;, srvAt: now };
-    });
-    var inc = req.config;
-    if (inc) {
-      db.config = db.config || { resp: {}, templates: [], updatedAt: 0 };
-      if (typeof db.config.resp !== &#x27;object&#x27; || Array.isArray(db.config.resp)) db.config.resp = {};
-      if ((inc.updatedAt || 0) &gt; (db.config.updatedAt || 0)) {
-        if (inc.resp &amp;&amp; typeof inc.resp === &#x27;object&#x27; &amp;&amp; !Array.isArray(inc.resp)) {
-          Object.keys(inc.resp).forEach(function (u) { if (allowed(who, { unit: u })) db.config.resp[u] = inc.resp[u]; });
-        }
-        if (who.admin &amp;&amp; Array.isArray(inc.templates)) db.config.templates = inc.templates;
-        if (who.admin &amp;&amp; inc.receiver &amp;&amp; typeof inc.receiver === &#x27;object&#x27;) db.config.receiver = inc.receiver;
-        if (who.admin &amp;&amp; inc.contact &amp;&amp; typeof inc.contact === &#x27;object&#x27;) db.config.contact = { name: String(inc.contact.name || &#x27;&#x27;).slice(0, 80), desig: String(inc.contact.desig || &#x27;&#x27;).slice(0, 80), phone: String(inc.contact.phone || &#x27;&#x27;).slice(0, 30), email: String(inc.contact.email || &#x27;&#x27;).slice(0, 80) };
-        db.config.updatedAt = inc.updatedAt;
-      }
+async function sync(env, who, req) {
+  const db = env.DB, now = Date.now();
+  const inc = (req.items || []).filter((it) =&gt; it &amp;&amp; it.id != null &amp;&amp; allowed(who, it)).slice(0, 2000);
+  const cur = {};
+  for (const c of chunks(inc.map((it) =&gt; String(it.id)), 90)) {
+    const r = await db.prepare(&#x27;SELECT id, unit, deleted, updated_at FROM items WHERE id IN (&#x27; + qs(c.length) + &#x27;)&#x27;).bind(...c).all();
+    r.results.forEach((x) =&gt; { cur[x.id] = x; });
+  }
+  const tombs = req.tombs || {}, tids = Object.keys(tombs).filter((id) =&gt; !cur[id]);
+  for (const c of chunks(tids, 90)) {
+    const r = await db.prepare(&#x27;SELECT id, unit, deleted, updated_at FROM items WHERE id IN (&#x27; + qs(c.length) + &#x27;)&#x27;).bind(...c).all();
+    r.results.forEach((x) =&gt; { cur[x.id] = x; });
+  }
+  // which incoming items win
+  const win = [], fresh = {};
+  inc.forEach((it) =&gt; {
+    const c = cur[String(it.id)];
+    if (c &amp;&amp; !c.deleted &amp;&amp; !allowed(who, c)) return;
+    if (!c || (it.updatedAt || 0) &gt; (c.updated_at || 0)) {
+      win.push(it);
+      if (!c) { const code = codesOf(it.unit)[0] || &#x27;X&#x27;; (fresh[code] = fresh[code] || []).push(it); }
     }
-    var since = Number(req.since || 0);
-    var items = Object.keys(db.items).map(function (k) { return db.items[k]; })
-      .filter(function (it) { return (allowed(who, it) || (it.deleted &amp;&amp; !it.unit)) &amp;&amp; (!since || (it.srvAt || 0) &gt; since); });
-    var cfg = null;
-    if (db.config) {
-      var resp = {};
-      Object.keys(db.config.resp || {}).forEach(function (u) { if (allowed(who, { unit: u })) resp[u] = db.config.resp[u]; });
-      cfg = { resp: resp, templates: db.config.templates || [], receiver: db.config.receiver || null, contact: db.config.contact || null, updatedAt: db.config.updatedAt || 0 };
-    }
-    var pend = 0;
-    if (who.admin) Object.keys(db.users).forEach(function (k) { if (db.users[k].status === &#x27;pending&#x27;) pend++; });
-    var unread = isReceiverIn(db, who) ? (db.reports || []).filter(function (r) { return !r.read; }).length : 0;
-    return { ok: true, items: items, config: cfg, time: now, role: roleOf(who), units: who.units, pending: pend, inbox: unread, receiver: isReceiverIn(db, who) };
   });
+  // numbers for new findings: next numbers of their unit (atomic)
+  const codes = Object.keys(fresh);
+  if (codes.length) {
+    const st = [];
+    codes.forEach((code) =&gt; {
+      st.push(db.prepare(&#x27;INSERT OR IGNORE INTO counters (code, n) SELECT ?, COALESCE(MAX(num), 0) FROM items WHERE code = ? AND deleted = 0&#x27;).bind(code, code));
+      st.push(db.prepare(&#x27;UPDATE counters SET n = n + ? WHERE code = ? RETURNING n&#x27;).bind(fresh[code].length, code));
+    });
+    const r = await db.batch(st);
+    codes.forEach((code, i) =&gt; {
+      const end = r[i * 2 + 1].results[0].n, list = fresh[code];
+      list.forEach((it, k) =&gt; { const n = end - list.length + 1 + k; if (it.num !== n) { it.num = n; it.updatedAt = (it.updatedAt || 0) + 1; } });
+    });
+  }
+  const writes = [];
+  win.forEach((it) =&gt; {
+    it.srvAt = now;
+    writes.push(db.prepare(&#x27;INSERT INTO items (id, unit, code, deleted, num, updated_at, srv_at, data) VALUES (?, ?, ?, 0, ?, ?, ?, ?) &#x27; +
+      &#x27;ON CONFLICT (id) DO UPDATE SET unit = excluded.unit, code = excluded.code, deleted = 0, num = excluded.num, updated_at = excluded.updated_at, srv_at = excluded.srv_at, data = excluded.data WHERE excluded.updated_at &gt; items.updated_at&#x27;)
+      .bind(String(it.id), String(it.unit || &#x27;&#x27;), codesOf(it.unit)[0] || &#x27;&#x27;, it.num || 0, it.updatedAt || 0, now, JSON.stringify(it)));
+  });
+  Object.keys(tombs).forEach((id) =&gt; {
+    const c = cur[id];
+    if (c &amp;&amp; !c.deleted &amp;&amp; !allowed(who, c)) return;
+    if (!c || tombs[id] &gt;= (c.updated_at || 0)) {
+      const unit = c ? c.unit : &#x27;&#x27;, t = { id: Number(id) || id, deleted: true, updatedAt: tombs[id], unit, srvAt: now };
+      writes.push(db.prepare(&#x27;INSERT INTO items (id, unit, code, deleted, num, updated_at, srv_at, data) VALUES (?, ?, ?, 1, 0, ?, ?, ?) &#x27; +
+        &#x27;ON CONFLICT (id) DO UPDATE SET deleted = 1, updated_at = excluded.updated_at, srv_at = excluded.srv_at, data = excluded.data&#x27;)
+        .bind(String(id), unit, codesOf(unit)[0] || &#x27;&#x27;, tombs[id] || 0, now, JSON.stringify(t)));
+    }
+  });
+  // settings shared by everyone
+  let cfg = await getConfig(env);
+  const ic = req.config;
+  if (ic) {
+    cfg = cfg || { resp: {}, templates: [], updatedAt: 0 };
+    if (typeof cfg.resp !== &#x27;object&#x27; || Array.isArray(cfg.resp)) cfg.resp = {};
+    if ((ic.updatedAt || 0) &gt; (cfg.updatedAt || 0)) {
+      if (ic.resp &amp;&amp; typeof ic.resp === &#x27;object&#x27; &amp;&amp; !Array.isArray(ic.resp)) Object.keys(ic.resp).forEach((u) =&gt; { if (allowed(who, { unit: u })) cfg.resp[u] = ic.resp[u]; });
+      if (who.admin &amp;&amp; Array.isArray(ic.templates)) cfg.templates = ic.templates;
+      if (who.admin &amp;&amp; ic.receiver &amp;&amp; typeof ic.receiver === &#x27;object&#x27;) cfg.receiver = ic.receiver;
+      if (who.admin &amp;&amp; ic.contact &amp;&amp; typeof ic.contact === &#x27;object&#x27;) cfg.contact = { name: String(ic.contact.name || &#x27;&#x27;).slice(0, 80), desig: String(ic.contact.desig || &#x27;&#x27;).slice(0, 80), phone: String(ic.contact.phone || &#x27;&#x27;).slice(0, 30), email: String(ic.contact.email || &#x27;&#x27;).slice(0, 80) };
+      cfg.updatedAt = ic.updatedAt;
+      writes.push(db.prepare(&quot;INSERT INTO config (k, v) VALUES (&#x27;config&#x27;, ?) ON CONFLICT (k) DO UPDATE SET v = excluded.v&quot;).bind(JSON.stringify(cfg)));
+    }
+  }
+  if (writes.length) await db.batch(writes);
+  // send back what changed (rows are already JSON: no re-parsing, keeps the Worker fast)
+  const since = Number(req.since || 0);
+  const rows = (await db.prepare(&#x27;SELECT unit, deleted, data FROM items WHERE srv_at &gt; ?&#x27;).bind(since).all()).results;
+  const items = rows.filter((x) =&gt; allowed(who, x) || (x.deleted &amp;&amp; !x.unit)).map((x) =&gt; x.data);
+  let outCfg = null;
+  if (cfg) {
+    const resp = {};
+    Object.keys(cfg.resp || {}).forEach((u) =&gt; { if (allowed(who, { unit: u })) resp[u] = cfg.resp[u]; });
+    outCfg = { resp, templates: cfg.templates || [], receiver: cfg.receiver || null, contact: cfg.contact || null, updatedAt: cfg.updatedAt || 0 };
+  }
+  const pend = who.admin ? await pendingCount(env) : 0;
+  return &#x27;{&quot;ok&quot;:true,&quot;items&quot;:[&#x27; + items.join(&#x27;,&#x27;) + &#x27;],&quot;config&quot;:&#x27; + JSON.stringify(outCfg) + &#x27;,&quot;time&quot;:&#x27; + now + &#x27;,&quot;role&quot;:&#x27; + JSON.stringify(roleOf(who)) +
+    &#x27;,&quot;units&quot;:&#x27; + JSON.stringify(who.units) + &#x27;,&quot;pending&quot;:&#x27; + pend + &#x27;,&quot;inbox&quot;:0,&quot;receiver&quot;:false}&#x27;;
 }
 
-// ── Saved Audits ──
+// ── Saved Audits (only if the app sends them) ──
 function archiveAllowed(who, name) {
   if (who.admin || who.central) return true;
-  var head = String(name || &#x27;&#x27;).split(&#x27;Internal Audit&#x27;)[0];
-  return who.units.some(function (u) { return head.indexOf(u) !== -1; });
+  const head = String(name || &#x27;&#x27;).split(&#x27;Internal Audit&#x27;)[0];
+  return who.units.some((u) =&gt; head.indexOf(u) !== -1);
 }
-function putArchive(who, name, b64) {
-  if (!archiveAllowed(who, name)) throw &#x27;You can only save audits of your own unit&#x27;;
-  var blob = Utilities.newBlob(Utilities.base64Decode(b64), &#x27;application/vnd.openxmlformats-officedocument.spreadsheetml.sheet&#x27;, String(name || &#x27;Audit.xlsx&#x27;));
-  return folder(&#x27;Saved Audits&#x27;).createFile(blob).getUrl();
+async function putArchive(env, who, name, b64) {
+  if (!archiveAllowed(who, name)) throw new Error(&#x27;You can only save audits of your own unit&#x27;);
+  b64 = String(b64 || &#x27;&#x27;);
+  if (b64.length &gt; 1900000) throw new Error(&#x27;File is too big for the server (max about 1.4 MB)&#x27;);
+  await env.DB.prepare(&quot;INSERT INTO files (id, kind, name, data, created) VALUES (?, &#x27;archive&#x27;, ?, ?, ?)&quot;).bind(uid(20), String(name || &#x27;Audit.xlsx&#x27;), b64, Date.now()).run();
+  return &#x27;&#x27;;
 }
-function listArchives(who) {
-  var it = folder(&#x27;Saved Audits&#x27;).getFiles(), res = [];
-  while (it.hasNext()) {
-    var x = it.next();
-    if (!archiveAllowed(who, x.getName())) continue;
-    res.push({ id: x.getId(), name: x.getName(), url: x.getUrl(), date: x.getDateCreated().getTime(), size: x.getSize() });
-  }
-  return res.sort(function (a, b) { return b.date - a.date; });
+async function listArchives(env, who) {
+  const r = await env.DB.prepare(&quot;SELECT id, name, created, LENGTH(data) AS len FROM files WHERE kind = &#x27;archive&#x27; ORDER BY created DESC&quot;).all();
+  return r.results.filter((x) =&gt; archiveAllowed(who, x.name)).map((x) =&gt; ({ id: x.id, name: x.name, url: &#x27;&#x27;, date: x.created, size: Math.round(x.len * 0.75) }));
 }
-function getArchive(who, id) {
-  var x = DriveApp.getFileById(id);
-  var inFolder = false, ps = x.getParents(), target = folder(&#x27;Saved Audits&#x27;).getId();
-  while (ps.hasNext()) if (ps.next().getId() === target) inFolder = true;
-  if (!inFolder || !archiveAllowed(who, x.getName())) throw &#x27;Not allowed&#x27;;
-  return Utilities.base64Encode(x.getBlob().getBytes());
+async function getArchive(env, who, id) {
+  const r = await env.DB.prepare(&quot;SELECT name, data FROM files WHERE kind = &#x27;archive&#x27; AND id = ?&quot;).bind(String(id || &#x27;&#x27;)).first();
+  if (!r || !archiveAllowed(who, r.name)) throw new Error(&#x27;Not allowed&#x27;);
+  return r.data;
 }
 
 // ── Admin account (User ID + password, created with the master ADMIN_KEY) ──
-function adminSetup(req) {
+async function adminSetup(env, req) {
   if (req.key !== ADMIN_KEY) return { ok: false, error: &#x27;Wrong admin key&#x27; };
-  var id = cleanId(req.userId), pw = String(req.password || &#x27;&#x27;);
+  const id = cleanId(req.userId), pw = String(req.password || &#x27;&#x27;);
   if (id.length &lt; 3) return { ok: false, error: &#x27;Admin User ID must be at least 3 characters&#x27; };
   if (pw.length &lt; 6) return { ok: false, error: &#x27;Admin password must be at least 6 characters&#x27; };
-  return withDb(function (db) {
-    var tok = Utilities.getUuid().replace(/-/g, &#x27;&#x27;);
-    db.admins = {};                      // one admin account; setting it again replaces the old one
-    db.admins[id] = { hash: hashPw(&#x27;admin|&#x27; + id, pw), token: tok, created: Date.now() };
-    return { ok: true, token: tok, adminId: id };
-  });
+  const tok = uid();
+  await env.DB.batch([   // one admin account; setting it again replaces the old one
+    env.DB.prepare(&#x27;DELETE FROM admins&#x27;),
+    env.DB.prepare(&#x27;INSERT INTO admins (id, hash, token, created) VALUES (?, ?, ?, ?)&#x27;).bind(id, await hashPw(&#x27;admin|&#x27; + id, pw), tok, Date.now()),
+  ]);
+  return { ok: true, token: tok, adminId: id };
 }
-function adminLogin(req) {
-  var id = cleanId(req.userId);
-  return withDb(function (db) {
-    var a = (db.admins || {})[id];
-    if (!a || a.hash !== hashPw(&#x27;admin|&#x27; + id, String(req.password || &#x27;&#x27;))) return { ok: false, error: &#x27;Wrong admin User ID or password&#x27; };
-    if (!a.token) a.token = Utilities.getUuid().replace(/-/g, &#x27;&#x27;);
-    a.lastLogin = Date.now();
-    return { ok: true, token: a.token, adminId: id, pic: a.pic || &#x27;&#x27; };
-  });
+async function adminLogin(env, req) {
+  const id = cleanId(req.userId);
+  const a = await env.DB.prepare(&#x27;SELECT * FROM admins WHERE id = ?&#x27;).bind(id).first();
+  if (!a || a.hash !== (await hashPw(&#x27;admin|&#x27; + id, String(req.password || &#x27;&#x27;)))) return { ok: false, error: &#x27;Wrong admin User ID or password&#x27; };
+  const tok = a.token || uid();
+  await env.DB.prepare(&#x27;UPDATE admins SET token = ?, last_login = ? WHERE id = ?&#x27;).bind(tok, Date.now(), id).run();
+  return { ok: true, token: tok, adminId: id, pic: a.pic || &#x27;&#x27; };
 }
-function adminChange(req) {
-  var id = cleanId(req.userId), pw = String(req.password || &#x27;&#x27;);
+async function adminChange(env, req) {
+  const id = cleanId(req.userId), pw = String(req.password || &#x27;&#x27;);
   if (id.length &lt; 3) return { ok: false, error: &#x27;Admin User ID must be at least 3 characters&#x27; };
   if (pw.length &lt; 6) return { ok: false, error: &#x27;Admin password must be at least 6 characters&#x27; };
-  return withDb(function (db) {
-    var tok = Utilities.getUuid().replace(/-/g, &#x27;&#x27;);
-    db.admins = {};
-    db.admins[id] = { hash: hashPw(&#x27;admin|&#x27; + id, pw), token: tok, created: Date.now() };
-    return { ok: true, token: tok, adminId: id };
-  });
+  const old = await env.DB.prepare(&quot;SELECT pic FROM admins WHERE pic != &#x27;&#x27; LIMIT 1&quot;).first();
+  const tok = uid();
+  await env.DB.batch([
+    env.DB.prepare(&#x27;DELETE FROM admins&#x27;),
+    env.DB.prepare(&#x27;INSERT INTO admins (id, hash, token, created, pic) VALUES (?, ?, ?, ?, ?)&#x27;).bind(id, await hashPw(&#x27;admin|&#x27; + id, pw), tok, Date.now(), old ? old.pic : &#x27;&#x27;),
+  ]);
+  return { ok: true, token: tok, adminId: id };
 }
 
 // ── Passwords ──
-function resetPw(id) {
+async function resetPw(env, id) {
   id = cleanId(id);
-  return withDb(function (db) {
-    var u = db.users[id]; if (!u) return { ok: false, error: &#x27;User not found&#x27; };
-    var temp = String(Math.floor(100000 + Math.random() * 900000));
-    u.hash = hashPw(id, temp); delete u.token; u.mustChange = true;
-    if (u.status === &#x27;blocked&#x27; || u.status === &#x27;rejected&#x27;) u.status = &#x27;approved&#x27;;
-    return { ok: true, temp: temp };
-  });
+  const u = await env.DB.prepare(&#x27;SELECT status FROM users WHERE id = ?&#x27;).bind(id).first();
+  if (!u) return { ok: false, error: &#x27;User not found&#x27; };
+  const temp = String(Math.floor(100000 + Math.random() * 900000));
+  const st = (u.status === &#x27;blocked&#x27; || u.status === &#x27;rejected&#x27;) ? &#x27;approved&#x27; : u.status;
+  await env.DB.prepare(&#x27;UPDATE users SET hash = ?, token = NULL, must_change = 1, status = ? WHERE id = ?&#x27;).bind(await hashPw(id, temp), st, id).run();
+  return { ok: true, temp };
 }
-function changePw(id, oldPw, newPw) {
+async function changePw(env, id, oldPw, newPw) {
   newPw = String(newPw || &#x27;&#x27;);
   if (newPw.length &lt; 4) return { ok: false, error: &#x27;New password must be at least 4 characters&#x27; };
-  return withDb(function (db) {
-    var u = db.users[id]; if (!u) return { ok: false, error: &#x27;User not found&#x27; };
-    if (u.hash !== hashPw(id, String(oldPw || &#x27;&#x27;))) return { ok: false, error: &#x27;Current password is wrong&#x27; };
-    u.hash = hashPw(id, newPw); delete u.mustChange;
-    return { ok: true };
-  });
+  const u = await env.DB.prepare(&#x27;SELECT hash FROM users WHERE id = ?&#x27;).bind(id).first();
+  if (!u) return { ok: false, error: &#x27;User not found&#x27; };
+  if (u.hash !== (await hashPw(id, String(oldPw || &#x27;&#x27;)))) return { ok: false, error: &#x27;Current password is wrong&#x27; };
+  await env.DB.prepare(&#x27;UPDATE users SET hash = ?, must_change = 0 WHERE id = ?&#x27;).bind(await hashPw(id, newPw), id).run();
+  return { ok: true };
 }
 
-// ── Weekly overdue email to the admin (Gmail of the account that deployed the script) ──
-function weeklyOverdueEmail() {
-  var db = readDb().db, today = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), &#x27;yyyy-MM-dd&#x27;), by = {}, n = 0;
-  Object.keys(db.items).forEach(function (k) {
-    var f = db.items[k];
-    if (f.deleted || f.status === &#x27;Solved&#x27; || !f.target || f.target &gt;= today) return;
-    var u = codesOf(f.unit).join(&#x27;/&#x27;) || &#x27;Unit&#x27;;
-    (by[u] = by[u] || []).push(f); n++;
-  });
-  var to = Session.getEffectiveUser().getEmail();
-  if (!to) return 0;
-  var html = &#x27;&lt;h2 style=&quot;font-family:Arial&quot;&gt;Overdue audit findings: &#x27; + n + &#x27;&lt;/h2&gt;&#x27;;
-  if (!n) html += &#x27;&lt;p style=&quot;font-family:Arial&quot;&gt;No overdue findings this week.&lt;/p&gt;&#x27;;
-  Object.keys(by).sort().forEach(function (u) {
-    html += &#x27;&lt;h3 style=&quot;font-family:Arial;margin-bottom:4px&quot;&gt;&#x27; + u + &#x27; (&#x27; + by[u].length + &#x27;)&lt;/h3&gt;&lt;table cellpadding=&quot;6&quot; style=&quot;border-collapse:collapse;font-family:Arial;font-size:13px&quot;&gt;&#x27; +
-      &#x27;&lt;tr style=&quot;background:#eef1f6&quot;&gt;&lt;th align=&quot;left&quot;&gt;No&lt;/th&gt;&lt;th align=&quot;left&quot;&gt;Finding&lt;/th&gt;&lt;th align=&quot;left&quot;&gt;Rating&lt;/th&gt;&lt;th align=&quot;left&quot;&gt;Responsible&lt;/th&gt;&lt;th align=&quot;left&quot;&gt;Target&lt;/th&gt;&lt;/tr&gt;&#x27;;
-    by[u].sort(function (a, b) { return a.target &lt; b.target ? -1 : 1; }).forEach(function (f) {
-      html += &#x27;&lt;tr style=&quot;border-top:1px solid #ddd&quot;&gt;&lt;td&gt;F-&#x27; + (&#x27;00&#x27; + (f.num || 0)).slice(-3) + &#x27;&lt;/td&gt;&lt;td&gt;&#x27; + String(f.desc || &#x27;&#x27;).replace(/&lt;/g, &#x27;&amp;lt;&#x27;) + &#x27;&lt;/td&gt;&lt;td&gt;&#x27; + (f.rating || &#x27;&#x27;) + &#x27;&lt;/td&gt;&lt;td&gt;&#x27; + String(f.resp || &#x27;&#x27;).replace(/&lt;/g, &#x27;&amp;lt;&#x27;) + &#x27;&lt;/td&gt;&lt;td style=&quot;color:#b3261e&quot;&gt;&#x27; + f.target + &#x27;&lt;/td&gt;&lt;/tr&gt;&#x27;;
-    });
-    html += &#x27;&lt;/table&gt;&#x27;;
-  });
-  MailApp.sendEmail({ to: to, subject: &#x27;Audit Management: &#x27; + n + &#x27; overdue findings&#x27;, htmlBody: html });
-  return n;
-}
-function setupWeeklyEmail() {
-  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === &#x27;weeklyOverdueEmail&#x27;) ScriptApp.deleteTrigger(t); });
-  ScriptApp.newTrigger(&#x27;weeklyOverdueEmail&#x27;).timeBased().onWeekDay(ScriptApp.WeekDay.SUNDAY).atHour(9).create();
-  Logger.log(&#x27;Weekly overdue email is ON (Sundays 9-10 am). A test email is being sent now.&#x27;);
-  weeklyOverdueEmail();
-}
-
-// ── Direct reports to one person (email + app inbox) ──
-function isReceiverIn(db, who) {
-  if (who.admin) return true;
-  var r = db.config &amp;&amp; db.config.receiver;
-  return !!(r &amp;&amp; r.userId &amp;&amp; who.userId &amp;&amp; cleanId(r.userId) === who.userId);
-}
-function isReceiver(who) { return isReceiverIn(readDb().db, who); }
-function inboxCount(who) {
-  var db = readDb().db;
-  return isReceiverIn(db, who) ? (db.reports || []).filter(function (r) { return !r.read; }).length : 0;
-}
-function sendReport(who, req) {
-  // Direct reports are sent by the auditor on WhatsApp. The server keeps a separate copy
-  // (not mixed with findings) so the admin can see every report in &quot;Direct reports&quot;.
-  var rep = {
-    id: Utilities.getUuid().replace(/-/g, &#x27;&#x27;).slice(0, 16), type: req.type === &#x27;audit&#x27; ? &#x27;audit&#x27; : &#x27;instant&#x27;,
+// ── Direct reports (sent on WhatsApp by the auditor; a separate copy is kept here) ──
+async function sendReport(env, who, req) {
+  const rep = {
+    id: uid(16), type: req.type === &#x27;audit&#x27; ? &#x27;audit&#x27; : &#x27;instant&#x27;,
     from: who.name || &#x27;Auditor&#x27;, by: who.userId || &#x27;admin&#x27;, unit: String(req.unit || &#x27;&#x27;).slice(0, 120), title: String(req.title || &#x27;&#x27;).slice(0, 200),
     text: String(req.text || &#x27;&#x27;).slice(0, 4000), location: String(req.location || &#x27;&#x27;).slice(0, 200),
-    pids: (req.pids || []).filter(function (p) { return /^[a-z0-9]{8,64}$/i.test(p); }).slice(0, 6),
-    time: Date.now(), read: false, fileId: &#x27;&#x27;, fileName: &#x27;&#x27;
+    pids: (req.pids || []).filter((p) =&gt; PID.test(p)).slice(0, 6),
+    time: Date.now(), read: false, fileId: &#x27;&#x27;, fileName: &#x27;&#x27;,
   };
-  if (req.b64) {
-    var blob = Utilities.newBlob(Utilities.base64Decode(req.b64), &#x27;application/vnd.openxmlformats-officedocument.spreadsheetml.sheet&#x27;, String(req.fileName || &#x27;Audit report.xlsx&#x27;));
-    var f = folder(&#x27;Reports&#x27;).createFile(blob);
-    rep.fileId = f.getId(); rep.fileName = f.getName();
+  const st = [];
+  if (req.b64 &amp;&amp; String(req.b64).length &lt; 1900000) {
+    rep.fileId = uid(20); rep.fileName = String(req.fileName || &#x27;Audit report.xlsx&#x27;);
+    st.push(env.DB.prepare(&quot;INSERT INTO files (id, kind, name, data, created) VALUES (?, &#x27;report&#x27;, ?, ?, ?)&quot;).bind(rep.fileId, rep.fileName, String(req.b64), Date.now()));
   }
-  withDb(function (db) { db.reports = (db.reports || []).concat([rep]).slice(-500); });
+  st.push(env.DB.prepare(&#x27;INSERT INTO reports (id, by_user, time, data) VALUES (?, ?, ?, ?)&#x27;).bind(rep.id, rep.by, rep.time, JSON.stringify(rep)));
+  await env.DB.batch(st);
   return { ok: true, id: rep.id };
 }
-function listReports(who) {
-  var db = readDb().db;
-  var all = (db.reports || []).slice().reverse();
-  if (!who.admin) all = all.filter(function (r) { return who.userId &amp;&amp; r.by === who.userId; });
-  return { ok: true, reports: all };
+async function listReports(env, who) {
+  const r = who.admin
+    ? await env.DB.prepare(&#x27;SELECT data FROM reports ORDER BY time DESC LIMIT 500&#x27;).all()
+    : await env.DB.prepare(&#x27;SELECT data FROM reports WHERE by_user = ? ORDER BY time DESC LIMIT 500&#x27;).bind(who.userId || &#x27;-&#x27;).all();
+  return { ok: true, reports: r.results.map((x) =&gt; JSON.parse(x.data)) };
 }
-function delReport(id) {
-  return withDb(function (db) { db.reports = (db.reports || []).filter(function (r) { return r.id !== id; }); return { ok: true }; });
-}
-function readReport(who, id) {
-  return withDb(function (db) {
-    if (!isReceiverIn(db, who)) return { ok: false, error: &#x27;Not allowed&#x27; };
-    (db.reports || []).forEach(function (r) { if (r.id === id) r.read = true; });
-    return { ok: true };
-  });
-}
-function reportFile(who, id) {
-  var db = readDb().db;
-  var r = (db.reports || []).filter(function (x) { return x.id === id; })[0];
-  if (r &amp;&amp; !who.admin &amp;&amp; r.by !== who.userId) r = null;
-  if (!r || !r.fileId) return { ok: false, error: &#x27;No file&#x27; };
-  return { ok: true, name: r.fileName, b64: Utilities.base64Encode(DriveApp.getFileById(r.fileId).getBlob().getBytes()) };
+async function reportFile(env, who, id) {
+  const r = await env.DB.prepare(&#x27;SELECT by_user, data FROM reports WHERE id = ?&#x27;).bind(String(id || &#x27;&#x27;)).first();
+  if (!r || (!who.admin &amp;&amp; r.by_user !== who.userId)) return { ok: false, error: &#x27;No file&#x27; };
+  const rep = JSON.parse(r.data);
+  if (!rep.fileId) return { ok: false, error: &#x27;No file&#x27; };
+  const f = await env.DB.prepare(&#x27;SELECT data FROM files WHERE id = ?&#x27;).bind(rep.fileId).first();
+  if (!f) return { ok: false, error: &#x27;No file&#x27; };
+  return { ok: true, name: rep.fileName, b64: f.data };
 }
 
 // ── Devices: who has access right now and from how many devices ──
-// Each app install sends a random device ID. Stored in Script Properties, one entry per person.
-var ONLINE_MS = 5 * 60 * 1000;
 function devKeyOf(who) { return who.admin ? &#x27;admin:&#x27; + (who.adminId || &#x27;master&#x27;) : &#x27;u:&#x27; + who.userId; }
 function cleanDev(d) { d = String(d || &#x27;&#x27;); return /^[a-z0-9]{8,40}$/i.test(d) ? d : &#x27;&#x27;; }
-function devRead(k) { try { return JSON.parse(PropertiesService.getScriptProperties().getProperty(&#x27;dev_&#x27; + k) || &#x27;{}&#x27;); } catch (e) { return {}; } }
-function devWrite(k, o) { var p = PropertiesService.getScriptProperties(); if (Object.keys(o).length) p.setProperty(&#x27;dev_&#x27; + k, JSON.stringify(o)); else p.deleteProperty(&#x27;dev_&#x27; + k); }
-function devCacheKey(k, dev) { return &#x27;dv&#x27; + Utilities.base64EncodeWebSafe(k + &#x27;|&#x27; + dev).slice(0, 200); }
-function touchDevice(who, req) {
-  var dev = cleanDev(req.dev); if (!dev) return true;
-  var k = devKeyOf(who), cache = CacheService.getScriptCache(), ck = devCacheKey(k, dev);
-  if (cache.get(ck)) return true;                       // seen in the last 90 seconds
-  var lock = LockService.getScriptLock(); if (!lock.tryLock(5000)) return true;
-  try {
-    var o = devRead(k), d = o[dev], now = Date.now();
-    if (d &amp;&amp; d.kicked) { delete o[dev]; devWrite(k, o); return false; }
-    if (!d) d = o[dev] = { f: now };
-    d.n = String(req.devName || &#x27;Unknown device&#x27;).slice(0, 60); d.l = now;
-    var ids = Object.keys(o);                             // keep the 12 most recent devices
-    if (ids.length &gt; 12) ids.sort(function (a, b) { return (o[a].l || 0) - (o[b].l || 0); }).slice(0, ids.length - 12).forEach(function (x) { delete o[x]; });
-    devWrite(k, o);
-  } finally { lock.releaseLock(); }
-  cache.put(ck, &#x27;1&#x27;, 90);
+async function touchDevice(env, who, req) {
+  const dev = cleanDev(req.dev); if (!dev) return true;
+  const k = devKeyOf(who), ck = k + &#x27;|&#x27; + dev, now = Date.now();
+  if (seen.has(ck) &amp;&amp; now - seen.get(ck) &lt; 90000) return true;
+  const d = await env.DB.prepare(&#x27;SELECT kicked FROM devices WHERE ukey = ? AND dev = ?&#x27;).bind(k, dev).first();
+  if (d &amp;&amp; d.kicked) { await env.DB.prepare(&#x27;DELETE FROM devices WHERE ukey = ? AND dev = ?&#x27;).bind(k, dev).run(); seen.delete(ck); return false; }
+  await env.DB.prepare(&#x27;INSERT INTO devices (ukey, dev, name, first, last, kicked) VALUES (?, ?, ?, ?, ?, 0) ON CONFLICT (ukey, dev) DO UPDATE SET name = excluded.name, last = excluded.last&#x27;)
+    .bind(k, dev, String(req.devName || &#x27;Unknown device&#x27;).slice(0, 60), now, now).run();
+  seen.set(ck, now);
   return true;
 }
-function dropDevices(k) { try { PropertiesService.getScriptProperties().deleteProperty(&#x27;dev_&#x27; + k); } catch (e) {} }
-function kickDevice(k, dev) {
-  k = String(k || &#x27;&#x27;); dev = cleanDev(dev); if (!k || !dev) throw &#x27;Bad device&#x27;;
-  var o = devRead(k); if (!o[dev]) return;
-  o[dev].kicked = true; devWrite(k, o);
-  CacheService.getScriptCache().remove(devCacheKey(k, dev));
+async function kickDevice(env, k, dev) {
+  k = String(k || &#x27;&#x27;); dev = cleanDev(dev); if (!k || !dev) throw new Error(&#x27;Bad device&#x27;);
+  await env.DB.prepare(&#x27;UPDATE devices SET kicked = 1 WHERE ukey = ? AND dev = ?&#x27;).bind(k, dev).run();
+  seen.delete(k + &#x27;|&#x27; + dev);
 }
-function accessInfo() {
-  var db = readDb().db, now = Date.now(), people = [];
-  var devs = function (k) {
-    var o = devRead(k);
-    return Object.keys(o).filter(function (id) { return !o[id].kicked; }).map(function (id) {
-      var d = o[id]; return { id: id, name: d.n, first: d.f || 0, last: d.l || 0, online: now - (d.l || 0) &lt; ONLINE_MS };
-    }).sort(function (a, b) { return b.last - a.last; });
-  };
-  Object.keys(db.admins || {}).forEach(function (id) { people.push({ key: &#x27;admin:&#x27; + id, name: &#x27;Admin&#x27;, id: id, pic: db.admins[id].pic || &#x27;&#x27;, unit: &#x27;All units&#x27;, status: &#x27;admin&#x27;, devices: devs(&#x27;admin:&#x27; + id) }); });
-  var m = devs(&#x27;admin:master&#x27;); if (m.length) people.push({ key: &#x27;admin:master&#x27;, name: &#x27;Admin (master key)&#x27;, id: &#x27;&#x27;, unit: &#x27;All units&#x27;, status: &#x27;admin&#x27;, devices: m });
-  Object.keys(db.users).forEach(function (id) {
-    var u = db.users[id]; if (u.status !== &#x27;approved&#x27;) return;
-    people.push({ key: &#x27;u:&#x27; + id, name: u.name, id: id, pic: u.pic || &#x27;&#x27;, unit: u.unit, status: u.status, lastLogin: u.lastLogin || 0, devices: devs(&#x27;u:&#x27; + id) });
-  });
-  return { ok: true, now: now, people: people };
+async function accessInfo(env) {
+  const now = Date.now();
+  const r = await env.DB.batch([
+    env.DB.prepare(&#x27;SELECT id, pic FROM admins&#x27;),
+    env.DB.prepare(&quot;SELECT id, name, unit, status, last_login, pic FROM users WHERE status = &#x27;approved&#x27;&quot;),
+    env.DB.prepare(&#x27;SELECT ukey, dev, name, first, last FROM devices WHERE kicked = 0 ORDER BY last DESC&#x27;),
+  ]);
+  const by = {};
+  r[2].results.forEach((d) =&gt; { (by[d.ukey] = by[d.ukey] || []).push({ id: d.dev, name: d.name, first: d.first || 0, last: d.last || 0, online: now - (d.last || 0) &lt; ONLINE_MS }); });
+  const people = [];
+  r[0].results.forEach((a) =&gt; people.push({ key: &#x27;admin:&#x27; + a.id, name: &#x27;Admin&#x27;, id: a.id, pic: a.pic || &#x27;&#x27;, unit: &#x27;All units&#x27;, status: &#x27;admin&#x27;, devices: by[&#x27;admin:&#x27; + a.id] || [] }));
+  if ((by[&#x27;admin:master&#x27;] || []).length) people.push({ key: &#x27;admin:master&#x27;, name: &#x27;Admin (master key)&#x27;, id: &#x27;&#x27;, unit: &#x27;All units&#x27;, status: &#x27;admin&#x27;, devices: by[&#x27;admin:master&#x27;] });
+  r[1].results.forEach((u) =&gt; people.push({ key: &#x27;u:&#x27; + u.id, name: u.name, id: u.id, pic: u.pic || &#x27;&#x27;, unit: u.unit, status: u.status, lastLogin: u.last_login || 0, devices: by[&#x27;u:&#x27; + u.id] || [] }));
+  return { ok: true, now, people };
 }
 
 // ── Profile photo (small JPEG, same on every device of that person) ──
-function setPic(who, pic) {
+async function setPic(env, who, pic) {
   pic = String(pic || &#x27;&#x27;);
-  if (pic &amp;&amp; (!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(pic) || pic.length &gt; 90000)) return { ok: false, error: &#x27;Photo is too big or not an image&#x27; };
-  return withDb(function (db) {
-    var rec = who.admin ? (db.admins || {})[who.adminId] : db.users[who.userId];
-    if (!rec) return { ok: false, error: &#x27;Account not found&#x27; };
-    if (pic) rec.pic = pic; else delete rec.pic;
-    return { ok: true };
-  });
+  if (pic &amp;&amp; (!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(pic) || pic.length &gt; 90000)) return { ok: false, error: &#x27;Photo is too big or not an image&#x27; };
+  if (who.admin &amp;&amp; who.adminId) await env.DB.prepare(&#x27;UPDATE admins SET pic = ? WHERE id = ?&#x27;).bind(pic, who.adminId).run();
+  else if (who.userId) await env.DB.prepare(&#x27;UPDATE users SET pic = ? WHERE id = ?&#x27;).bind(pic, who.userId).run();
+  else return { ok: false, error: &#x27;Account not found&#x27; };
+  return { ok: true };
+}
+
+// ── Storage used (admin) ──
+async function storageInfo(env) {
+  const main = await env.DB.prepare(&#x27;SELECT (SELECT COUNT(*) FROM items) AS items, (SELECT COALESCE(SUM(LENGTH(data)),0) FROM items) + (SELECT COALESCE(SUM(LENGTH(data)),0) FROM files) + (SELECT COALESCE(SUM(LENGTH(pic)),0) FROM users) AS bytes&#x27;).first();
+  const ph = [];
+  for (const p of photoDbs(env)) {
+    await phReady(p);
+    const r = await p.db.prepare(&#x27;SELECT COUNT(*) AS n, COALESCE(SUM(LENGTH(data)),0) AS bytes FROM photos&#x27;).first();
+    ph.push({ db: &#x27;PHOTOS&#x27; + p.n, photos: r.n, bytes: r.bytes, full: !!full[p.n] });
+  }
+  return { ok: true, main: { findings: main.items, bytes: main.bytes }, photos: ph, limitPerDb: 500 * 1024 * 1024 };
 }
 </textarea>
-    <div style="margin-top:8px"><button class="btn btn-primary btn-sm" onclick="copyGas()">&#128203; Copy script</button></div>
-    <p style="font-size:11.5px;color:var(--c-muted);margin-top:10px">Data is stored in a folder called "HB Audit Sync" in the admin's Google Drive. Approved auditors only see their own unit. Only the admin key sees all units and approves users.</p>
+    <div style="margin-top:8px"><button class="btn btn-primary btn-sm" onclick="copyGas()">&#128203; Copy server code</button></div>
+    <p style="font-size:11.5px;color:var(--c-muted);margin-top:10px">Data is stored in the admin's own Cloudflare account (free), in private databases. Approved auditors only see their own unit. Only the admin sees all units and approves users.</p>
   </div>
 </div></div>
 
@@ -3086,7 +3089,7 @@ function setPic(who, pic) {
   <form id="au-admin" onsubmit="doAdminLogin(event)" hidden>
     <h3 style="margin:0 0 4px;font-size:18px">Admin login</h3>
     <p class="au-note" style="margin-top:0">For the admin only. Auditors use Register / Log in.</p>
-    <div id="ad-url-wrap"><label for="ad-url">Server link</label><input id="ad-url" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/.../exec"></div>
+    <div id="ad-url-wrap"><label for="ad-url">Server link</label><input id="ad-url" autocomplete="off" spellcheck="false" placeholder="https://audit-api.<your-name>.workers.dev"></div>
     <label for="ad-id">Admin User ID</label><input id="ad-id" autocomplete="off" spellcheck="false">
     <label for="ad-pw">Password</label><input id="ad-pw" type="password" autocomplete="current-password">
     <button class="btn btn-primary btn-full" type="submit">Log in as admin</button>
@@ -3096,7 +3099,7 @@ function setPic(who, pic) {
   <form id="au-adsetup" onsubmit="doAdminSetup(event)" hidden>
     <h3 style="margin:0 0 4px;font-size:18px">Create admin account</h3>
     <p class="au-note" style="margin-top:0">Use the master admin key from the script once, and choose your own admin User ID and password. Doing this again replaces the old admin login.</p>
-    <div id="as-url-wrap"><label for="as-url">Server link</label><input id="as-url" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/.../exec"></div>
+    <div id="as-url-wrap"><label for="as-url">Server link</label><input id="as-url" autocomplete="off" spellcheck="false" placeholder="https://audit-api.<your-name>.workers.dev"></div>
     <label for="as-key">Master admin key</label><input id="as-key" class="key-mask" autocomplete="off" spellcheck="false" data-lpignore="true" data-1p-ignore>
     <label for="as-id">New admin User ID</label><input id="as-id" autocomplete="off" spellcheck="false">
     <label for="as-pw">New password (6+ characters)</label><input id="as-pw" type="password" autocomplete="new-password">
@@ -4744,7 +4747,7 @@ function initV9() {
 }
 initV9();
 // ═══════════════════════════════════════════════
-// v12: Saved Audits, Cloud sync (Google Drive), team lists, system check
+// v12: Saved Audits, Cloud sync, team lists, system check
 // ═══════════════════════════════════════════════
 var RESP_LIST = {};   // { unit: [ 'Name - (Designation)', ... ] } — each unit keeps its own list
 function curUnit() { return (globalAuditor && AUDITORS[globalAuditor]) ? AUDITORS[globalAuditor].unit : ''; }
@@ -4830,7 +4833,7 @@ function renderSaved() {
         '<div class="sv-b"><div class="sv-n">' + esc(a.name) + '</div>' +
         '<div class="sv-m">' + new Date(a.created).toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' }) +
         ' &middot; ' + a.count + ' findings &middot; ' + fmtSize(a.size) + (a.units ? ' &middot; ' + esc(a.units) : '') +
-        (a.cloudUrl ? ' &middot; ' + (lsGet('hird_role', '') !== 'admin' ? '&#9729; in Drive' : '<a href="' + esc(a.cloudUrl) + '" target="_blank" rel="noopener">&#9729; in Drive</a>') : '') + '</div></div>' +
+        '' + '</div></div>' +
         '<div class="sv-a">' +
           '<button class="btn btn-primary btn-xs" onclick="dlArchive(' + a.id + ')">&#11015; Export Excel</button>' +
           (navigator.share ? '<button class="btn btn-ghost btn-xs" onclick="shareArchive(' + a.id + ')">&#10150; Share</button>' : '') +
@@ -4866,7 +4869,7 @@ function delArchive(id) {
 }
 async function dlCloudArchive(id, name) {
   try {
-    toast('Downloading from Google Drive...', 'ok');
+    toast('Downloading...', 'ok');
     var r = await cloudCall({ action: 'getArchive', id: id });
     var bin = atob(r.b64), u8 = new Uint8Array(bin.length);
     for (var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
@@ -4878,18 +4881,18 @@ async function dlCloudArchive(id, name) {
 function loadCloudArchives() {
   var box = document.getElementById('cloud-arch');
   if (!cloudOn()) { box.innerHTML = '<p class="muted-p">Connect Cloud sync in &#9881; Settings to see audits saved by every device and team member.</p>'; return; }
-  box.innerHTML = '<p class="muted-p">Loading from Google Drive...</p>';
+  box.innerHTML = '<p class="muted-p">Loading...</p>';
   cloudCall({ action: 'listArchives' }).then(function (r) {
     box.innerHTML = r.items.length ? r.items.map(function (x) {
       return '<div class="sv"><div class="sv-ic">&#9729;</div><div class="sv-b"><div class="sv-n">' + esc(x.name) + '</div><div class="sv-m">' +
         new Date(x.date).toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' }) + ' &middot; ' + fmtSize(x.size) + '</div></div>' +
         '<div class="sv-a"><button class="btn btn-primary btn-xs" onclick="dlCloudArchive(\'' + esc(x.id) + '\',\'' + esc(x.name).replace(/'/g, '') + '\')">&#11015; Download</button>' +
-        (lsGet('hird_role', '') === 'admin' ? '<a class="btn btn-ghost btn-xs" href="' + esc(x.url) + '" target="_blank" rel="noopener">Open in Drive</a>' : '') + '</div></div>';
-    }).join('') : '<p class="muted-p">No audits in Google Drive yet.</p>';
+        '' + '</div></div>';
+    }).join('') : '<p class="muted-p">No audits on the server yet.</p>';
   }).catch(function (e) { box.innerHTML = '<p class="muted-p" style="color:var(--c-red)">' + esc(e.message) + '</p>'; });
 }
 
-// ═══ CLOUD SYNC (Google Apps Script in the user's own Drive) ═══
+// ═══ CLOUD SYNC (own server) ═══
 function cloudCfg() { return lsGet('hird_cloud', { url: '', key: '', auto: true }); }
 function cloudOn() { var c = cloudCfg(); return !!(c.url && c.key); }
 async function cloudCall(body) {
@@ -4897,9 +4900,9 @@ async function cloudCall(body) {
   var r;
   try {
     r = await fetch(c.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), redirect: 'follow' });
-  } catch (e) { throw new Error(navigator.onLine ? 'Cannot reach Google Script (check the URL and that access is "Anyone")' : 'No internet'); }
+  } catch (e) { throw new Error(navigator.onLine ? 'Cannot reach the server. Check the link and your internet.' : 'No internet'); }
   var t = await r.text(), d;
-  try { d = JSON.parse(t); } catch (e) { throw new Error('Unexpected reply from Google Script. Check the URL ends with /exec and access is "Anyone".'); }
+  try { d = JSON.parse(t); } catch (e) { throw new Error('Unexpected reply from the server. Check the server link.'); }
   if (!d.ok) {
     if (d.code === 'auth' && typeof userInfo === 'function' && userInfo()) { var cc = cloudCfg(); cc.key = ''; lsSet('hird_cloud', cc); lsSet('hird_user', null); setTimeout(function () { showAuth('login'); }, 300); }
     throw new Error(d.error || 'Cloud error');
@@ -5014,7 +5017,7 @@ async function syncNow(silent) {
     setCloud('ok');
     if (editId && !byId[editId]) resetForm();
     renderAll();
-    if (!silent) toast('Synced with Google Drive ✔', 'ok');
+    if (!silent) toast('Synced ✔', 'ok');
   } catch (e) {
     setCloud('err', e.message);
     if (!silent) toast('Sync failed: ' + e.message, 'err');
@@ -5041,7 +5044,7 @@ function syncCfgUi() {
 }
 async function saveCloud() {
   var c = { url: document.getElementById('cl-url').value.trim(), key: document.getElementById('cl-key').value.trim(), auto: document.getElementById('cl-auto').checked };
-  if (!/^https:\/\/script\.google(usercontent)?\.com\//.test(c.url)) { toast('Paste the Google Script web app URL (starts with https://script.google.com/).', 'err'); return; }
+  if (!/^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev\/?$/i.test(c.url)) { toast('Paste the server link (https://audit-api.<your-name>.workers.dev).', 'err'); return; }
   if (c.key.length < 6) { toast('Access key must be at least 6 characters.', 'err'); return; }
   lsSet('hird_cloud', c);
   setCloud('busy', 'Testing connection...');
@@ -5049,7 +5052,7 @@ async function saveCloud() {
   catch (e) { setCloud('err', e.message); toast('Connection failed: ' + e.message, 'err'); }
 }
 function disconnectCloud() {
-  if (!confirm('Turn off cloud sync on this device? Your findings stay on this device and in Google Drive.')) return;
+  if (!confirm('Turn off cloud sync on this device? Your findings stay on this device and on the server.')) return;
   lsSet('hird_cloud', { url: '', key: '', auto: true }); lsSet('hird_role', ''); lsSet('hird_units', []);
   syncCfgUi(); toast('Cloud sync is off on this device.', 'ok');
 }
@@ -5095,7 +5098,7 @@ async function runDiag() {
     } catch (e) { row(false, 'AI correction', 'Cannot reach the AI service: ' + e.message); }
   }
   if (!cloudOn()) row(null, 'Cloud sync', 'Not set up');
-  else { try { await cloudCall({ action: 'hello' }); row(true, 'Cloud sync', 'Connected to Google Drive'); } catch (e) { row(false, 'Cloud sync', e.message); } }
+  else { try { await cloudCall({ action: 'hello' }); row(true, 'Cloud sync', 'Connected to the server'); } catch (e) { row(false, 'Cloud sync', e.message); } }
   var lb = lsGet('hird_lastbackup', 0), ls = lsGet('hird_lastsync', 0);
   row(!!(lb || ls), 'Last safe copy', ls ? ('Cloud sync ' + new Date(ls).toLocaleString('en-GB')) : lb ? ('Backup ' + new Date(lb).toLocaleString('en-GB')) : 'No backup or sync yet');
   box.innerHTML = rows.join('');
@@ -5314,14 +5317,25 @@ function syncAccountUi() {
 }
 
 function initV15() {
+  try {
+    if (/script\.google|supabase\.co/.test(lsGet('hird_server', '') + cloudCfg().url)) {
+      lsSet('hird_server', ''); lsSet('hird_cloud', { url: '', key: '', auto: true });
+      lsSet('hird_user', null); lsSet('hird_role', ''); lsSet('hird_units', []); lsSet('hird_srvtime', 0); lsSet('hird_lastpush', 0);
+      setTimeout(function () { toast('The app moved to a new server. Please open the new invite link from your admin.', 'ok'); }, 1500);
+    }
+  } catch (e) {}
   // invite link: #join=<base64 server url>
   var m = location.hash.match(/#join=([A-Za-z0-9+/_-]+)/);
   if (m) {
     try {
       var url = atob(m[1].replace(/-/g, '+').replace(/_/g, '/'));
-      if (/^https:\/\/script\.google(usercontent)?\.com\//.test(url)) {
+      if (/^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev\/?$/i.test(url)) {
         lsSet('hird_server', url);
-        var c = cloudCfg(); if (!c.key) { c.url = url; lsSet('hird_cloud', c); }
+        var c = cloudCfg();
+        if (c.url !== url) {            // a new server: sign out of the old one, keep findings on the phone
+          c = { url: url, key: '', auto: true }; lsSet('hird_cloud', c);
+          lsSet('hird_user', null); lsSet('hird_role', ''); lsSet('hird_units', []); lsSet('hird_srvtime', 0); lsSet('hird_lastpush', 0);
+        }
         lsSet('hird_authskip', false);
       }
     } catch (e) {}
@@ -5524,7 +5538,7 @@ function buildSettings() {
   grp('HELP'); put(rowBy('System check'));
   grp('ADMIN', 'sp-admin-g'); put(rowBy('Cloud sync')); put(document.getElementById('users-sec'));
   var b = document.createElement('div');
-  b.innerHTML = '<button class="sp-btn" id="sp-out" onclick="spOut()">Log out</button><p class="sp-ver" id="sp-ver" onclick="spVer()">Audit Management · version 26</p>';
+  b.innerHTML = '<button class="sp-btn" id="sp-out" onclick="spOut()">Log out</button><p class="sp-ver" id="sp-ver" onclick="spVer()">Audit Management · version 28</p>';
   wrap.appendChild(b);
   // anything left (safety) goes at the end
   [].slice.call(body.children).forEach(function (n) { if (n !== wrap) wrap.insertBefore(n, b); });
@@ -5627,7 +5641,7 @@ async function doAdminLogin(e) {
   if (e) e.preventDefault();
   var url = serverUrl() || document.getElementById('ad-url').value.trim();
   var key = document.getElementById('ad-key').value.trim();
-  if (!/^https:\/\/script\.google(usercontent)?\.com\//.test(url)) return authErr('Paste the server link (it starts with https://script.google.com/).');
+  if (!/^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev\/?$/i.test(url)) return authErr('Paste the server link (https://audit-api.<your-name>.workers.dev).');
   if (key.length < 6) return authErr('Write the admin key.');
   var btn = document.querySelector('#au-admin button[type=submit]'); btn.disabled = true;
   var prev = cloudCfg();
@@ -5746,7 +5760,7 @@ async function adminFinish(url, token, adminId) {
 doAdminLogin = async function (e) {
   if (e) e.preventDefault();
   var url = adminUrlFrom('ad-url'), id = document.getElementById('ad-id').value.trim(), pw = document.getElementById('ad-pw').value;
-  if (!/^https:\/\/script\.google(usercontent)?\.com\//.test(url)) return authErr('Paste the server link (it starts with https://script.google.com/).');
+  if (!/^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev\/?$/i.test(url)) return authErr('Paste the server link (https://audit-api.<your-name>.workers.dev).');
   if (!id || !pw) return authErr('Write the admin User ID and password.');
   if (!serverUrl()) lsSet('hird_server', url);
   var btn = document.querySelector('#au-admin button[type=submit]'); btn.disabled = true;
@@ -5758,7 +5772,7 @@ async function doAdminSetup(e) {
   if (e) e.preventDefault();
   var url = adminUrlFrom('as-url'), key = document.getElementById('as-key').value.trim();
   var id = document.getElementById('as-id').value.trim(), pw = document.getElementById('as-pw').value, pw2 = document.getElementById('as-pw2').value;
-  if (!/^https:\/\/script\.google(usercontent)?\.com\//.test(url)) return authErr('Paste the server link (it starts with https://script.google.com/).');
+  if (!/^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev\/?$/i.test(url)) return authErr('Paste the server link (https://audit-api.<your-name>.workers.dev).');
   if (key.length < 6) return authErr('Write the master admin key from the script.');
   if (id.length < 3) return authErr('Admin User ID must be at least 3 characters.');
   if (pw.length < 6) return authErr('Admin password must be at least 6 characters.');
@@ -6396,7 +6410,7 @@ waSend = async function (pref) {
   var a = document.createElement('a'); a.href = 'https://wa.me/' + (rv.phone ? waDigits(rv.phone) : '') + '?text=' + encodeURIComponent(text + '\n\n(Excel: ' + (r.fileName || '') + ')');
   a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
 };
-// ended audit: no upload to Drive; just offer the WhatsApp button when a receiver is set
+// ended audit: no upload; just offer the WhatsApp button when a receiver is set
 finishEndAudit = async function (list, buffer, fname, furl, savedPath) {
   await _fea23(list, buffer, fname, furl, savedPath);
   if (!(RECEIVER && RECEIVER.phone)) return;
@@ -6769,6 +6783,29 @@ function initV26() {
   if (document.getElementById('auth').classList.contains('show')) loadPublicContact();
 }
 initV26();
+
+// ═══ v28: Cloudflare server — storage card in Admin panel ═══
+function mb(b) { return (b / 1048576).toFixed(b < 10485760 ? 1 : 0) + ' MB'; }
+async function loadStorage() {
+  var box = document.getElementById('adm-store'); if (!box) return;
+  try {
+    var d = await cloudCall({ action: 'storage' }), lim = d.limitPerDb || 524288000;
+    var bar = function (used, label, sub) {
+      var pct = Math.min(100, Math.round(used / lim * 100)), col = pct >= 85 ? '#d32f2f' : pct >= 65 ? '#f57c00' : '#2e9b57';
+      return '<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;font-size:13px"><b>' + label + '</b><span>' + mb(used) + ' / 500 MB</span></div>' +
+        '<div style="height:8px;border-radius:4px;background:var(--a-bg,#eef0f3);margin-top:5px;overflow:hidden"><i style="display:block;height:100%;width:' + Math.max(pct, 1) + '%;background:' + col + '"></i></div>' +
+        '<div style="font-size:12px;color:#6b717a;margin-top:3px">' + sub + '</div></div>';
+    };
+    var html = bar(d.main.bytes, 'Findings &amp; users', d.main.findings + ' findings');
+    (d.photos || []).forEach(function (p) { html += bar(p.bytes, 'Photos ' + p.db.replace('PHOTOS', '') , p.photos + ' photos' + (p.full ? ' &middot; full' : '')); });
+    var last = (d.photos || [])[d.photos.length - 1];
+    if (!last) html += '<p style="font-size:12.5px;color:#d32f2f">No photo database yet. Bind one as PHOTOS1 in Cloudflare.</p>';
+    else if (last.full || last.bytes / lim > 0.8) html += '<p style="font-size:12.5px;color:#d32f2f;font-weight:600">Photos are nearly full. In Cloudflare create one more D1 database and bind it as PHOTOS' + (d.photos.length + 1) + '.</p>';
+    box.innerHTML = html;
+  } catch (e) { box.innerHTML = '<p class="muted-p" style="color:var(--c-red)">' + esc(e.message) + '</p>'; }
+}
+var _openAdmin28 = openAdmin;
+openAdmin = function () { _openAdmin28(); if (isAdmin() && cloudOn()) loadStorage(); };
 
 
 
