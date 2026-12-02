@@ -1,7 +1,7 @@
 {
-  "name": "Hirdaramani Audit Manager",
-  "short_name": "Audit Manager",
-  "description": "Internal audit findings manager",
+  "name": "Hirdaramani Audit Management",
+  "short_name": "Audit Management",
+  "description": "Internal audit findings management",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

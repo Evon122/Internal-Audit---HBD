@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="HB Audit">
 <meta name="theme-color" content="#223a56">
-<title>Hirdaramani Bangladesh — Audit Manager</title>
+<title>Hirdaramani Bangladesh — Audit Management</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
@@ -1403,6 +1403,249 @@ body.sub #toast{bottom:90px!important}
 #hist-list{list-style:none;margin:8px 0 0;padding:0}
 #hist-list li{padding:7px 0;border-top:1px solid var(--a-line);font-size:13px;display:flex;flex-direction:column}
 #hist-list li span{color:var(--a-mut);font-size:12px}
+
+.fab-ir{position:fixed;right:20px;bottom:calc(160px + env(safe-area-inset-bottom,0px));width:52px;height:52px;border-radius:16px;border:0;background:#b3261e;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(0,0,0,.25);z-index:110;cursor:pointer}
+body:not(.on-list) .fab-ir{display:none}
+@media(min-width:961px){.fab-ir{right:calc(50% - 370px)}}
+body.on-list #toast{bottom:calc(226px + env(safe-area-inset-bottom,0px))!important}
+.rs{display:grid;gap:10px;margin-top:4px}
+.rs-who b{display:block;font-size:16px}.rs-who span{font-size:12.5px;color:#6b717a}
+.rs-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--a-bg);border-radius:12px;padding:10px 12px;font-size:14px}
+.rs-row>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.rs-st{font-size:12px;font-weight:700}.rs-st.ok{color:#2e7d5b}.rs-st.no{color:#9a5b00}
+.btn-wa{background:#1f8f4e!important;color:#fff!important;border-color:transparent!important}
+#ar-step2{margin-top:14px;text-align:left;background:var(--a-card);border-radius:14px;padding:12px}
+#inbox-modal{padding:0!important;display:block!important;background:var(--s-bg)!important;backdrop-filter:none!important;z-index:250!important;overflow:auto}
+#inbox-modal.hidden{display:none!important}
+#inbox-modal .modal{max-width:none!important;width:100%!important;max-height:none!important;min-height:100%;border-radius:0!important;box-shadow:none!important;background:var(--s-bg)!important;display:block!important;animation:none!important;transform:none!important}
+.ib{background:var(--a-card);border-radius:12px;padding:12px 14px;margin-bottom:10px;border-left:4px solid transparent}
+.ib.new{border-left-color:#b3261e}
+.ib-h{display:flex;gap:8px;align-items:center}
+.ib-tag{font-size:11px;font-weight:800;border-radius:6px;padding:2px 7px;background:#e3ecf6;color:#1d4e89}.ib-tag.instant{background:#fbe3e1;color:#b3261e}
+.ib-m{font-size:12.5px;color:#6b717a;margin-top:3px}
+.ib-t{font-size:14px;white-space:pre-wrap;margin:8px 0}
+.ib-ph{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.ib-ph img{width:110px;height:82px;object-fit:cover;border-radius:8px}
+/* ═══ v24: PC version (sidebar + table) ═══ */
+.side,.fhead{display:none}
+.fgrid{display:block}
+body.pc{padding-left:248px}
+body.pc .side{display:flex}
+.side{position:fixed;left:0;top:0;bottom:0;width:248px;background:#1f3550;color:#fff;flex-direction:column;padding:18px 14px;z-index:130;gap:4px;overflow-y:auto}
+.side-brand{display:flex;align-items:center;gap:11px;padding:2px 6px 18px}
+.side-brand span.lg{width:42px;height:48px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.side-brand img{width:26px;height:36px;object-fit:contain}
+.side-brand b{display:block;font-size:15px;font-weight:700;letter-spacing:.2px}
+.side-brand small{display:block;font-size:12px;color:#b9c7da}
+.side-new{height:44px;border:0;border-radius:12px;background:#fff;color:#1f3550;font:600 14.5px Roboto,'Segoe UI',Arial,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;margin-bottom:14px}
+.side-new:hover{background:#e9eff7}
+.sn{height:42px;border:0;background:none;color:#c9d6e6;display:flex;align-items:center;gap:12px;padding:0 12px;border-radius:10px;font:14.5px Roboto,'Segoe UI',Arial,sans-serif;cursor:pointer;text-align:left;width:100%;position:relative}
+.sn:hover{background:rgba(255,255,255,.08);color:#fff}
+.sn.on{background:rgba(255,255,255,.15);color:#fff;font-weight:600}
+.sn .bdg{margin-left:auto;min-width:20px;height:20px;border-radius:10px;background:#d06a6c;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.side-lbl{font-size:11px;letter-spacing:.6px;color:#8fa3bd;padding:14px 12px 4px}
+.side-sp{flex:1;min-height:12px}
+.side-user{border-top:1px solid rgba(255,255,255,.14);padding:12px 6px 0;display:flex;gap:10px;align-items:center}
+.side-user .av{width:36px;height:36px;border-radius:18px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0}
+.side-user div{min-width:0;flex:1}
+.side-user b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side-user small{display:block;font-size:11.5px;color:#b9c7da;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side-user button{border:0;background:none;color:#c9d6e6;cursor:pointer;padding:6px;border-radius:8px}
+.side-user button:hover{background:rgba(255,255,255,.1);color:#fff}
+body.pc .bnav,body.pc .fab,body.pc .fab-ir{display:none!important}
+body.pc .ab-logo{display:none}
+body.pc .abar{padding-left:28px}
+body.pc .ab-t b{font-size:20px}
+body.pc .page{max-width:1240px!important;padding:0 28px 48px!important}
+body.pc #tab-summary,body.pc #tab-saved{padding:24px 28px 48px!important}
+body.pc #tab-entry{padding:20px 28px 48px!important}
+body.pc .kpi-strip{padding:22px 0 8px!important;gap:14px!important}
+body.pc .kpi{padding:14px 16px!important}
+body.pc .kpi-v{font-size:28px!important}
+body.pc .chips2{padding:10px 0 2px!important}
+body.pc .fi-toolbar{padding:8px 0!important}
+body.pc .search-wrap{flex:1 1 360px!important}
+body.pc .need-aud,body.pc .bk-banner{margin:16px 0 0!important}
+body.pc #tab-list .exp-bar{padding:10px 0!important}
+body.pc #full-list{border:1px solid var(--a-line);border-radius:0 0 12px 12px;overflow:hidden}
+body.pc .fhead{display:grid;margin-top:8px;border:1px solid var(--a-line);border-bottom:0;border-radius:12px 12px 0 0;background:var(--a-bg);font-size:12px;font-weight:600;color:var(--a-mut);padding:10px 16px}
+.fhead,body.pc .fi.frow{grid-template-columns:52px 64px minmax(0,2.6fr) minmax(0,1.4fr) 92px 104px 118px minmax(0,1.1fr);gap:12px;align-items:center}
+body.pc .fi.frow{display:grid!important;padding:10px 16px!important;cursor:pointer}
+.frow .fr-ph{width:52px;height:40px;border-radius:6px;object-fit:cover;background:var(--a-pri-lt);display:block}
+.frow .fr-no{font-size:12.5px;font-weight:600;color:var(--a-mut)}
+.frow .fr-d{font-size:14px;font-weight:500;color:var(--a-ink);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.frow .fr-s{font-size:13px;color:var(--a-mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.frow .fr-r{font-size:12.5px;font-weight:700}
+.frow .fr-st{font-size:12px;font-weight:600;border-radius:99px;padding:3px 10px;justify-self:start;white-space:nowrap}
+.fr-st.p{background:#fdf0d5;color:#8a5a0b}.fr-st.i{background:#dce6f3;color:#1d4e89}.fr-st.s{background:#d7efe5;color:#1f5a46}
+[data-theme=dark] .fr-st.p{background:#3a2a05;color:#fcd34d}[data-theme=dark] .fr-st.i{background:#1e3352;color:#9cc0ff}[data-theme=dark] .fr-st.s{background:#12302a;color:#7fcaa9}
+.frow .fr-t{font-size:12.5px;color:var(--a-mut)}.frow .fr-t.over{color:#b3261e;font-weight:700}
+body.pc .fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+body.pc .save-bar{margin:0!important;border-radius:12px!important;border:1px solid var(--a-line)}
+body.pc #tab-entry .two-col{max-width:1100px}
+body.pc .mnu{right:16px}
+.acc-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.acc-k div{background:var(--a-bg);border-radius:10px;padding:10px;text-align:center}.acc-k b{display:block;font-size:22px;line-height:1.2}.acc-k span{font-size:12px;color:#6b717a}
+.acc-p{border-top:1px solid var(--c-border);padding:10px 0}.acc-p:first-of-type{border-top:0}
+.acc-h{display:flex;align-items:center;gap:8px;cursor:pointer}.acc-h .nm{flex:1;min-width:0}.acc-h .nm b{display:block;font-size:14.5px}.acc-h .nm span{font-size:12.5px;color:#6b717a}
+.acc-dc{font-size:12px;font-weight:700;border-radius:99px;padding:3px 9px;background:#e3ecf6;color:#1d4e89;white-space:nowrap}.acc-dc.many{background:#fdecd2;color:#8f5600}
+.acc-on{font-size:12px;font-weight:700;color:#2e7d5b;white-space:nowrap}.acc-on::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#2e9b63;margin-right:5px}
+.acc-off{font-size:12px;color:#8a9098;white-space:nowrap}
+.acc-dv{display:flex;align-items:center;gap:8px;padding:7px 0 0 4px;font-size:13px}.acc-dv .dn{flex:1;min-width:0}.acc-dv .dn small{display:block;color:#6b717a;font-size:12px}
+.dr-c{background:var(--a-card);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.dr-c .ib-h{display:flex;gap:8px;align-items:center}.dr-c .ib-m{font-size:12.5px;color:#6b717a;margin-top:3px}
+.dr-sent{font-size:11.5px;font-weight:700;color:#2e7d5b}
+.sn.ir{color:#ffb4ab}
+
+/* ═══ v26 ═══ */
+/* rating & status colours: Critical red, Major orange, Minor yellow, Observation blue, Solved green */
+.b-critical{background:#fdecea!important;color:#c62828!important;border:1px solid #f5c2c0!important}
+.b-major{background:#fff1e0!important;color:#d35400!important;border:1px solid #ffcc80!important}
+.b-minor{background:#fff8d1!important;color:#8a6a00!important;border:1px solid #f3d65e!important}
+.b-obs{background:#e6f0fd!important;color:#1e5fbf!important;border:1px solid #b6d0f5!important}
+.b-solved,.date-ok{background:#e3f5e9!important;color:#1e7d43!important;border:1px solid #a8dcb9!important}
+.b-pending{background:#f1f3f5!important;color:#55606e!important;border:1px solid #d6dbe1!important}
+.b-progress{background:#e0f2f7!important;color:#0e6377!important;border:1px solid #a5d8e6!important}
+.fi.r-Critical{--rs:#d32f2f}.fi.r-Major{--rs:#f57c00}.fi.r-Minor{--rs:#f2b705}.fi.r-Observation{--rs:#1e6fd9}
+.pill-btn.p-critical.active{background:#d32f2f!important}.pill-btn.p-major.active{background:#f57c00!important}
+.pill-btn.p-minor.active{background:#f2b705!important;color:#3d2e00!important}.pill-btn.p-obs.active{background:#1e6fd9!important}
+.pill-btn.p-solved.active{background:#2e9b57!important}.pill-btn.p-pending.active{background:#6b7280!important}
+.pill-btn.p-progress.active{background:#0e8fa8!important;box-shadow:0 3px 10px rgba(14,143,168,.25)!important}
+.pill-btn.p-critical{border-color:#f0b3b3}.pill-btn.p-major{border-color:#ffd0a1}.pill-btn.p-minor{border-color:#f3dc7a}.pill-btn.p-obs{border-color:#b6d0f5}.pill-btn.p-solved{border-color:#a8dcb9}
+.fr-st.p{background:#eef0f3!important;color:#4b5563!important}.fr-st.i{background:#dff3f7!important;color:#0e6377!important}.fr-st.s{background:#dff3e6!important;color:#1e7d43!important}
+[data-theme=dark] .fr-st.s{background:#12301f!important;color:#7fd3a0!important}[data-theme=dark] .fr-st.p{background:#2a2f36!important;color:#c9cfd6!important}[data-theme=dark] .fr-st.i{background:#0f2f36!important;color:#8fd6e6!important}
+
+/* footer */
+.copy{text-align:center;font-size:12px;color:#8a9098;padding:18px 16px calc(176px + env(safe-area-inset-bottom,0px));letter-spacing:.2px}
+body.pc .copy.main-copy{padding-bottom:24px}
+.sp-wrap .copy{padding-bottom:8px}
+
+/* login page */
+#auth{background:#0d1f36 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320' preserveAspectRatio='none'><path fill='%23173a63' fill-opacity='.55' d='M0 210 C180 150 320 170 470 120 C620 70 760 140 900 110 C1060 80 1200 40 1440 90 L1440 320 L0 320Z'/><path fill='%230f2744' d='M0 250 L120 250 L120 190 L170 190 L170 150 L185 150 L185 190 L260 190 L260 210 L330 170 L400 210 L470 170 L540 210 L540 180 L600 180 L600 120 L616 120 L616 180 L690 180 L690 230 L780 230 L780 160 L860 160 L860 130 L876 130 L876 160 L960 160 L960 220 L1040 220 L1040 180 L1110 140 L1180 180 L1180 200 L1260 200 L1260 150 L1276 150 L1276 200 L1360 200 L1360 240 L1440 240 L1440 320 L0 320Z'/><path fill='%230a1c33' d='M0 290 C240 260 420 300 720 280 C1000 262 1200 300 1440 276 L1440 320 L0 320Z'/></svg>") bottom center/100% 34% no-repeat!important;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320' preserveAspectRatio='none'><path fill='%23173a63' fill-opacity='.55' d='M0 210 C180 150 320 170 470 120 C620 70 760 140 900 110 C1060 80 1200 40 1440 90 L1440 320 L0 320Z'/><path fill='%230f2744' d='M0 250 L120 250 L120 190 L170 190 L170 150 L185 150 L185 190 L260 190 L260 210 L330 170 L400 210 L470 170 L540 210 L540 180 L600 180 L600 120 L616 120 L616 180 L690 180 L690 230 L780 230 L780 160 L860 160 L860 130 L876 130 L876 160 L960 160 L960 220 L1040 220 L1040 180 L1110 140 L1180 180 L1180 200 L1260 200 L1260 150 L1276 150 L1276 200 L1360 200 L1360 240 L1440 240 L1440 320 L0 320Z'/><path fill='%230a1c33' d='M0 290 C240 260 420 300 720 280 C1000 262 1200 300 1440 276 L1440 320 L0 320Z'/></svg>"),radial-gradient(ellipse at 18% 78%,rgba(240,140,70,.55),rgba(240,140,70,0) 55%),linear-gradient(180deg,#0d1f36 0%,#1b3d66 55%,#2c5a8c 100%)!important;background-size:100% 34%,100% 100%,100% 100%!important;background-position:bottom center,center,center!important;background-repeat:no-repeat!important}
+#auth.show{display:flex!important;flex-direction:column;align-items:center;gap:18px}
+.au-hero{color:#fff;width:100%;max-width:420px;padding-top:6px}
+.au-hl{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.au-hl img{width:46px;height:46px;border-radius:12px;background:#fff;object-fit:contain;padding:4px;box-sizing:border-box}
+.au-hl b{display:block;font-size:16px;letter-spacing:.3px}.au-hl span{font-size:12.5px;color:#c4d3e6}
+.au-hero h1{font-size:34px;line-height:1.08;margin:0 0 10px;font-weight:800;letter-spacing:-.5px}
+.au-hero p{font-size:14px;line-height:1.55;color:#d6e1ef;margin:0 0 14px}
+.au-acts{display:flex;flex-wrap:wrap;gap:8px}
+.au-acts button{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;border-radius:99px;padding:8px 14px;font:600 13px Inter,Roboto,'Segoe UI',Arial,sans-serif;cursor:pointer;display:flex;align-items:center;gap:6px}
+.au-acts button:hover{background:rgba(255,255,255,.2)}
+.au-acts button.tour{background:#f08c46;border-color:#f08c46}
+#auth .au-box{max-width:420px;margin:0;background:rgba(255,255,255,.97)}
+#auth .au-box .au-logo{display:none}
+.au-copy{color:#c4d3e6;font-size:12px;text-align:center;padding:6px 0 4px;width:100%}
+#auth label.au-agree{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:#33445a;margin:14px 0 0}
+#auth label.au-agree input{width:18px;height:18px;padding:0;flex-shrink:0;accent-color:#1d4f91}
+#auth label.au-agree a{color:#1d4f91;font-weight:600}
+@media(min-width:900px){
+  #auth.show{display:grid!important;grid-template-columns:minmax(0,1fr) 420px;align-content:center;align-items:center;column-gap:7vw;padding:40px 8vw 24px!important}
+  .au-hero{max-width:560px}.au-hero h1{font-size:60px}.au-hero p{font-size:15.5px;max-width:480px}
+  .au-copy{grid-column:1/-1;padding-top:28px}
+}
+
+/* slide-out menu (drawer) */
+#menu-bg{display:block!important;visibility:hidden;background:rgba(8,18,32,0);transition:background .25s,visibility 0s .28s;backdrop-filter:none}
+#menu-bg.open{visibility:visible;background:rgba(8,18,32,.45);transition:background .25s}
+.mnu{position:fixed!important;top:0!important;left:0!important;bottom:0;right:auto!important;width:min(312px,86vw)!important;max-width:none!important;max-height:none!important;border-radius:0 24px 24px 0!important;
+  background:linear-gradient(165deg,#173f78 0%,#1f5fb4 55%,#2f78d8 100%)!important;color:#fff;transform:translateX(-105%);transition:transform .28s cubic-bezier(.3,.8,.3,1);
+  display:flex;flex-direction:column;padding:calc(16px + env(safe-area-inset-top,0px)) 0 8px!important;box-shadow:8px 0 30px rgba(0,0,0,.3)!important;overflow:auto}
+#menu-bg.open .mnu{transform:none}
+.mn-h{flex-direction:column;text-align:center;gap:8px!important;border-bottom:1px solid rgba(255,255,255,.16)!important;padding:8px 16px 16px!important}
+.mn-av{width:84px!important;height:84px!important;border-radius:50%!important;font-size:26px!important;background-color:rgba(255,255,255,.16)!important;color:#fff!important;border:3px solid rgba(255,255,255,.85);position:relative;overflow:visible}
+.mn-h b{color:#fff;font-size:17px!important;font-weight:600!important}.mn-h span{color:#cfe0f5!important}
+.mn-h>div{display:flex;flex-direction:column;align-items:center}
+.mn-h .mn-st{color:#1d4f91!important;font-size:12px!important}.mn-h .mn-st.off{color:#5b6573!important}
+.mn-st{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#1d4f91;border-radius:99px;padding:3px 11px;font-size:12px;font-weight:700;margin-top:6px}
+.mn-st i{width:8px;height:8px;border-radius:50%;background:#2fbf6b}.mn-st.off i{background:#9aa5b1}.mn-st.off{color:#5b6573}
+.mnu .mi{color:#fff!important;min-height:46px;font-size:15px;border-radius:0 24px 24px 0;margin-right:16px;width:auto}
+.mnu .mi svg{color:rgba(255,255,255,.85)!important}
+.mnu .mi:hover{background:rgba(255,255,255,.14)}
+.mnu .mi.red,.mnu .mi.red svg{color:#ffd2cc!important}
+.mnu .mn-sep{background:rgba(255,255,255,.16)!important}
+.mnu .mn-lbl{color:#ffd58a!important}
+.mnu .mn-sep.push{margin-top:auto}
+.mnu .copy{color:#b9cde6;padding:10px 16px 6px}
+#menu-btn{order:-1}
+body.sub #menu-btn{display:none}
+body.pc #menu-btn{display:none}
+
+/* avatars with a photo */
+.mn-av.has-pic,.sp-av.has-pic,.side-user .av.has-pic{color:transparent!important}
+.has-pic{background-size:cover!important;background-position:center!important;color:transparent!important}
+.av-dot{position:absolute;right:2px;bottom:2px;width:16px;height:16px;border-radius:50%;background:#2fbf6b;border:3px solid #1f5fb4}
+.sp-me .sp-av{cursor:pointer;position:relative}
+.sp-av-cam{position:absolute;right:-3px;bottom:-3px;width:22px;height:22px;border-radius:50%;background:#1d4f91;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;border:2px solid var(--a-card)}
+.sp-pic-acts{display:flex;gap:10px;margin-top:4px}.sp-pic-acts a{font-size:12.5px;color:#1d4f91;font-weight:600;cursor:pointer}
+.acc-pic{width:34px;height:34px;border-radius:50%;background:#dbe7f5;color:#1d4f86;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+
+/* PC: full screen */
+body.pc #set-modal,body.pc #admin-modal,body.pc #inbox-modal,body.pc #dr-modal{left:248px!important}
+body.pc #set-modal .sp-wrap,body.pc #admin-modal .sp-wrap,body.pc #dr-modal .sp-wrap{max-width:980px;padding:0 32px}
+#fs-btn{display:none}body.pc #fs-btn{display:flex}
+#dr-modal{padding:0!important;display:block!important;background:var(--s-bg)!important;backdrop-filter:none!important;z-index:250!important;overflow:auto}
+#dr-modal.hidden{display:none!important}
+#dr-modal .modal{max-width:none!important;width:100%!important;max-height:none!important;min-height:100%;border-radius:0!important;box-shadow:none!important;background:var(--s-bg)!important;display:block!important;animation:none!important;transform:none!important}
+
+/* contact + terms (also above the login page) */
+#contact-modal,#terms-modal{z-index:2050!important}
+.ct-card{display:flex;gap:14px;align-items:center;background:var(--a-bg,#f2f4f7);border-radius:14px;padding:14px}
+.ct-av{width:56px;height:56px;border-radius:50%;background:#1d4f91;color:#fff;font-weight:700;font-size:19px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ct-card b{display:block;font-size:16px}.ct-card span{display:block;font-size:13px;color:#6b717a}.ct-card a{display:block;font-size:17px;font-weight:700;color:#1d4f91;margin-top:4px;text-decoration:none}
+.ct-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.ct-btns .btn{justify-content:center;text-decoration:none;height:44px}
+.terms ol{padding-left:20px;margin:0;font-size:14px;line-height:1.6;color:var(--a-ink,#142235)}.terms li{margin-bottom:8px}
+
+/* app tour player */
+#tour{position:fixed;inset:0;z-index:2100;background:#08131f;color:#fff;display:none;flex-direction:column;font-family:Inter,Roboto,'Segoe UI',Arial,sans-serif}
+#tour.show{display:flex}
+.tv-top{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 8px}
+.tv-top b{font-size:16px;flex:1}.tv-top span{font-size:12.5px;color:#9fb3c8}
+.tv-x{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:22px;cursor:pointer}
+.tv-stage{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;min-height:0;padding:0 8px}
+.tv-box{position:relative;overflow:hidden;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.tv-cv{position:absolute;left:0;top:0;width:640px;height:400px;transform-origin:0 0;overflow:hidden;background:#0f2440}
+.tv-cap{text-align:center;padding:12px 18px 4px;min-height:74px}
+.tv-cap b{display:block;font-size:16.5px;line-height:1.35}.tv-cap span{display:block;font-size:14.5px;color:#a9c1db;margin-top:4px;line-height:1.45}
+.tv-bar{display:flex;gap:4px;padding:8px 18px}
+.tv-bar i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden;cursor:pointer}
+.tv-bar i b{display:block;height:100%;width:0;background:#f08c46}
+.tv-ctl{display:flex;justify-content:center;gap:18px;padding:6px 0 calc(16px + env(safe-area-inset-bottom,0px))}
+.tv-ctl button{width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.tv-ctl button.pp{width:58px;height:58px;background:#f08c46;font-size:20px}
+.tv-cv.paused *,.tv-cv.paused *::before,.tv-cv.paused *::after{animation-play-state:paused!important}
+.sc{position:absolute;inset:0;opacity:0;transition:opacity .45s;pointer-events:none}
+.sc.on{opacity:1}
+.sc *{box-sizing:border-box}
+.sc .bg{position:absolute;inset:0}
+.sc .ttl{position:absolute;left:0;right:0;text-align:center;color:#fff}
+.ph{position:absolute;width:150px;height:296px;border-radius:24px;border:6px solid #0b1a2c;background:#f4f6f9;box-shadow:0 14px 34px rgba(0,0,0,.45);overflow:hidden}
+.ph::before{content:"";position:absolute;top:6px;left:50%;width:44px;height:6px;margin-left:-22px;border-radius:3px;background:#0b1a2c;z-index:3}
+.ph .hd{height:40px;background:#1d4f91;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:flex-end;padding:0 10px 7px}
+.ln{height:8px;border-radius:4px;background:#d9e0ea;margin:7px 10px}
+.fld{height:22px;border-radius:7px;border:1.5px solid #cfd8e4;margin:8px 10px;background:#fff;position:relative;overflow:hidden}
+.fld i{position:absolute;left:6px;top:7px;height:6px;border-radius:3px;background:#5b7799;width:0}
+.btnm{height:24px;border-radius:8px;background:#1d4f91;margin:12px 10px;color:#fff;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.chip{display:inline-block;padding:4px 9px;border-radius:99px;font-size:8.5px;font-weight:700;margin:2px;border:1.5px solid #d6dde6;color:#5b6573;background:#fff}
+.card3{position:absolute;background:#fff;border-radius:14px;box-shadow:0 10px 26px rgba(0,0,0,.35);color:#142235}
+@keyframes tvIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes tvPop{0%{opacity:0;transform:scale(.4)}70%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
+@keyframes tvFill{from{width:0}to{width:var(--w,70%)}}
+@keyframes tvFromR{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
+@keyframes tvFromL{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}
+@keyframes tvPulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.4);opacity:0}}
+@keyframes tvFlash{0%,100%{opacity:0}10%{opacity:1}}
+@keyframes tvSpin{to{transform:rotate(360deg)}}
+@keyframes tvFly{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:1}100%{opacity:1;transform:translate(var(--dx),var(--dy)) scale(1)}}
+@keyframes tvDrop{0%{opacity:0;transform:translateY(-70px)}60%{opacity:1;transform:translateY(6px)}100%{opacity:1;transform:none}}
+@keyframes tvSwapA{0%,30%{opacity:1}36%,100%{opacity:0}}
+@keyframes tvSwapB{0%,34%{opacity:0}40%,66%{opacity:1}72%,100%{opacity:0}}
+@keyframes tvSwapC{0%,70%{opacity:0}76%,100%{opacity:1}}
+.sc.on .a{opacity:0;animation:tvIn .6s ease forwards}
+.sc.on .p{opacity:0;animation:tvPop .55s ease forwards}
+.sc.on .r{opacity:0;animation:tvFromR .6s ease forwards}
+.sc.on .l{opacity:0;animation:tvFromL .6s ease forwards}
+.sc.on .f i{animation:tvFill 1s ease forwards}
+.sc.on .d{opacity:0;animation:tvDrop .8s ease forwards}
 </style>
 <script>/*! ExcelJS 19-10-2023 */
 
@@ -1459,12 +1702,33 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 <!-- ══════════════════════════════════════
      HEADER
 ══════════════════════════════════════ -->
+<aside class="side" aria-label="Main menu">
+  <div class="side-brand"><span class="lg"><img id="sd-logo" alt="Hirdaramani"></span><div><b>Hirdaramani</b><small>Audit Management</small></div></div>
+  <button class="side-new" onclick="newFinding()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New finding</button>
+  <button class="sn on" data-t="list" onclick="showTab('list')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6l1 2h3v14H5V6h3z"/><path d="M9 11h6M9 15h4"/></svg>Findings<span class="bdg" id="sd-cnt" style="background:rgba(255,255,255,.18)"></span></button>
+  <button class="sn" data-t="summary" onclick="showTab('summary')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Summary</button>
+  <button class="sn" data-t="saved" onclick="showTab('saved')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h6l2 2h8v11H4z"/></svg>Saved audits</button>
+  <button class="sn" data-dr="1" onclick="openDReports()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/><path d="M9 10h6M9 13.5h4"/></svg>Direct reports</button>
+  <button class="sn ir" data-dr="1" onclick="openInstant()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.01"/></svg>Instant report</button>
+  <button class="sn" onclick="menuGo('end')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>End audit &amp; export</button>
+  <div id="sd-admin" hidden><div class="side-lbl">ADMIN</div>
+    <button class="sn" onclick="openAdmin()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Admin panel<span class="bdg" id="sd-pend" hidden></span></button>
+  </div>
+  <div class="side-sp"></div>
+  <button class="sn" onclick="openContact()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Contact admin</button>
+  <button class="sn" onclick="openTour()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg>App tour</button>
+  <button class="sn" id="sd-in" onclick="showAuth('login')" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H5v16h4M14 8l4 4-4 4M18 12H8"/></svg>Log in</button>
+  <button class="sn" onclick="openSettings()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</button>
+  <button class="sn" onclick="openM('help-modal')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg>Help</button>
+  <div class="side-user"><span class="av" id="sd-av">?</span><div><b id="sd-name"></b><small id="sd-unit"></small></div><button id="sd-out" onclick="sideOut()" title="Log out" aria-label="Log out"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg></button></div>
+</aside>
 <header class="abar">
   <button class="ab-ic" id="ab-back" onclick="goBack()" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button>
   <img class="ab-logo" id="ab-logo" alt="Hirdaramani">
   <div class="ab-t"><b id="ab-t1">Internal Audit</b><span id="ab-t2"></span></div>
   <button class="ab-ic ab-act" onclick="duplicateFinding(editId)" aria-label="Duplicate finding" title="Duplicate"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button>
   <button class="ab-ic ab-act" onclick="reqDel(editId)" aria-label="Delete finding" title="Delete" style="color:#b3261e"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+  <button class="ab-ic" id="fs-btn" onclick="toggleFs()" aria-label="Full screen" title="Full screen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
   <button class="ab-ic cloud off" id="cloud-btn" onclick="syncNow()" aria-label="Sync status" title="Cloud sync"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H8a5 5 0 1 1 1.2-9.86A6 6 0 0 1 20.9 12 3.5 3.5 0 0 1 17.5 19z"/><path d="m9.5 14 2 2 3.5-4"/></svg></button>
   <button class="ab-ic" id="menu-btn" onclick="openMenu()" aria-label="More options" title="More options"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>
   <span hidden><strong id="hdr-total">0</strong><strong id="hdr-pending">0</strong><strong id="hdr-overdue">0</strong></span>
@@ -1851,12 +2115,20 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       <a id="exp-dl" class="btn btn-gold" href="#" download="audit.xlsx">&#11015; Download Excel</a>
       <button class="btn btn-ghost" onclick="closeExp()">Close</button>
     </div>
+    <div class="rs" id="ar-step2" hidden>
+      <div class="rs-who"></div>
+      <div class="rs-row"><div class="rs-wa"></div><button type="button" class="btn btn-sm btn-wa rs-wa-btn" onclick="waSend('ar')">WhatsApp</button></div>
+      <div class="rs-row"><div class="rs-em"></div><button type="button" class="btn btn-sm btn-outline rs-em-btn" onclick="mailSend('ar')">Email</button></div>
+      <div class="rs-row"><div class="rs-in"></div></div>
+    </div>
   </div>
 </div>
 
 
 
+<button class="fab-ir" onclick="openInstant()" aria-label="Instant report" title="Instant report"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
 <button class="fab" onclick="newFinding()" aria-label="New finding"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New finding</button>
+<footer class="copy main-copy">All Rights Reserved &copy; 2026 Rashedul Islam</footer>
 <nav class="bnav" aria-label="Main">
   <button class="bn on" data-t="list" onclick="showTab('list')"><span class="pl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6l1 2h3v14H5V6h3z"/><path d="M9 11h6M9 15h4"/></svg></span>Findings</button>
   <button class="bn" data-t="summary" onclick="showTab('summary')"><span class="pl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></span>Summary</button>
@@ -1866,10 +2138,15 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   <div class="mnu" role="menu">
     <div class="mn-h"><span class="mn-av" id="mn-av">?</span><div><b id="mn-name"></b><span id="mn-unit"></span></div></div>
     
+    <button class="mi" onclick="menuGo('instant')" style="color:#b3261e"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.01"/></svg>Instant report</button>
+    <button class="mi" id="mi-dr" onclick="menuGo('dreports')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/><path d="M9 10h6M9 13.5h4"/></svg>Direct reports</button>
+    <button class="mi" id="mi-inbox" onclick="menuGo('inbox')" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l2 3h4l2-3h5"/><path d="M5 5h14l2 8v6H3v-6z"/></svg>Reports inbox<span class="bdg" id="mn-inbox" hidden></span></button>
     <button class="mi" onclick="menuGo('end')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>End audit &amp; export Excel</button>
     <button class="mi" onclick="menuGo('backup')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Backup &amp; restore</button>
     <button class="mi" onclick="menuGo('settings')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</button>
     <button class="mi" onclick="menuGo('help')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg>Help &amp; guide</button>
+    <button class="mi" onclick="menuGo('contact')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Contact admin</button>
+    <button class="mi" onclick="menuGo('tour')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg>App tour</button>
     <div id="mn-admin" hidden>
       <div class="mn-sep"></div><div class="mn-lbl">ADMIN ONLY</div>
       <button class="mi" onclick="menuGo('admin')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Admin panel<span class="bdg" id="mn-pend2" hidden></span></button>
@@ -1900,6 +2177,26 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     <h1 class="sp-title">Admin panel</h1>
     <div class="sp-g">UNITS</div>
     <div class="adm-card" id="adm-units"></div>
+    <div class="sp-g">WHO HAS ACCESS</div>
+    <div class="adm-card" id="adm-access"><p class="muted-p">Loading...</p></div>
+    <div class="sp-g">CONTACT INFO (EVERYONE SEES THIS)</div>
+    <form class="adm-card" onsubmit="saveContact(event)" style="display:grid;gap:8px">
+      <span style="font-size:12.5px;color:#6b717a">Shown on the login page and in "Contact admin" on every phone and PC. Change it here and everyone gets the update.</span>
+      <input class="set-in" id="ci-name" placeholder="Name" style="width:100%">
+      <input class="set-in" id="ci-desig" placeholder="Designation" style="width:100%">
+      <input class="set-in" id="ci-phone" placeholder="Mobile number" inputmode="tel" style="width:100%">
+      <input class="set-in" id="ci-email" placeholder="Email (optional)" inputmode="email" style="width:100%">
+      <button class="btn btn-primary btn-sm" type="submit">Save contact info</button>
+    </form>
+    <div class="sp-g">DIRECT REPORT RECEIVER (WHATSAPP)</div>
+    <form class="adm-card" onsubmit="saveReceiver(event)" style="display:grid;gap:8px">
+      <span style="font-size:12.5px;color:#6b717a">Instant reports go to this one person on WhatsApp. Every report is also kept separately in <b>Direct reports</b> (not mixed with findings).</span>
+      <input class="set-in" id="rv-name" placeholder="Name and designation" style="width:100%">
+      <input class="set-in" id="rv-phone" placeholder="WhatsApp number, e.g. 01711-000000" inputmode="tel" style="width:100%">
+      <input class="set-in" id="rv-email" placeholder="Email" inputmode="email" style="width:100%" hidden>
+      <input class="set-in" id="rv-user" placeholder="" autocomplete="off" style="width:100%" hidden>
+      <button class="btn btn-primary btn-sm" type="submit">Save receiver</button>
+    </form>
     <div class="sp-g">REPORTS</div>
     <div class="adm-card adm-srv"><span>All units in one Excel<br><span style="font-size:12.5px;color:#6b717a">Summary sheet + one sheet per unit</span></span>
       <span class="set-btns"><button class="btn btn-primary btn-sm" onclick="exportAllUnits()">&#11015; All units Excel</button><button class="btn btn-ghost btn-sm" onclick="emailReportNow()">&#9993; Email overdue list</button></span></div>
@@ -1929,6 +2226,184 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     <button class="btn btn-primary btn-sm" type="submit">Save password</button>
   </form>
 </div></div>
+<div class="modal-bg hidden" id="ir-modal"><div class="modal wide">
+  <div class="modal-hdr" style="background:#b3261e"><h3>&#128680; Instant report</h3><button class="modal-x" onclick="closeM('ir-modal')">&#215;</button></div>
+  <div class="modal-body">
+    <form id="ir-step1" onsubmit="sendInstant(event)" style="display:grid;gap:10px">
+      <span style="font-size:12.5px;color:#6b717a">For something that needs attention now. It is saved in <b>Direct reports</b> and sent on WhatsApp. Unit: <b id="ir-unit"></b></span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap" id="ir-thumbs"></div>
+      <div class="set-btns" id="ir-addbtns"><button type="button" class="btn btn-green btn-sm" onclick="document.getElementById('inp-ir-cam').click()">&#128247; Take photo</button><button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('inp-ir').click()">Upload</button></div>
+      <input type="file" id="inp-ir-cam" class="hidden-inp" accept="image/*" capture="environment">
+      <input type="file" id="inp-ir" class="hidden-inp" accept="image/*" multiple>
+      <textarea id="ir-text" rows="3" placeholder="What is happening? (e.g. fight between two workers at Line 5)" style="width:100%;padding:10px 12px;border:1.5px solid var(--c-border);border-radius:10px;font:inherit;font-size:15px;background:var(--a-card);color:var(--a-ink)"></textarea>
+      <input id="ir-loc" class="set-in" placeholder="Where? (floor, line, area)" style="width:100%">
+      <label class="keep-row" style="margin:0"><input type="checkbox" id="ir-save"> Also add it to the findings list (Critical)</label>
+      <button class="btn btn-red" id="ir-send" type="submit" style="height:48px;font-size:15px">Save &amp; send on WhatsApp</button>
+    </form>
+    <div class="rs" id="ir-step2" hidden>
+      <div class="rs-who"></div>
+      <div class="rs-row"><div class="rs-wa"></div><button type="button" class="btn btn-sm btn-wa rs-wa-btn" onclick="waSend('ir')">WhatsApp</button></div>
+      <div class="rs-row"><div class="rs-em"></div><button type="button" class="btn btn-sm btn-outline rs-em-btn" onclick="mailSend('ir')">Email</button></div>
+      <div class="rs-row"><div class="rs-in"></div></div>
+    </div>
+  </div>
+</div></div>
+<div class="modal-bg hidden" id="dr-modal"><div class="modal"><div class="modal-body" style="padding:0 0 48px">
+  <div class="sp-wrap">
+    <div class="sp-top"><button class="sp-back" onclick="closeM('dr-modal')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>Back</button></div>
+    <h1 class="sp-title">Direct reports</h1>
+    <p style="font-size:13px;color:#6b717a;margin:-6px 0 12px">Instant reports sent on WhatsApp. Kept here separately, not in findings or Excel.</p>
+    <div class="set-btns" style="margin-bottom:12px;align-items:center"><button class="btn btn-red btn-sm" onclick="closeM('dr-modal');openInstant()">&#128680; New instant report</button>
+      <div class="seg" id="dr-seg" hidden><button data-v="dev" class="on" onclick="drShow('dev')">This device</button><button data-v="srv" onclick="drShow('srv')" id="dr-srv-btn">All units</button></div></div>
+    <div id="dr-list"></div>
+  </div>
+</div></div></div>
+
+<div class="modal-bg hidden" id="contact-modal"><div class="modal">
+  <div class="modal-hdr"><h3>Contact admin</h3><button class="modal-x" onclick="closeM('contact-modal')">&#215;</button></div>
+  <div class="modal-body">
+    <div class="ct-card"><span class="ct-av" id="ct-av"></span><div><b id="ct-name"></b><span id="ct-desig"></span><a id="ct-phone" href="#"></a></div></div>
+    <div class="ct-btns"><a class="btn btn-primary" id="ct-call" href="#">&#128222; Call</a><a class="btn btn-wa" id="ct-wa" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
+    <a class="btn btn-outline" id="ct-mail" href="#" style="margin-top:8px;width:100%;justify-content:center;text-decoration:none" hidden>&#9993; Email</a>
+    <p class="au-note">For a new ID, a forgotten password, or any problem with the app.</p>
+  </div>
+</div></div>
+<div class="modal-bg hidden" id="terms-modal"><div class="modal wide">
+  <div class="modal-hdr"><h3>Terms &amp; Conditions</h3><button class="modal-x" onclick="closeM('terms-modal')">&#215;</button></div>
+  <div class="modal-body terms">
+    <ol>
+      <li>This app is only for internal audits of Hirdaramani Bangladesh units (Kenpark &amp; Regency). Use it for company work only.</li>
+      <li>Your User ID and password are personal. Do not share them. Everything done with your ID is your responsibility.</li>
+      <li>Findings, photos and reports are confidential company information. Do not share them outside the company without permission.</li>
+      <li>Take photos of the workplace issue, not of people. If a person must be in a photo, avoid showing their face.</li>
+      <li>Write findings honestly and correctly. Do not delete or change another auditor&#39;s work without reason.</li>
+      <li>Data is stored in the company admin&#39;s Google Drive. The admin can see all units, and can approve, block or remove any user or device.</li>
+      <li>The admin can see which devices use your ID and when they were last used, to keep the app safe.</li>
+      <li>If you leave the company or lose your phone, tell the admin at once so your access can be removed.</li>
+    </ol>
+    <p class="au-note">By registering you agree to these terms. All Rights Reserved &copy; 2026 Rashedul Islam</p>
+  </div>
+  <div class="modal-foot"><button class="btn btn-primary btn-sm" onclick="agreeTerms()">I agree</button></div>
+</div></div>
+<div id="tour" aria-label="App tour">
+  <div class="tv-top"><b>&#9654; App tour</b><span id="tv-count"></span><button class="tv-x" onclick="closeTour()" aria-label="Close">&#215;</button></div>
+  <div class="tv-stage" id="tv-stage"><div class="tv-box" id="tv-box"><div class="tv-cv" id="tv-cv">
+
+    <div class="sc" data-i="0"><div class="bg" style="background:radial-gradient(circle at 50% 40%,#22508a,#0c1d33 70%)"></div>
+      <div class="p" style="position:absolute;left:270px;top:70px;width:100px;height:100px;border-radius:24px;background:#fff;display:flex;align-items:center;justify-content:center;animation-delay:.2s"><img class="tv-logo" style="width:78px;height:78px;object-fit:contain" alt=""></div>
+      <div class="ttl a" style="top:190px;font-size:34px;font-weight:800;animation-delay:.8s">Audit Management</div>
+      <div class="ttl a" style="top:236px;font-size:15px;color:#a9c1db;animation-delay:1.2s">Hirdaramani Bangladesh &middot; Kenpark &amp; Regency</div>
+      <div class="ttl" style="top:290px;font-size:17px;font-weight:700">
+        <span class="p" style="display:inline-block;animation-delay:1.9s;color:#ff8a80">Find it</span> &nbsp;&middot;&nbsp;
+        <span class="p" style="display:inline-block;animation-delay:2.4s;color:#ffd166">Fix it</span> &nbsp;&middot;&nbsp;
+        <span class="p" style="display:inline-block;animation-delay:2.9s;color:#7ee2a8">Follow it up</span></div>
+    </div>
+
+    <div class="sc" data-i="1"><div class="bg" style="background:linear-gradient(135deg,#0f2440,#1d4f91)"></div>
+      <div class="ph l" style="left:110px;top:52px"><div class="hd">Log in</div>
+        <div style="padding:14px 0 0"><div class="ln" style="width:60px"></div><div class="fld f"><i style="--w:70%;animation-delay:.6s"></i></div>
+        <div class="ln" style="width:50px"></div><div class="fld f"><i style="--w:45%;animation-delay:1.5s"></i></div>
+        <div class="btnm p" style="animation-delay:2.3s">Log in</div></div></div>
+      <div class="card3 r" style="left:350px;top:110px;width:200px;padding:16px;animation-delay:2.6s">
+        <div style="font-size:11px;color:#6b717a;font-weight:700;letter-spacing:.5px">ADMIN</div>
+        <div style="font-size:15px;font-weight:700;margin:6px 0 10px">New auditor request</div>
+        <div class="p" style="animation-delay:3.4s;display:inline-flex;align-items:center;gap:6px;background:#2e9b57;color:#fff;border-radius:99px;padding:6px 14px;font-size:13px;font-weight:700">&#10004; Approved</div></div>
+    </div>
+
+    <div class="sc" data-i="2"><div class="bg" style="background:linear-gradient(135deg,#102a47,#174a7e)"></div>
+      <div class="ph" style="left:90px;top:52px;background:#1d2733"><div class="hd" style="background:#111a24">Camera</div>
+        <div style="position:absolute;left:30px;top:100px;width:78px;height:78px;border:2px solid #ffd166;border-radius:6px"></div>
+        <div style="position:absolute;inset:0;background:#fff;opacity:0;animation:tvFlash .5s 1.1s forwards"></div>
+        <div style="position:absolute;left:50%;bottom:16px;width:36px;height:36px;margin-left:-18px;border-radius:50%;border:4px solid #fff"></div></div>
+      <div style="position:absolute;left:140px;top:150px;width:60px;height:44px;border-radius:6px;background:linear-gradient(135deg,#c9b9a6,#8f7b66);opacity:0;--dx:250px;--dy:-50px;animation:tvFly .9s 1.5s ease forwards"></div>
+      <div class="card3 r" style="left:340px;top:70px;width:220px;height:250px;padding:14px;animation-delay:.3s">
+        <div style="font-size:13px;font-weight:700">New finding</div>
+        <div style="height:50px"></div>
+        <div class="ln" style="margin:6px 0;width:180px"></div><div class="ln" style="margin:6px 0;width:140px"></div>
+        <div style="margin-top:12px"><span class="chip p" style="animation-delay:2.4s;background:#d32f2f;color:#fff;border-color:#d32f2f">Critical</span><span class="chip p" style="animation-delay:2.55s">Major</span><span class="chip p" style="animation-delay:2.7s">Minor</span><span class="chip p" style="animation-delay:2.85s">Observation</span></div>
+        <div class="btnm p" style="margin:16px 0 0;animation-delay:3.6s">&#10004; Save finding</div></div>
+    </div>
+
+    <div class="sc" data-i="3"><div class="bg" style="background:#0f2440"></div>
+      <div class="ttl a" style="top:60px;font-size:24px;font-weight:800">How serious is it?</div>
+      <div style="position:absolute;left:40px;right:40px;top:150px;display:flex;justify-content:space-between">
+        <div class="p" style="animation-delay:.6s;width:100px;height:100px;border-radius:22px;background:#d32f2f;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px">Critical</div>
+        <div class="p" style="animation-delay:1.1s;width:100px;height:100px;border-radius:22px;background:#f57c00;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px">Major</div>
+        <div class="p" style="animation-delay:1.6s;width:100px;height:100px;border-radius:22px;background:#f2b705;color:#3d2e00;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px">Minor</div>
+        <div class="p" style="animation-delay:2.1s;width:100px;height:100px;border-radius:22px;background:#1e6fd9;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px">Observation</div>
+        <div class="p" style="animation-delay:2.9s;width:100px;height:100px;border-radius:50%;background:#2e9b57;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:14px"><span style="font-size:26px">&#10004;</span>Solved</div>
+      </div>
+    </div>
+
+    <div class="sc" data-i="4"><div class="bg" style="background:linear-gradient(135deg,#0f2440,#16406e)"></div>
+      <div class="ttl a" style="top:36px;font-size:22px;font-weight:800">Follow up until it is solved</div>
+      <div class="card3 r" style="left:110px;top:100px;width:420px;height:64px;border-left:6px solid #d32f2f;padding:12px 16px;animation-delay:.4s">
+        <div style="font-weight:700;font-size:14px">Emergency exit blocked</div><div style="font-size:11.5px;color:#6b717a">Finishing &middot; due 9 Dec</div>
+        <div style="position:absolute;right:14px;top:20px;width:96px;height:24px">
+          <span style="position:absolute;inset:0;border-radius:99px;background:#eef0f3;color:#4b5563;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;animation:tvSwapA 4.6s .6s forwards">Pending</span>
+          <span style="position:absolute;inset:0;border-radius:99px;background:#dff3f7;color:#0e6377;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;opacity:0;animation:tvSwapB 4.6s .6s forwards">In Progress</span>
+          <span style="position:absolute;inset:0;border-radius:99px;background:#2e9b57;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;opacity:0;animation:tvSwapC 4.6s .6s forwards">&#10004; Solved</span></div></div>
+      <div class="card3 r" style="left:110px;top:178px;width:420px;height:64px;border-left:6px solid #f57c00;padding:12px 16px;animation-delay:.8s">
+        <div style="font-weight:700;font-size:14px">Fire door magnet broken</div><div style="font-size:11.5px;color:#6b717a">Maintenance &middot; <b style="color:#d32f2f">2d overdue</b></div></div>
+      <div class="card3 r" style="left:110px;top:256px;width:420px;height:64px;border-left:6px solid #f2b705;padding:12px 16px;animation-delay:1.2s">
+        <div style="font-weight:700;font-size:14px">Aisle markings blocked</div><div style="font-size:11.5px;color:#6b717a">Cutting &middot; due 20 Dec</div></div>
+    </div>
+
+    <div class="sc" data-i="5"><div class="bg" style="background:linear-gradient(135deg,#2a0f14,#5a1a1f 60%,#0f2440)"></div>
+      <div style="position:absolute;left:120px;top:140px;width:90px;height:90px">
+        <div style="position:absolute;inset:0;border-radius:50%;background:#d32f2f;animation:tvPulse 1.4s infinite"></div>
+        <div style="position:absolute;inset:0;border-radius:50%;background:#d32f2f;display:flex;align-items:center;justify-content:center;font-size:38px">&#128680;</div></div>
+      <div style="position:absolute;left:220px;top:160px;width:120px;height:46px;border-radius:14px 14px 14px 4px;background:#25d366;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;opacity:0;--dx:170px;--dy:-20px;animation:tvFly 1.2s 1s ease forwards">&#128247; Urgent!</div>
+      <div class="card3 r" style="left:420px;top:90px;width:160px;height:220px;padding:12px;animation-delay:.3s">
+        <div style="display:flex;align-items:center;gap:8px"><span style="width:30px;height:30px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px">&#9990;</span><b style="font-size:12px">Compliance<br>Manager</b></div>
+        <div class="p" style="animation-delay:2.6s;margin-top:70px;font-size:11px;color:#2e9b57;font-weight:700;text-align:right">Delivered &#10004;&#10004;</div></div>
+    </div>
+
+    <div class="sc" data-i="6"><div class="bg" style="background:linear-gradient(135deg,#0f2440,#12385f)"></div>
+      <div class="card3 a" style="left:70px;top:60px;width:330px;height:270px;padding:10px;animation-delay:.2s">
+        <div style="height:22px;background:#1d4f91;border-radius:4px;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;padding:0 8px">R4-Internal Audit</div>
+        <div class="r" style="animation-delay:.7s;display:flex;gap:6px;align-items:center;margin-top:8px"><span style="width:44px;height:32px;background:#c9b9a6;border-radius:3px"></span><span class="ln" style="flex:1;margin:0"></span><span style="width:48px;height:14px;border-radius:3px;background:#d32f2f"></span></div>
+        <div class="r" style="animation-delay:1.1s;display:flex;gap:6px;align-items:center;margin-top:8px"><span style="width:44px;height:32px;background:#9fb3c8;border-radius:3px"></span><span class="ln" style="flex:1;margin:0"></span><span style="width:48px;height:14px;border-radius:3px;background:#f57c00"></span></div>
+        <div class="r" style="animation-delay:1.5s;display:flex;gap:6px;align-items:center;margin-top:8px"><span style="width:44px;height:32px;background:#b7c4a8;border-radius:3px"></span><span class="ln" style="flex:1;margin:0"></span><span style="width:48px;height:14px;border-radius:3px;background:#f2b705"></span></div>
+        <div class="r" style="animation-delay:1.9s;display:flex;gap:6px;align-items:center;margin-top:8px"><span style="width:44px;height:32px;background:#d6c7a1;border-radius:3px"></span><span class="ln" style="flex:1;margin:0"></span><span style="width:48px;height:14px;border-radius:3px;background:#1e6fd9"></span></div>
+        <div class="r" style="animation-delay:2.3s;display:flex;gap:6px;align-items:center;margin-top:8px"><span style="width:44px;height:32px;background:#c4b5d4;border-radius:3px"></span><span class="ln" style="flex:1;margin:0"></span><span style="width:48px;height:14px;border-radius:3px;background:#2e9b57"></span></div></div>
+      <div class="p" style="position:absolute;left:450px;top:170px;width:120px;height:90px;animation-delay:2.6s">
+        <div style="position:absolute;left:0;top:14px;width:120px;height:76px;border-radius:8px;background:#f2b705"></div><div style="position:absolute;left:0;top:4px;width:50px;height:20px;border-radius:6px 6px 0 0;background:#e0a800"></div></div>
+      <div class="d" style="position:absolute;left:430px;top:110px;width:160px;padding:7px 9px;border-radius:8px;background:#1e7d43;color:#fff;font-size:10px;font-weight:700;animation-delay:3.2s">&#128196; R4-Internal Audit - <span class="tv-month"></span>.xlsx</div>
+    </div>
+
+    <div class="sc" data-i="7"><div class="bg" style="background:radial-gradient(circle at 50% 50%,#1d4f91,#0c1d33 75%)"></div>
+      <div class="l" style="position:absolute;left:60px;top:110px;animation-delay:.2s"><div style="width:250px;height:156px;border-radius:10px;border:7px solid #0b1a2c;background:#f4f6f9;position:relative;overflow:hidden">
+        <div style="position:absolute;left:0;top:0;bottom:0;width:54px;background:#1d3557"></div><div class="ln" style="margin:14px 0 0 66px;width:150px"></div><div class="ln" style="margin:10px 0 0 66px;width:120px"></div><div class="ln" style="margin:10px 0 0 66px;width:160px"></div></div>
+        <div style="width:290px;height:12px;margin-left:-20px;border-radius:0 0 10px 10px;background:#0b1a2c"></div></div>
+      <div style="position:absolute;left:306px;top:160px;width:46px;height:46px;border-radius:50%;background:#f08c46;color:#fff;font-size:24px;display:flex;align-items:center;justify-content:center;animation:tvSpin 2s linear infinite">&#8635;</div>
+      <div class="ph r" style="left:420px;top:60px;animation-delay:.5s"><div class="hd">Findings</div><div class="ln" style="margin-top:14px"></div><div class="ln"></div><div class="ln" style="width:80px"></div></div>
+      <div class="p" style="position:absolute;left:170px;top:84px;animation-delay:1.8s;background:#2e9b57;border-radius:99px;padding:4px 10px;font-size:11px;font-weight:700">&#10004; Synced</div>
+      <div class="p" style="position:absolute;left:452px;top:30px;animation-delay:2.2s;background:#2e9b57;border-radius:99px;padding:4px 10px;font-size:11px;font-weight:700">&#10004; Synced</div>
+    </div>
+
+    <div class="sc" data-i="8"><div class="bg" style="background:radial-gradient(circle at 50% 35%,#22508a,#0c1d33 75%)"></div>
+      <div class="ttl a" style="top:60px;font-size:26px;font-weight:800;animation-delay:.2s">Need help?</div>
+      <div class="card3 p" style="left:170px;top:120px;width:300px;padding:18px;display:flex;gap:14px;align-items:center;animation-delay:.6s">
+        <span class="tv-ct-av" style="width:58px;height:58px;border-radius:50%;background:#1d4f91;color:#fff;font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center;flex-shrink:0"></span>
+        <div><b class="tv-ct-name" style="display:block;font-size:16px"></b><span class="tv-ct-desig" style="display:block;font-size:11.5px;color:#6b717a"></span><b class="tv-ct-phone" style="display:block;font-size:19px;color:#1d4f91;margin-top:4px"></b></div></div>
+      <div class="ttl a" style="top:300px;font-size:12px;color:#a9c1db;animation-delay:1.4s">All Rights Reserved &copy; 2026 Rashedul Islam</div>
+    </div>
+
+  </div></div></div>
+  <div class="tv-cap"><b id="tv-en"></b><span id="tv-bn"></span></div>
+  <div class="tv-bar" id="tv-bar"></div>
+  <div class="tv-ctl"><button onclick="tourGo(tvI-1)" aria-label="Previous">&#9664;</button><button class="pp" id="tv-pp" onclick="tourToggle()" aria-label="Pause">&#10074;&#10074;</button><button onclick="tourGo(tvI+1)" aria-label="Next">&#9654;</button></div>
+</div>
+<input type="file" id="inp-pic" class="hidden-inp" accept="image/*">
+<div class="modal-bg hidden" id="inbox-modal"><div class="modal"><div class="modal-body" style="padding:0 0 48px">
+  <div class="sp-wrap">
+    <div class="sp-top"><button class="sp-back" onclick="closeM('inbox-modal')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>Back</button></div>
+    <h1 class="sp-title">Reports inbox</h1>
+    <div class="set-btns" style="margin-bottom:12px"><button class="btn btn-outline btn-sm" onclick="openInbox()">&#8635; Refresh</button><button class="btn btn-primary btn-sm" id="ib-notify" onclick="askNotify()">&#128276; Turn on notifications</button></div>
+    <div id="ib-list"></div>
+  </div>
+</div></div></div>
 <!-- v9 MODALS -->
 <div class="modal-bg hidden" id="set-modal"><div class="modal wide">
   <div class="modal-hdr"><h3>&#9881; Settings</h3><button class="modal-x" onclick="closeM('set-modal')">&#215;</button></div>
@@ -2080,7 +2555,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       <li>Each auditor opens the link, registers with their own ID and password. You tap <b>Approve</b>. Done.</li>
     </ol>
     <textarea id="gas-code" readonly>/**
- * Hirdaramani Audit Manager — Cloud server (Google Apps Script)
+ * Hirdaramani Audit Management — Cloud server (Google Apps Script)
  * Data is stored in the ADMIN&#x27;s Google Drive, folder &quot;HB Audit Sync&quot;.
  *
  * HOW ACCESS WORKS (like Facebook)
@@ -2103,6 +2578,9 @@ https://github.com/nodeca/pako/blob/main/LICENSE
  *  5. (Optional) Weekly overdue email: choose the function setupWeeklyEmail at the
  *     top and press Run once (allow access). Every Sunday morning the admin&#x27;s Gmail
  *     gets the overdue findings of every unit.
+ *  Direct reports go by WhatsApp; the server keeps a separate copy for the admin.
+ *  Admin panel &gt; &quot;Who has access&quot; shows approved people, who is online now and each
+ *  person&#x27;s devices (the admin can sign one device out).
  *  After changing this script: Deploy &gt; Manage deployments &gt; Edit &gt; New version &gt; Deploy.
  */
 var ADMIN_KEY = &#x27;CHANGE-ME-ADMIN&#x27;;
@@ -2124,10 +2602,13 @@ function doPost(e) {
     if (req.action === &#x27;login&#x27;) return out(login(req));
     if (req.action === &#x27;adminSetup&#x27;) return out(adminSetup(req));
     if (req.action === &#x27;adminLogin&#x27;) return out(adminLogin(req));
+    if (req.action === &#x27;publicInfo&#x27;) { var cf = readDb().db.config || {}; return out({ ok: true, contact: cf.contact || null }); }
     var who = whoIs(req &amp;&amp; req.key);
     if (!who) return out({ ok: false, error: &#x27;Not signed in or access removed by admin&#x27;, code: &#x27;auth&#x27; });
+    if (!touchDevice(who, req)) return out({ ok: false, error: &#x27;The admin signed this device out. Please log in again.&#x27;, code: &#x27;auth&#x27; });
     switch (req.action) {
-      case &#x27;hello&#x27;:         return out({ ok: true, time: Date.now(), role: roleOf(who), units: who.units, name: who.name, adminId: who.adminId || &#x27;&#x27;, pending: who.admin ? pendingCount() : 0 });
+      case &#x27;setPic&#x27;:        return out(setPic(who, req.pic));
+      case &#x27;hello&#x27;:         return out({ ok: true, pic: who.pic || &#x27;&#x27;, time: Date.now(), role: roleOf(who), units: who.units, name: who.name, adminId: who.adminId || &#x27;&#x27;, pending: who.admin ? pendingCount() : 0, inbox: inboxCount(who), receiver: isReceiver(who) });
       case &#x27;missingPhotos&#x27;: return out({ ok: true, missing: missingPhotos(req.pids || []) });
       case &#x27;putPhoto&#x27;:      putPhoto(req.pid, req.data); return out({ ok: true });
       case &#x27;getPhotos&#x27;:     return out({ ok: true, photos: getPhotos(who, req.pids || []) });
@@ -2140,6 +2621,13 @@ function doPost(e) {
       case &#x27;adminChange&#x27;:   if (!who.admin) break; return out(adminChange(req));
       case &#x27;resetPw&#x27;:       if (!who.admin) break; return out(resetPw(req.userId));
       case &#x27;emailReport&#x27;:   if (!who.admin) break; return out({ ok: true, sent: weeklyOverdueEmail() });
+      case &#x27;access&#x27;:        if (!who.admin) break; return out(accessInfo());
+      case &#x27;kickDevice&#x27;:    if (!who.admin) break; kickDevice(req.who, req.target); return out(accessInfo());
+      case &#x27;delReport&#x27;:     if (!who.admin) break; return out(delReport(req.id));
+      case &#x27;sendReport&#x27;:    return out(sendReport(who, req));
+      case &#x27;listReports&#x27;:   return out(listReports(who));
+      case &#x27;reportFile&#x27;:    return out(reportFile(who, req.id));
+      case &#x27;readReport&#x27;:    return out(readReport(who, req.id));
       case &#x27;changePw&#x27;:      if (who.admin || !who.userId) break; return out(changePw(who.userId, req.oldPassword, req.newPassword));
     }
     return out({ ok: false, error: &#x27;Not allowed&#x27; });
@@ -2193,7 +2681,7 @@ function login(req) {
     if (u.status === &#x27;blocked&#x27;) return { ok: false, error: &#x27;Your access is blocked. Please contact the admin.&#x27; };
     if (!u.token) u.token = Utilities.getUuid().replace(/-/g, &#x27;&#x27;);
     u.lastLogin = Date.now();
-    return { ok: true, status: &#x27;approved&#x27;, token: u.token, name: u.name, unit: u.unit, role: u.unit === CENTRAL ? &#x27;central&#x27; : &#x27;unit&#x27;, mustChange: !!u.mustChange };
+    return { ok: true, status: &#x27;approved&#x27;, token: u.token, name: u.name, unit: u.unit, role: u.unit === CENTRAL ? &#x27;central&#x27; : &#x27;unit&#x27;, mustChange: !!u.mustChange, pic: u.pic || &#x27;&#x27; };
   });
 }
 function listUsers() {
@@ -2207,10 +2695,10 @@ function setUser(id, status) {
   id = cleanId(id);
   withDb(function (db) {
     var u = db.users[id]; if (!u) throw &#x27;User not found&#x27;;
-    if (status === &#x27;delete&#x27;) { delete db.users[id]; return; }
+    if (status === &#x27;delete&#x27;) { delete db.users[id]; dropDevices(&#x27;u:&#x27; + id); return; }
     if ([&#x27;approved&#x27;, &#x27;blocked&#x27;, &#x27;rejected&#x27;, &#x27;pending&#x27;].indexOf(status) === -1) throw &#x27;Bad status&#x27;;
     u.status = status;
-    if (status !== &#x27;approved&#x27;) delete u.token;   // signs the user out at once
+    if (status !== &#x27;approved&#x27;) { delete u.token; dropDevices(&#x27;u:&#x27; + id); }   // signs the user out at once
   });
 }
 function pendingCount() {
@@ -2225,11 +2713,11 @@ function whoIs(key) {
   var db = readDb().db;
   var ad = db.admins || {};
   var aids = Object.keys(ad);
-  for (var a = 0; a &lt; aids.length; a++) if (ad[aids[a]].token &amp;&amp; ad[aids[a]].token === key) return { admin: true, units: [], name: &#x27;Admin&#x27;, adminId: aids[a] };
+  for (var a = 0; a &lt; aids.length; a++) if (ad[aids[a]].token &amp;&amp; ad[aids[a]].token === key) return { admin: true, units: [], name: &#x27;Admin&#x27;, adminId: aids[a], pic: ad[aids[a]].pic || &#x27;&#x27; };
   var ids = Object.keys(db.users);
   for (var i = 0; i &lt; ids.length; i++) {
     var u = db.users[ids[i]];
-    if (u.token &amp;&amp; u.token === key &amp;&amp; u.status === &#x27;approved&#x27;) return { admin: false, central: u.unit === CENTRAL, units: codesOf(u.unit), name: u.name, userId: u.id };
+    if (u.token &amp;&amp; u.token === key &amp;&amp; u.status === &#x27;approved&#x27;) return { admin: false, central: u.unit === CENTRAL, units: codesOf(u.unit), name: u.name, userId: u.id, pic: u.pic || &#x27;&#x27; };
   }
   return null;
 }
@@ -2259,6 +2747,7 @@ function getPhotos(who, pids) {
   if (!who.admin &amp;&amp; !who.central) {
     ok = {};
     var db = readDb().db;
+    if (isReceiverIn(db, who)) (db.reports || []).forEach(function (r) { (r.pids || []).forEach(function (p) { ok[p] = 1; }); });
     Object.keys(db.items).forEach(function (k) {
       var it = db.items[k];
       if (!it.deleted &amp;&amp; allowed(who, it)) (it.pids || []).forEach(function (p) { ok[p] = 1; });
@@ -2312,6 +2801,8 @@ function sync(who, req) {
           Object.keys(inc.resp).forEach(function (u) { if (allowed(who, { unit: u })) db.config.resp[u] = inc.resp[u]; });
         }
         if (who.admin &amp;&amp; Array.isArray(inc.templates)) db.config.templates = inc.templates;
+        if (who.admin &amp;&amp; inc.receiver &amp;&amp; typeof inc.receiver === &#x27;object&#x27;) db.config.receiver = inc.receiver;
+        if (who.admin &amp;&amp; inc.contact &amp;&amp; typeof inc.contact === &#x27;object&#x27;) db.config.contact = { name: String(inc.contact.name || &#x27;&#x27;).slice(0, 80), desig: String(inc.contact.desig || &#x27;&#x27;).slice(0, 80), phone: String(inc.contact.phone || &#x27;&#x27;).slice(0, 30), email: String(inc.contact.email || &#x27;&#x27;).slice(0, 80) };
         db.config.updatedAt = inc.updatedAt;
       }
     }
@@ -2322,11 +2813,12 @@ function sync(who, req) {
     if (db.config) {
       var resp = {};
       Object.keys(db.config.resp || {}).forEach(function (u) { if (allowed(who, { unit: u })) resp[u] = db.config.resp[u]; });
-      cfg = { resp: resp, templates: db.config.templates || [], updatedAt: db.config.updatedAt || 0 };
+      cfg = { resp: resp, templates: db.config.templates || [], receiver: db.config.receiver || null, contact: db.config.contact || null, updatedAt: db.config.updatedAt || 0 };
     }
     var pend = 0;
     if (who.admin) Object.keys(db.users).forEach(function (k) { if (db.users[k].status === &#x27;pending&#x27;) pend++; });
-    return { ok: true, items: items, config: cfg, time: now, role: roleOf(who), units: who.units, pending: pend };
+    var unread = isReceiverIn(db, who) ? (db.reports || []).filter(function (r) { return !r.read; }).length : 0;
+    return { ok: true, items: items, config: cfg, time: now, role: roleOf(who), units: who.units, pending: pend, inbox: unread, receiver: isReceiverIn(db, who) };
   });
 }
 
@@ -2378,7 +2870,7 @@ function adminLogin(req) {
     if (!a || a.hash !== hashPw(&#x27;admin|&#x27; + id, String(req.password || &#x27;&#x27;))) return { ok: false, error: &#x27;Wrong admin User ID or password&#x27; };
     if (!a.token) a.token = Utilities.getUuid().replace(/-/g, &#x27;&#x27;);
     a.lastLogin = Date.now();
-    return { ok: true, token: a.token, adminId: id };
+    return { ok: true, token: a.token, adminId: id, pic: a.pic || &#x27;&#x27; };
   });
 }
 function adminChange(req) {
@@ -2436,7 +2928,7 @@ function weeklyOverdueEmail() {
     });
     html += &#x27;&lt;/table&gt;&#x27;;
   });
-  MailApp.sendEmail({ to: to, subject: &#x27;Audit Manager: &#x27; + n + &#x27; overdue findings&#x27;, htmlBody: html });
+  MailApp.sendEmail({ to: to, subject: &#x27;Audit Management: &#x27; + n + &#x27; overdue findings&#x27;, htmlBody: html });
   return n;
 }
 function setupWeeklyEmail() {
@@ -2445,6 +2937,120 @@ function setupWeeklyEmail() {
   Logger.log(&#x27;Weekly overdue email is ON (Sundays 9-10 am). A test email is being sent now.&#x27;);
   weeklyOverdueEmail();
 }
+
+// ── Direct reports to one person (email + app inbox) ──
+function isReceiverIn(db, who) {
+  if (who.admin) return true;
+  var r = db.config &amp;&amp; db.config.receiver;
+  return !!(r &amp;&amp; r.userId &amp;&amp; who.userId &amp;&amp; cleanId(r.userId) === who.userId);
+}
+function isReceiver(who) { return isReceiverIn(readDb().db, who); }
+function inboxCount(who) {
+  var db = readDb().db;
+  return isReceiverIn(db, who) ? (db.reports || []).filter(function (r) { return !r.read; }).length : 0;
+}
+function sendReport(who, req) {
+  // Direct reports are sent by the auditor on WhatsApp. The server keeps a separate copy
+  // (not mixed with findings) so the admin can see every report in &quot;Direct reports&quot;.
+  var rep = {
+    id: Utilities.getUuid().replace(/-/g, &#x27;&#x27;).slice(0, 16), type: req.type === &#x27;audit&#x27; ? &#x27;audit&#x27; : &#x27;instant&#x27;,
+    from: who.name || &#x27;Auditor&#x27;, by: who.userId || &#x27;admin&#x27;, unit: String(req.unit || &#x27;&#x27;).slice(0, 120), title: String(req.title || &#x27;&#x27;).slice(0, 200),
+    text: String(req.text || &#x27;&#x27;).slice(0, 4000), location: String(req.location || &#x27;&#x27;).slice(0, 200),
+    pids: (req.pids || []).filter(function (p) { return /^[a-z0-9]{8,64}$/i.test(p); }).slice(0, 6),
+    time: Date.now(), read: false, fileId: &#x27;&#x27;, fileName: &#x27;&#x27;
+  };
+  if (req.b64) {
+    var blob = Utilities.newBlob(Utilities.base64Decode(req.b64), &#x27;application/vnd.openxmlformats-officedocument.spreadsheetml.sheet&#x27;, String(req.fileName || &#x27;Audit report.xlsx&#x27;));
+    var f = folder(&#x27;Reports&#x27;).createFile(blob);
+    rep.fileId = f.getId(); rep.fileName = f.getName();
+  }
+  withDb(function (db) { db.reports = (db.reports || []).concat([rep]).slice(-500); });
+  return { ok: true, id: rep.id };
+}
+function listReports(who) {
+  var db = readDb().db;
+  var all = (db.reports || []).slice().reverse();
+  if (!who.admin) all = all.filter(function (r) { return who.userId &amp;&amp; r.by === who.userId; });
+  return { ok: true, reports: all };
+}
+function delReport(id) {
+  return withDb(function (db) { db.reports = (db.reports || []).filter(function (r) { return r.id !== id; }); return { ok: true }; });
+}
+function readReport(who, id) {
+  return withDb(function (db) {
+    if (!isReceiverIn(db, who)) return { ok: false, error: &#x27;Not allowed&#x27; };
+    (db.reports || []).forEach(function (r) { if (r.id === id) r.read = true; });
+    return { ok: true };
+  });
+}
+function reportFile(who, id) {
+  var db = readDb().db;
+  var r = (db.reports || []).filter(function (x) { return x.id === id; })[0];
+  if (r &amp;&amp; !who.admin &amp;&amp; r.by !== who.userId) r = null;
+  if (!r || !r.fileId) return { ok: false, error: &#x27;No file&#x27; };
+  return { ok: true, name: r.fileName, b64: Utilities.base64Encode(DriveApp.getFileById(r.fileId).getBlob().getBytes()) };
+}
+
+// ── Devices: who has access right now and from how many devices ──
+// Each app install sends a random device ID. Stored in Script Properties, one entry per person.
+var ONLINE_MS = 5 * 60 * 1000;
+function devKeyOf(who) { return who.admin ? &#x27;admin:&#x27; + (who.adminId || &#x27;master&#x27;) : &#x27;u:&#x27; + who.userId; }
+function cleanDev(d) { d = String(d || &#x27;&#x27;); return /^[a-z0-9]{8,40}$/i.test(d) ? d : &#x27;&#x27;; }
+function devRead(k) { try { return JSON.parse(PropertiesService.getScriptProperties().getProperty(&#x27;dev_&#x27; + k) || &#x27;{}&#x27;); } catch (e) { return {}; } }
+function devWrite(k, o) { var p = PropertiesService.getScriptProperties(); if (Object.keys(o).length) p.setProperty(&#x27;dev_&#x27; + k, JSON.stringify(o)); else p.deleteProperty(&#x27;dev_&#x27; + k); }
+function devCacheKey(k, dev) { return &#x27;dv&#x27; + Utilities.base64EncodeWebSafe(k + &#x27;|&#x27; + dev).slice(0, 200); }
+function touchDevice(who, req) {
+  var dev = cleanDev(req.dev); if (!dev) return true;
+  var k = devKeyOf(who), cache = CacheService.getScriptCache(), ck = devCacheKey(k, dev);
+  if (cache.get(ck)) return true;                       // seen in the last 90 seconds
+  var lock = LockService.getScriptLock(); if (!lock.tryLock(5000)) return true;
+  try {
+    var o = devRead(k), d = o[dev], now = Date.now();
+    if (d &amp;&amp; d.kicked) { delete o[dev]; devWrite(k, o); return false; }
+    if (!d) d = o[dev] = { f: now };
+    d.n = String(req.devName || &#x27;Unknown device&#x27;).slice(0, 60); d.l = now;
+    var ids = Object.keys(o);                             // keep the 12 most recent devices
+    if (ids.length &gt; 12) ids.sort(function (a, b) { return (o[a].l || 0) - (o[b].l || 0); }).slice(0, ids.length - 12).forEach(function (x) { delete o[x]; });
+    devWrite(k, o);
+  } finally { lock.releaseLock(); }
+  cache.put(ck, &#x27;1&#x27;, 90);
+  return true;
+}
+function dropDevices(k) { try { PropertiesService.getScriptProperties().deleteProperty(&#x27;dev_&#x27; + k); } catch (e) {} }
+function kickDevice(k, dev) {
+  k = String(k || &#x27;&#x27;); dev = cleanDev(dev); if (!k || !dev) throw &#x27;Bad device&#x27;;
+  var o = devRead(k); if (!o[dev]) return;
+  o[dev].kicked = true; devWrite(k, o);
+  CacheService.getScriptCache().remove(devCacheKey(k, dev));
+}
+function accessInfo() {
+  var db = readDb().db, now = Date.now(), people = [];
+  var devs = function (k) {
+    var o = devRead(k);
+    return Object.keys(o).filter(function (id) { return !o[id].kicked; }).map(function (id) {
+      var d = o[id]; return { id: id, name: d.n, first: d.f || 0, last: d.l || 0, online: now - (d.l || 0) &lt; ONLINE_MS };
+    }).sort(function (a, b) { return b.last - a.last; });
+  };
+  Object.keys(db.admins || {}).forEach(function (id) { people.push({ key: &#x27;admin:&#x27; + id, name: &#x27;Admin&#x27;, id: id, pic: db.admins[id].pic || &#x27;&#x27;, unit: &#x27;All units&#x27;, status: &#x27;admin&#x27;, devices: devs(&#x27;admin:&#x27; + id) }); });
+  var m = devs(&#x27;admin:master&#x27;); if (m.length) people.push({ key: &#x27;admin:master&#x27;, name: &#x27;Admin (master key)&#x27;, id: &#x27;&#x27;, unit: &#x27;All units&#x27;, status: &#x27;admin&#x27;, devices: m });
+  Object.keys(db.users).forEach(function (id) {
+    var u = db.users[id]; if (u.status !== &#x27;approved&#x27;) return;
+    people.push({ key: &#x27;u:&#x27; + id, name: u.name, id: id, pic: u.pic || &#x27;&#x27;, unit: u.unit, status: u.status, lastLogin: u.lastLogin || 0, devices: devs(&#x27;u:&#x27; + id) });
+  });
+  return { ok: true, now: now, people: people };
+}
+
+// ── Profile photo (small JPEG, same on every device of that person) ──
+function setPic(who, pic) {
+  pic = String(pic || &#x27;&#x27;);
+  if (pic &amp;&amp; (!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(pic) || pic.length &gt; 90000)) return { ok: false, error: &#x27;Photo is too big or not an image&#x27; };
+  return withDb(function (db) {
+    var rec = who.admin ? (db.admins || {})[who.adminId] : db.users[who.userId];
+    if (!rec) return { ok: false, error: &#x27;Account not found&#x27; };
+    if (pic) rec.pic = pic; else delete rec.pic;
+    return { ok: true };
+  });
+}
 </textarea>
     <div style="margin-top:8px"><button class="btn btn-primary btn-sm" onclick="copyGas()">&#128203; Copy script</button></div>
     <p style="font-size:11.5px;color:var(--c-muted);margin-top:10px">Data is stored in a folder called "HB Audit Sync" in the admin's Google Drive. Approved auditors only see their own unit. Only the admin key sees all units and approves users.</p>
@@ -2452,7 +3058,7 @@ function setupWeeklyEmail() {
 </div></div>
 
 <div id="auth"><div class="au-box">
-  <div class="au-logo"><img id="au-logo" alt=""><div><b>Audit Manager</b><span>Hirdaramani Bangladesh &middot; Kenpark &amp; Regency</span></div></div>
+  <div class="au-logo"><img id="au-logo" alt=""><div><b>Audit Management</b><span>Hirdaramani Bangladesh &middot; Kenpark &amp; Regency</span></div></div>
   <div class="seg" id="au-tabs"><button data-v="register" onclick="authTab('register')">Register</button><button data-v="login" onclick="authTab('login')">Log in</button></div>
   <form id="au-register" onsubmit="doRegister(event)">
     <label for="rg-name">Your name</label><select id="rg-name" onchange="rgNameChange()"></select>
@@ -2461,6 +3067,7 @@ function setupWeeklyEmail() {
     <label for="rg-id">User ID (phone number or email)</label><input id="rg-id" autocomplete="username" inputmode="email">
     <label for="rg-pw">Password</label><input id="rg-pw" type="password" autocomplete="new-password">
     <label for="rg-pw2">Password again</label><input id="rg-pw2" type="password" autocomplete="new-password">
+    <label class="au-agree"><input type="checkbox" id="rg-agree"> I agree to the <a href="#" onclick="openTerms();return false">Terms &amp; Conditions</a></label>
     <button class="btn btn-primary btn-full" type="submit">Send request to admin</button>
     <p class="au-note">The admin will approve your ID. Then log in once and the app is ready.</p>
   </form>
@@ -2502,7 +3109,7 @@ function setupWeeklyEmail() {
   <a href="#" class="au-skip" onclick="skipAuth();return false">Use offline on this phone only</a>
 </div></div>
 
-<div id="lock"><div class="lock-box"><div style="font-size:38px">&#128274;</div><h2>Audit Manager locked</h2><p>Enter your PIN to continue</p>
+<div id="lock"><div class="lock-box"><div style="font-size:38px">&#128274;</div><h2>Audit Management locked</h2><p>Enter your PIN to continue</p>
   <input type="password" id="lock-in" inputmode="numeric" maxlength="8" autocomplete="off"><div class="lock-err" id="lock-err"></div>
   <button class="btn btn-primary btn-full" onclick="tryUnlock()">Unlock</button></div></div>
 
@@ -3074,7 +3681,7 @@ async function buildXlsx(list, opts) {
   list = list || findings;
   try {
     var wb = new ExcelJS.Workbook();
-    wb.creator = 'Hirdaramani Audit Manager';
+    wb.creator = 'Hirdaramani Audit Management';
     wb.created = new Date();
 
     var logoId = wb.addImage({ buffer: b64ToBuffer(LOGO_B64), extension: 'png' });
@@ -3500,15 +4107,15 @@ function renderCharts() {
   var pct = Math.round((st['Solved'] || 0) / total * 100);
 
   var statusRows = [
-    { label: 'Pending',     n: st['Pending'] || 0,     color: '#c99236' },
-    { label: 'In Progress', n: st['In Progress'] || 0, color: '#4a7bb0' },
-    { label: 'Solved',      n: st['Solved'] || 0,      color: '#4f9a82' }
+    { label: 'Pending',     n: st['Pending'] || 0,     color: '#8a94a6' },
+    { label: 'In Progress', n: st['In Progress'] || 0, color: '#0e8fa8' },
+    { label: 'Solved',      n: st['Solved'] || 0,      color: '#2e9b57' }
   ];
   var ratingRows = [
-    { label: 'Critical',    n: rt['Critical'] || 0,    color: '#c4575a' },
-    { label: 'Major',       n: rt['Major'] || 0,       color: '#d9824a' },
-    { label: 'Minor',       n: rt['Minor'] || 0,       color: '#4f9a82' },
-    { label: 'Observation', n: rt['Observation'] || 0, color: '#4a7bb0' },
+    { label: 'Critical',    n: rt['Critical'] || 0,    color: '#d32f2f' },
+    { label: 'Major',       n: rt['Major'] || 0,       color: '#f57c00' },
+    { label: 'Minor',       n: rt['Minor'] || 0,       color: '#f2b705' },
+    { label: 'Observation', n: rt['Observation'] || 0, color: '#1e6fd9' },
     { label: 'Not rated',   n: rt['Not rated'] || 0,   color: '#94a3b8' }
   ].filter(function(r) { return r.n > 0; });
   var catRows = Object.keys(ct).map(function(k) { return { label: k, n: ct[k], color: '#4a7bb0' }; })
@@ -4646,7 +5253,7 @@ function inviteLink() {
   return base + '#join=' + btoa(serverUrl()).replace(/=+$/, '');
 }
 function inviteText() {
-  return 'Hirdaramani Audit Manager\n1. Open this link in Chrome: ' + inviteLink() + '\n2. Register with your name, unit, a User ID (phone/email) and password.\n3. After I approve, log in. Then tap ⋮ > Install app.';
+  return 'Hirdaramani Audit Management\n1. Open this link in Chrome: ' + inviteLink() + '\n2. Register with your name, unit, a User ID (phone/email) and password.\n3. After I approve, log in. Then tap ⋮ > Install app.';
 }
 function shareInvite() {
   if (!serverUrl()) { toast('Connect cloud sync first.', 'err'); return; }
@@ -4661,7 +5268,7 @@ function copyInvite() {
   else { try { document.execCommand('copy'); ok(); } catch (e) { toast('Select the text and copy it.', 'err'); } }
 }
 function waInvite() { var l = document.createElement('a'); l.href = 'https://wa.me/?text=' + encodeURIComponent(inviteText()); l.target = '_blank'; l.rel = 'noopener'; document.body.appendChild(l); l.click(); document.body.removeChild(l); }
-function sysShareInvite() { if (navigator.share) navigator.share({ title: 'Audit Manager invite', text: inviteText() }).catch(function () {}); }
+function sysShareInvite() { if (navigator.share) navigator.share({ title: 'Audit Management invite', text: inviteText() }).catch(function () {}); }
 async function loadUsers() {
   var box = document.getElementById('users-list');
   if (!isAdmin()) { box.innerHTML = ''; return; }
@@ -4887,6 +5494,9 @@ function menuGo(what) {
     else if (what === 'invite') { openSettings(); shareInvite(); spScroll('users-sec'); }
     else if (what === 'help') openM('help-modal');
     else if (what === 'admin') openAdmin();
+    else if (what === 'instant') openInstant();
+    else if (what === 'inbox') openInbox();
+    else if (what === 'dreports') openDReports();
     else if (what === 'adminlogin') showAuth('admin');
     else if (what === 'login') showAuth('login');
     else if (what === 'logout') { if (userInfo()) signOut(); else adminLogout(); fillMenu(); }
@@ -4914,7 +5524,7 @@ function buildSettings() {
   grp('HELP'); put(rowBy('System check'));
   grp('ADMIN', 'sp-admin-g'); put(rowBy('Cloud sync')); put(document.getElementById('users-sec'));
   var b = document.createElement('div');
-  b.innerHTML = '<button class="sp-btn" id="sp-out" onclick="spOut()">Log out</button><p class="sp-ver" id="sp-ver" onclick="spVer()">Audit Manager · version 22</p>';
+  b.innerHTML = '<button class="sp-btn" id="sp-out" onclick="spOut()">Log out</button><p class="sp-ver" id="sp-ver" onclick="spVer()">Audit Management · version 26</p>';
   wrap.appendChild(b);
   // anything left (safety) goes at the end
   [].slice.call(body.children).forEach(function (n) { if (n !== wrap) wrap.insertBefore(n, b); });
@@ -5305,7 +5915,7 @@ async function exportAllUnits() {
     var by = {};
     all.forEach(function (f) { var k = unitCode(f.unit) || 'Other'; (by[k] = by[k] || []).push(f); });
     var codes = Object.keys(by).sort();
-    var wb = new ExcelJS.Workbook(); wb.creator = 'Hirdaramani Audit Manager'; wb.created = new Date();
+    var wb = new ExcelJS.Workbook(); wb.creator = 'Hirdaramani Audit Management'; wb.created = new Date();
     var logoId = wb.addImage({ buffer: b64ToBuffer(LOGO_B64), extension: 'png' });
     var sum = wb.addWorksheet('Summary', { pageSetup: { orientation: 'landscape', fitToPage: true, fitToWidth: 1, paperSize: 9 } });
     sum.columns = [{ width: 14 }, { width: 40 }, { width: 10 }, { width: 11 }, { width: 12 }, { width: 10 }, { width: 11 }, { width: 10 }, { width: 10 }, { width: 12 }].map(function (c) { return { width: c.width, style: { font: { name: 'Tahoma', size: 11 } } }; });
@@ -5393,6 +6003,774 @@ function initV21() {
   renderCloseThumbs(); syncCloseSec(); renderHistory(null);
 }
 initV21();
+// ═══ v23: direct reports to one person — WhatsApp, Email, app inbox ═══
+var RECEIVER = lsGet('hird_receiver', null), irPhotos = [], irLast = null, inboxN = 0, amReceiver = lsGet('hird_isrecv', false);
+var _lc23 = localConfig;
+localConfig = function () { var c = _lc23(); if (isAdmin()) c.receiver = RECEIVER; return c; };
+var _ac23 = applyConfig;
+applyConfig = function (c) { _ac23(c); if (c && c.receiver) { RECEIVER = c.receiver; lsSet('hird_receiver', RECEIVER); } };
+function waDigits(n) { var d = String(n || '').replace(/\D/g, ''); if (d.indexOf('0') === 0 && d.length === 11) d = '88' + d; return d; }
+
+// ── receiver (admin sets) ──
+function syncRecvUi() {
+  var r = RECEIVER || {};
+  ['rv-name', 'rv-phone', 'rv-email', 'rv-user'].forEach(function (id, i) { var el = document.getElementById(id); if (el) el.value = r[['name', 'phone', 'email', 'userId'][i]] || ''; });
+}
+function saveReceiver(e) {
+  if (e) e.preventDefault();
+  var r = { name: document.getElementById('rv-name').value.trim(), phone: document.getElementById('rv-phone').value.trim(), email: document.getElementById('rv-email').value.trim(), userId: document.getElementById('rv-user').value.trim().toLowerCase() };
+  if (!r.name || (!r.phone && !r.email)) { toast('Write the name and a WhatsApp number or email.', 'err'); return; }
+  if (r.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(r.email)) { toast('The email looks wrong.', 'err'); return; }
+  RECEIVER = r; lsSet('hird_receiver', r); cfgTouch(); scheduleSync(true);
+  toast('Report receiver saved. All devices get it on their next sync.', 'ok');
+}
+
+// ── instant report ──
+function openInstant() {
+  irPhotos = []; irLast = null;
+  document.getElementById('ir-text').value = ''; document.getElementById('ir-loc').value = '';
+  document.getElementById('ir-step1').hidden = false; document.getElementById('ir-step2').hidden = true;
+  document.getElementById('ir-unit').textContent = curUnit() || 'No unit chosen';
+  renderIrThumbs(); openM('ir-modal');
+}
+function renderIrThumbs() {
+  document.getElementById('ir-thumbs').innerHTML = irPhotos.map(function (p, i) {
+    return '<div class="ph-t" style="width:92px;height:92px"><img src="' + p + '" alt="Photo"><button type="button" class="ph-x" onclick="irPhotos.splice(' + i + ',1);renderIrThumbs()">&#215;</button></div>';
+  }).join('');
+  document.getElementById('ir-addbtns').hidden = irPhotos.length >= 3;
+}
+function irAdd(files) {
+  [].slice.call(files || []).forEach(function (file) {
+    if (irPhotos.length >= 3) return;
+    var rd = new FileReader();
+    rd.onload = function (ev) {
+      var im = new Image();
+      im.onload = function () {
+        var w = im.width, h = im.height, mx = 1200;
+        if (w > mx || h > mx) { var r = Math.min(mx / w, mx / h); w = Math.round(w * r); h = Math.round(h * r); }
+        var cv = document.createElement('canvas'); cv.width = w; cv.height = h; cv.getContext('2d').drawImage(im, 0, 0, w, h);
+        if (irPhotos.length < 3) { irPhotos.push(cv.toDataURL('image/jpeg', 0.8)); renderIrThumbs(); }
+      };
+      im.src = ev.target.result;
+    };
+    rd.readAsDataURL(file);
+  });
+}
+function reportText(r) {
+  var lines = [r.type === 'instant' ? '*URGENT — Instant report*' : '*Audit report*'];
+  if (r.unit) lines.push('Unit: ' + r.unit);
+  if (r.location) lines.push('Location: ' + r.location);
+  lines.push('From: ' + (globalAuditor || 'Auditor'));
+  lines.push('Time: ' + new Date().toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }));
+  if (r.title) lines.push('', r.title);
+  if (r.text) lines.push('', r.text);
+  return lines.join('\n');
+}
+async function uploadPids(list) {
+  var pids = [];
+  for (var i = 0; i < list.length; i++) pids.push(await photoId(list[i]));
+  if (!pids.length) return pids;
+  var miss = (await cloudCall({ action: 'missingPhotos', pids: pids })).missing || [];
+  for (var m = 0; m < miss.length; m++) await cloudCall({ action: 'putPhoto', pid: miss[m], data: list[pids.indexOf(miss[m])] });
+  return pids;
+}
+async function sendInstant(e) {
+  if (e) e.preventDefault();
+  var text = document.getElementById('ir-text').value.trim(), loc = document.getElementById('ir-loc').value.trim();
+  if (!irPhotos.length && !text) { toast('Add a photo or write what happened.', 'err'); return; }
+  var btn = document.getElementById('ir-send'); btn.disabled = true; btn.textContent = 'Sending...';
+  var r = { type: 'instant', unit: curUnit(), title: 'Instant report' + (loc ? ' — ' + loc : ''), text: text, location: loc, photos: irPhotos.slice() };
+  irLast = r;
+  var res = null, err = '';
+  if (document.getElementById('ir-save').checked && globalAuditor && curUnit()) {
+    var f = { id: Date.now(), num: nextNum(), auditor: globalAuditor, designation: (AUDITORS[globalAuditor] || {}).desig || '', unit: curUnit(), date: todayISO(),
+      area: loc || 'Instant report', location: loc, category: 'Health and Safety', rating: 'Critical', desc: text || 'Instant report (see photo)', rootcause: '', cap: '', resp: '', target: '',
+      status: 'Pending', remarks: 'Instant report', photos: irPhotos.slice(), photo: irPhotos[0] || null, createdAt: new Date().toISOString() };
+    histAdd(f, 'Created from instant report'); findings.push(f); saveOneFinding(f); renderAll();
+  }
+  if (cloudOn()) {
+    try { var pids = await uploadPids(r.photos); res = await cloudCall({ action: 'sendReport', type: 'instant', unit: r.unit, title: r.title, text: r.text, location: loc, pids: pids }); }
+    catch (x) { err = x.message; }
+  }
+  btn.disabled = false; btn.textContent = 'Send report';
+  showSendStep('ir', res, err);
+}
+function showSendStep(pref, res, err) {
+  var rv = RECEIVER || {};
+  var box = document.getElementById(pref + '-step2');
+  document.getElementById(pref + '-step1') && (document.getElementById(pref + '-step1').hidden = true);
+  box.hidden = false;
+  var st = function (ok, txt) { return '<span class="rs-st ' + (ok ? 'ok' : 'no') + '">' + (ok ? '&#10004; ' : '') + txt + '</span>'; };
+  box.querySelector('.rs-who').innerHTML = rv.name ? '<b>' + esc(rv.name) + '</b>' : '<b>No report receiver set</b><span>Ask the admin to set one in Admin panel.</span>';
+  box.querySelector('.rs-wa').innerHTML = rv.phone ? '<span>WhatsApp: ' + esc(rv.phone) + '</span>' : '<span>No WhatsApp number</span>';
+  box.querySelector('.rs-wa-btn').hidden = !rv.phone;
+  box.querySelector('.rs-em').innerHTML = '<span>Email: ' + esc(rv.email || '—') + '</span>' + (res && res.emailed ? st(true, 'Sent automatically') : rv.email ? st(false, cloudOn() ? (err ? 'Not sent: ' + esc(err) : 'Not sent') : 'Needs cloud sync') : '');
+  box.querySelector('.rs-em-btn').hidden = !(rv.email && !(res && res.emailed));
+  box.querySelector('.rs-in').innerHTML = '<span>App inbox</span>' + (res && res.inbox ? st(true, 'Delivered') : st(false, cloudOn() ? (res ? 'Receiver has no app ID' : 'Not delivered') : 'Needs cloud sync'));
+}
+async function waSend(pref) {
+  var rv = RECEIVER || {}, r = pref === 'ir' ? irLast : auditLast;
+  if (!r) return;
+  var text = reportText(r), files = [];
+  if (pref === 'ir') r.photos.forEach(function (p, i) { files.push(dataUrlFile(p, 'photo-' + (i + 1) + '.jpg')); });
+  else if (r.blob) files.push(new File([r.blob], r.fileName, { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+  if (files.length && navigator.canShare && navigator.canShare({ files: files })) {
+    toast('Choose WhatsApp, then ' + (rv.name || 'the receiver') + ' (' + (rv.phone || '') + ').', 'ok');
+    try { await navigator.share({ files: files, text: text, title: r.title || 'Report' }); return; } catch (x) { if (x && x.name === 'AbortError') return; }
+  }
+  var a = document.createElement('a'); a.href = 'https://wa.me/' + waDigits(rv.phone) + '?text=' + encodeURIComponent(text + (files.length ? '\n\n(Photos/file: sent by email and in the app)' : ''));
+  a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+}
+function mailSend(pref) {
+  var rv = RECEIVER || {}, r = pref === 'ir' ? irLast : auditLast; if (!r || !rv.email) return;
+  var a = document.createElement('a');
+  a.href = 'mailto:' + encodeURIComponent(rv.email) + '?subject=' + encodeURIComponent((r.type === 'instant' ? 'URGENT: ' : 'Audit report: ') + (r.title || r.unit || 'Report')) + '&body=' + encodeURIComponent(reportText(r).replace(/\*/g, '') + '\n\n(Please attach the photos / Excel file before sending.)');
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+}
+function dataUrlFile(d, name) { var b = atob(d.split(',')[1]), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new File([u], name, { type: 'image/jpeg' }); }
+
+// ── audit report after End audit ──
+var auditLast = null;
+var _fea23 = finishEndAudit;
+finishEndAudit = async function (list, buffer, fname, furl, savedPath) {
+  await _fea23(list, buffer, fname, furl, savedPath);
+  var units = {}; list.forEach(function (f) { if (f.unit) units[f.unit] = 1; });
+  var crit = list.filter(function (f) { return f.rating === 'Critical'; }).length, open = list.filter(function (f) { return f.status !== 'Solved'; }).length;
+  auditLast = { type: 'audit', unit: Object.keys(units).join(', '), title: fname.replace(/\.xlsx$/i, ''), text: list.length + ' findings · ' + open + ' open · ' + crit + ' critical. Excel report attached.', blob: new Blob([buffer]), fileName: fname };
+  var res = null, err = '';
+  if (cloudOn() && RECEIVER) {
+    try { res = await cloudCall({ action: 'sendReport', type: 'audit', unit: auditLast.unit, title: auditLast.title, text: auditLast.text, b64: bufToB64(buffer), fileName: fname }); }
+    catch (x) { err = x.message; }
+  }
+  if (RECEIVER) showSendStep('ar', res, err);
+};
+var _closeExp23 = closeExp;
+closeExp = function () { _closeExp23(); var b = document.getElementById('ar-step2'); if (b) b.hidden = true; };
+
+// ── inbox for the receiver ──
+function setInbox(n, isRecv) {
+  if (typeof isRecv === 'boolean') { amReceiver = isRecv; lsSet('hird_isrecv', isRecv); }
+  var prev = inboxN; inboxN = n || 0;
+  var mi = document.getElementById('mi-inbox'); if (mi) mi.hidden = !amReceiver;
+  var bd = document.getElementById('mn-inbox'); if (bd) { bd.hidden = !inboxN; bd.textContent = inboxN; }
+  var g = document.getElementById('menu-btn');
+  if (g && amReceiver) { var pend = Number(g.getAttribute('data-n') || 0); g.classList.toggle('has-pend', inboxN > 0 || pend > 0); if (inboxN > 0) g.setAttribute('data-n', Math.max(inboxN, pend)); }
+  if (amReceiver && inboxN > prev) notifyNew(inboxN - prev);
+}
+function notifyNew(k) {
+  toast(k + ' new report' + (k > 1 ? 's' : '') + ' in your inbox.', 'ok');
+  try {
+    if (!('Notification' in window) || Notification.permission !== 'granted') return;
+    var opt = { body: 'Open Audit Management → Reports inbox', icon: 'icon-192.png', tag: 'hb-inbox' };
+    if (navigator.serviceWorker && navigator.serviceWorker.controller) navigator.serviceWorker.ready.then(function (r) { r.showNotification('New audit report', opt); });
+    else new Notification('New audit report', opt);
+  } catch (e) {}
+}
+function askNotify() {
+  if (!('Notification' in window)) { toast('This browser cannot show notifications.', 'err'); return; }
+  Notification.requestPermission().then(function (p) { toast(p === 'granted' ? 'Notifications are on.' : 'Notifications were not allowed.', p === 'granted' ? 'ok' : 'err'); syncNotifyBtn(); });
+}
+function syncNotifyBtn() { var b = document.getElementById('ib-notify'); if (b) b.hidden = !('Notification' in window) || Notification.permission === 'granted'; }
+async function openInbox() {
+  openM('inbox-modal'); syncNotifyBtn();
+  var box = document.getElementById('ib-list'); box.innerHTML = '<p class="muted-p">Loading...</p>';
+  try {
+    var rs = (await cloudCall({ action: 'listReports' })).reports || [];
+    if (!rs.length) { box.innerHTML = '<p class="muted-p">No reports yet.</p>'; return; }
+    box.innerHTML = rs.map(function (r) {
+      return '<div class="ib ' + (r.read ? '' : 'new') + '" data-id="' + esc(r.id) + '">' +
+        '<div class="ib-h"><span class="ib-tag ' + r.type + '">' + (r.type === 'instant' ? 'URGENT' : 'Audit') + '</span><b>' + esc(r.title || r.unit || 'Report') + '</b></div>' +
+        '<div class="ib-m">' + esc(r.from) + (r.unit ? ' · ' + esc(r.unit) : '') + ' · ' + new Date(r.time).toLocaleString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) + '</div>' +
+        (r.text ? '<p class="ib-t">' + esc(r.text) + '</p>' : '') +
+        '<div class="ib-ph" data-pids="' + esc((r.pids || []).join(',')) + '"></div>' +
+        '<div class="set-btns">' + (r.fileId ? '<button class="btn btn-primary btn-xs" onclick="ibFile(\'' + esc(r.id) + '\')">&#11015; Excel</button>' : '') +
+        (r.read ? '' : '<button class="btn btn-ghost btn-xs" onclick="ibRead(\'' + esc(r.id) + '\',this)">Mark as read</button>') + '</div></div>';
+    }).join('');
+    var want = []; rs.forEach(function (r) { (r.pids || []).forEach(function (p) { if (want.indexOf(p) === -1) want.push(p); }); });
+    var got = {};
+    for (var i = 0; i < want.length && i < 36; i += 6) { var g = (await cloudCall({ action: 'getPhotos', pids: want.slice(i, i + 6) })).photos || {}; Object.keys(g).forEach(function (k) { got[k] = g[k]; }); }
+    [].forEach.call(box.querySelectorAll('.ib-ph'), function (el) {
+      el.innerHTML = el.getAttribute('data-pids').split(',').filter(Boolean).map(function (p) { return got[p] ? '<img src="' + got[p] + '" alt="Report photo">' : ''; }).join('');
+    });
+  } catch (e) { box.innerHTML = '<p class="muted-p" style="color:var(--c-red)">' + esc(e.message) + '</p>'; }
+}
+async function ibRead(id, btn) {
+  try { await cloudCall({ action: 'readReport', id: id }); var c = btn.closest('.ib'); c.classList.remove('new'); btn.remove(); setInbox(Math.max(0, inboxN - 1)); } catch (e) { toast(e.message, 'err'); }
+}
+async function ibFile(id) {
+  try {
+    var r = await cloudCall({ action: 'reportFile', id: id });
+    var bin = atob(r.b64), u8 = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    var blob = new Blob([u8], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    if (await prepFolder()) { var p = await saveOut(blob, r.name, []); if (p) { toast('Saved in your folder: ' + p, 'ok'); return; } }
+    var url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = r.name; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  } catch (e) { toast(e.message, 'err'); }
+}
+// read inbox counts from server replies
+var _cc23 = cloudCall;
+cloudCall = async function (body) {
+  var d = await _cc23(body);
+  if (d && typeof d.inbox === 'number') setInbox(d.inbox, !!d.receiver);
+  return d;
+};
+setInterval(function () { if (cloudOn() && amReceiver && !document.hidden && navigator.onLine) cloudCall({ action: 'hello' }).catch(function () {}); }, 60000);
+var _openAdmin23 = openAdmin;
+openAdmin = function () { _openAdmin23(); syncRecvUi(); };
+
+function initV23() {
+  document.getElementById('inp-ir').addEventListener('change', function (e) { irAdd(e.target.files); e.target.value = ''; });
+  document.getElementById('inp-ir-cam').addEventListener('change', function (e) { irAdd(e.target.files); e.target.value = ''; });
+  setInbox(0, amReceiver);
+}
+initV23();
+// ═══ v24: PC version, name "Audit Management", direct reports paused ═══
+var DIRECT_REPORTS = false;   // instant report / receiver inbox are switched off for now
+if (!DIRECT_REPORTS) { showSendStep = function () {}; }
+function viewMode() { return lsGet('hird_view', 'auto'); }
+function isPcView() { var m = viewMode(); return m === 'pc' || (m === 'auto' && window.matchMedia && matchMedia('(min-width: 1024px)').matches); }
+function applyView() {
+  var pc = isPcView();
+  if (document.body.classList.contains('pc') !== pc) { document.body.classList.toggle('pc', pc); renderAll(); }
+  document.querySelectorAll('#seg-view button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-v') === viewMode()); });
+}
+function setView(v) { lsSet('hird_view', v); applyView(); toast(v === 'auto' ? 'View follows the screen size.' : (v === 'pc' ? 'PC view on.' : 'Mobile view on.'), 'ok'); }
+// PC table rows
+var _fiCard24 = fiCard;
+fiCard = function (f) {
+  if (!document.body.classList.contains('pc') || bulkMode) return _fiCard24(f);
+  var ph = getPhotos(f), today = todayISO();
+  var over = f.target && f.status !== 'Solved' && f.target < today;
+  var rc2 = { Critical: '#d32f2f', Major: '#e86f00', Minor: '#b98c00', Observation: '#1e6fd9' }[f.rating] || 'var(--a-mut)';
+  var stc = f.status === 'Solved' ? 's' : f.status === 'In Progress' ? 'i' : 'p';
+  var tgt = f.status === 'Solved' ? (f.closedOn ? 'Closed ' + f.closedOn.slice(5) : 'Closed') : (f.target ? (over ? 'Overdue ' + f.target.slice(5) : f.target) : '—');
+  return '<div class="fi frow r-' + (f.rating || '') + (editId === f.id ? ' sel' : '') + '" onclick="editFinding(' + f.id + ')">' +
+    (ph.length ? '<img class="fr-ph" src="' + ph[0] + '" alt="">' : '<span class="fr-ph"></span>') +
+    '<span class="fr-no">F-' + String(f.num).padStart(3, '0') + '</span>' +
+    '<span class="fr-d">' + esc(f.desc) + '</span>' +
+    '<span class="fr-s" title="' + esc((f.area || '') + (f.location ? ' — ' + f.location : '')) + '">' + esc(f.area || '') + (f.location ? ' — ' + esc(f.location) : '') + '</span>' +
+    '<span class="fr-r" style="color:' + rc2 + '">' + esc(f.rating || '—') + '</span>' +
+    '<span class="fr-st ' + stc + '">' + esc(f.status) + '</span>' +
+    '<span class="fr-t' + (over ? ' over' : '') + '">' + tgt + '</span>' +
+    '<span class="fr-s">' + esc(f.auditor || '') + '</span></div>';
+};
+// sidebar
+var _showTab24 = showTab;
+showTab = function (t, fromPop) { _showTab24(t, fromPop); document.querySelectorAll('.sn[data-t]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-t') === t); }); };
+function syncSide() {
+  var u = userInfo(), adm = isAdmin() && cloudOn(), name = (u && u.name) || globalAuditor || 'No name selected';
+  var av = document.getElementById('sd-av'); if (!av) return;
+  av.textContent = ini(name);
+  document.getElementById('sd-name').textContent = name;
+  document.getElementById('sd-unit').textContent = adm ? 'Admin · all units' : (curUnit() ? unitCode(curUnit()) + ' · ' + curUnit() : 'Choose your name in Settings');
+  document.getElementById('sd-admin').hidden = !adm;
+  var cnt = document.getElementById('sd-cnt'); if (cnt) cnt.textContent = (document.getElementById('tc-all') || {}).textContent || '';
+  var pend = document.getElementById('menu-btn').getAttribute('data-n'), sb = document.getElementById('sd-pend');
+  if (sb) { sb.hidden = !(adm && Number(pend) > 0); sb.textContent = pend || ''; }
+  document.getElementById('sd-out').hidden = !(u || adm);
+}
+var _ra24 = renderAll;
+renderAll = function () { _ra24(); syncSide(); };
+function sideOut() { if (userInfo()) signOut(); else adminLogout(); }
+function initV24() {
+  document.getElementById('sd-logo').src = 'data:image/png;base64,' + LOGO_B64;
+  // two-column form wrappers (used by the PC view)
+  var cb = document.querySelector('#form-card .card-body');
+  var ph = cb.querySelector('.photo-section'), secs = cb.querySelectorAll(':scope > .sec');
+  if (ph && secs.length >= 3) {
+    var g = document.createElement('div'); g.className = 'fgrid';
+    var c1 = document.createElement('div'), c2 = document.createElement('div');
+    cb.insertBefore(g, ph); c1.appendChild(ph); c1.appendChild(secs[0]); c2.appendChild(secs[1]); c2.appendChild(secs[2]);
+    g.appendChild(c1); g.appendChild(c2);
+  }
+  // table header above the findings list
+  var fl = document.getElementById('full-list');
+  var hd = document.createElement('div'); hd.className = 'fhead';
+  hd.innerHTML = '<span>Photo</span><span>No</span><span>Finding</span><span>Area / Location</span><span>Rating</span><span>Status</span><span>Target</span><span>Auditor</span>';
+  fl.parentNode.insertBefore(hd, fl);
+  if (!DIRECT_REPORTS) {
+    [].forEach.call(document.querySelectorAll('[onclick="menuGo(\'instant\')"], #mi-inbox, .fab-ir'), function (el) { el.style.display = 'none'; });
+    var rf = document.querySelector('form[onsubmit^="saveReceiver"]'); if (rf) { rf.style.display = 'none'; var lb = rf.previousElementSibling; if (lb) lb.style.display = 'none'; }
+  }
+  // view switch in Settings (App group)
+  var dm = rowBy('Dark mode');
+  if (dm) {
+    var r = document.createElement('div'); r.className = 'set-row';
+    r.innerHTML = '<div><h4>Screen layout</h4><p>PC view has a side menu and a findings table</p></div><div class="seg" id="seg-view"><button data-v="auto" onclick="setView(\'auto\')">Auto</button><button data-v="pc" onclick="setView(\'pc\')">PC</button><button data-v="mobile" onclick="setView(\'mobile\')">Mobile</button></div>';
+    dm.parentNode.insertBefore(r, dm.nextSibling);
+  }
+  if (window.matchMedia) { try { matchMedia('(min-width: 1024px)').addEventListener('change', applyView); } catch (e) {} }
+  applyView(); syncSide();
+}
+initV24();
+
+// ═══ v25: direct reports on WhatsApp only, kept separately + who has access / devices ═══
+DIRECT_REPORTS = true;
+amReceiver = false; lsSet('hird_isrecv', false);
+setInbox = function () { var mi = document.getElementById('mi-inbox'); if (mi) mi.hidden = true; };
+// ── this device ──
+function devId() {
+  var d = lsGet('hird_dev', '');
+  if (!/^[a-z0-9]{8,40}$/i.test(d)) { d = ((window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()).replace(/[^a-z0-9]/gi, '').slice(0, 24); lsSet('hird_dev', d); }
+  return d;
+}
+function devLabel() {
+  var u = navigator.userAgent || '';
+  var os = /Android/i.test(u) ? 'Android phone' : /iPhone|iPod/i.test(u) ? 'iPhone' : /iPad/i.test(u) ? 'iPad' : /Windows/i.test(u) ? 'Windows PC' : /Macintosh|Mac OS X/i.test(u) ? 'Mac' : /CrOS/.test(u) ? 'Chromebook' : /Linux/i.test(u) ? 'Linux PC' : 'Device';
+  var m = u.match(/Android [\d.]+; ([^;)]+?)(?: Build[^;)]*)?\)/); if (m && m[1] && m[1].trim().length > 1) os = m[1].trim() + ' (Android)';
+  var br = /Edg\//.test(u) ? 'Edge' : /OPR\//.test(u) ? 'Opera' : /SamsungBrowser/.test(u) ? 'Samsung Internet' : /Firefox\/|FxiOS/.test(u) ? 'Firefox' : /CriOS|Chrome\//.test(u) ? 'Chrome' : /Safari\//.test(u) ? 'Safari' : 'Browser';
+  var app = false; try { app = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) {}
+  return os + ' · ' + (app ? 'installed app' : br);
+}
+var _cc25 = cloudCall;
+cloudCall = async function (body) {
+  body.dev = devId(); body.devName = devLabel();
+  try { return await _cc25(body); }
+  catch (e) { if (/signed this device out/i.test(e.message) && isAdmin() && typeof adminLogout === 'function') { adminLogout(); toast(e.message, 'err'); } throw e; }
+};
+function heartbeat() { if (cloudOn() && !document.hidden && navigator.onLine) cloudCall({ action: 'hello' }).catch(function () {}); }
+setInterval(heartbeat, 120000);
+document.addEventListener('visibilitychange', function () { if (!document.hidden) heartbeat(); });
+
+// ── WhatsApp-only receiver ──
+saveReceiver = function (e) {
+  if (e) e.preventDefault();
+  var r = { name: document.getElementById('rv-name').value.trim(), phone: document.getElementById('rv-phone').value.trim() };
+  if (!r.name || waDigits(r.phone).length < 10) { toast('Write the name and a WhatsApp number.', 'err'); return; }
+  RECEIVER = r; lsSet('hird_receiver', r); cfgTouch(); scheduleSync(true);
+  toast('WhatsApp receiver saved. All devices get it on their next sync.', 'ok');
+};
+
+// ── direct reports kept separately (IndexedDB "meta", key dr_<id>) ──
+function drSaveLocal(r) { return idbPut('meta', Object.assign({ key: 'dr_' + r.id }, r)).catch(function (e) { console.warn(e); }); }
+function drAllLocal() { return idbGetAll('meta').then(function (a) { return a.filter(function (x) { return String(x.key).indexOf('dr_') === 0; }).sort(function (a, b) { return b.time - a.time; }); }); }
+sendInstant = async function (e) {
+  if (e) e.preventDefault();
+  var text = document.getElementById('ir-text').value.trim(), loc = document.getElementById('ir-loc').value.trim();
+  if (!irPhotos.length && !text) { toast('Add a photo or write what happened.', 'err'); return; }
+  var btn = document.getElementById('ir-send'); btn.disabled = true; btn.textContent = 'Saving...';
+  var r = { id: String(Date.now()), type: 'instant', unit: curUnit(), title: 'Instant report' + (loc ? ' — ' + loc : ''), text: text, location: loc, photos: irPhotos.slice(), from: globalAuditor || 'Auditor', time: Date.now(), sent: false, srvId: '' };
+  irLast = r;
+  if (document.getElementById('ir-save').checked && globalAuditor && curUnit()) {
+    var f = { id: Date.now(), num: nextNum(), auditor: globalAuditor, designation: (AUDITORS[globalAuditor] || {}).desig || '', unit: curUnit(), date: todayISO(),
+      area: loc || 'Instant report', location: loc, category: 'Health and Safety', rating: 'Critical', desc: text || 'Instant report (see photo)', rootcause: '', cap: '', resp: '', target: '',
+      status: 'Pending', remarks: 'Instant report', photos: irPhotos.slice(), photo: irPhotos[0] || null, createdAt: new Date().toISOString() };
+    histAdd(f, 'Created from instant report'); findings.push(f); saveOneFinding(f); renderAll();
+  }
+  var res = null;
+  if (cloudOn()) {
+    try { var pids = await uploadPids(r.photos); res = await cloudCall({ action: 'sendReport', type: 'instant', unit: r.unit, title: r.title, text: r.text, location: loc, pids: pids }); r.srvId = res.id || ''; }
+    catch (x) { console.warn(x); }
+  }
+  await drSaveLocal(r);
+  btn.disabled = false; btn.textContent = 'Save & send on WhatsApp';
+  showSendStep('ir', res);
+};
+showSendStep = function (pref, res) {
+  var rv = RECEIVER || {};
+  var s1 = document.getElementById(pref + '-step1'); if (s1) s1.hidden = true;
+  var box = document.getElementById(pref + '-step2'); box.hidden = false;
+  box.querySelector('.rs-who').innerHTML = rv.phone ? '<b>Send to ' + esc(rv.name || 'receiver') + '</b><span>WhatsApp ' + esc(rv.phone) + '</span>'
+    : '<b>No WhatsApp receiver set</b><span>' + (isAdmin() ? 'Set one in Admin panel. ' : '') + 'You can still choose anyone in WhatsApp.</span>';
+  box.querySelector('.rs-wa').innerHTML = '<span>&#10004; Saved in Direct reports' + (res && res.id ? ' (copy kept for admin)' : '') + '</span>';
+  box.querySelector('.rs-wa-btn').hidden = false;
+  [].forEach.call(box.querySelectorAll('.rs-em,.rs-in'), function (el) { el.parentNode.hidden = true; });
+};
+async function waShare(r, photos) {
+  var rv = RECEIVER || {}, text = reportText(r), files = (photos || []).map(function (p, i) { return dataUrlFile(p, 'photo-' + (i + 1) + '.jpg'); });
+  if (files.length && navigator.canShare && navigator.canShare({ files: files })) {
+    toast('Choose WhatsApp' + (rv.name ? ', then ' + rv.name + ' (' + (rv.phone || '') + ')' : '') + '.', 'ok');
+    try { await navigator.share({ files: files, text: text, title: r.title || 'Report' }); return true; } catch (x) { if (x && x.name === 'AbortError') return false; }
+  }
+  var a = document.createElement('a');
+  a.href = 'https://wa.me/' + (rv.phone ? waDigits(rv.phone) : '') + '?text=' + encodeURIComponent(text + (files.length ? '\n\n(' + files.length + ' photo(s) are in the app: Direct reports)' : ''));
+  a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  return true;
+}
+waSend = async function (pref) {
+  var r = pref === 'ir' ? irLast : auditLast; if (!r) return;
+  if (pref === 'ir') { if (await waShare(r, r.photos)) { r.sent = true; drSaveLocal(r); } return; }
+  // ended audit: share the Excel file itself where the phone allows it
+  var rv = RECEIVER || {}, text = reportText(r);
+  var fl = r.blob ? [new File([r.blob], r.fileName, { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })] : [];
+  if (fl.length && navigator.canShare && navigator.canShare({ files: fl })) { try { await navigator.share({ files: fl, text: text }); return; } catch (x) { if (x && x.name === 'AbortError') return; } }
+  var a = document.createElement('a'); a.href = 'https://wa.me/' + (rv.phone ? waDigits(rv.phone) : '') + '?text=' + encodeURIComponent(text + '\n\n(Excel: ' + (r.fileName || '') + ')');
+  a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+};
+// ended audit: no upload to Drive; just offer the WhatsApp button when a receiver is set
+finishEndAudit = async function (list, buffer, fname, furl, savedPath) {
+  await _fea23(list, buffer, fname, furl, savedPath);
+  if (!(RECEIVER && RECEIVER.phone)) return;
+  var units = {}; list.forEach(function (f) { if (f.unit) units[f.unit] = 1; });
+  var crit = list.filter(function (f) { return f.rating === 'Critical'; }).length, open = list.filter(function (f) { return f.status !== 'Solved'; }).length;
+  auditLast = { type: 'audit', unit: Object.keys(units).join(', '), title: fname.replace(/\.xlsx$/i, ''), text: list.length + ' findings · ' + open + ' open · ' + crit + ' critical.', blob: new Blob([buffer]), fileName: fname };
+  showSendStep('ar', null);
+  var w = document.querySelector('#ar-step2 .rs-wa'); if (w) w.innerHTML = '<span>Send the audit Excel on WhatsApp</span>';
+};
+
+// ── Direct reports page ──
+var drMode = 'dev', drSrv = [];
+function openDReports() {
+  openM('dr-modal');
+  var seg = document.getElementById('dr-seg'); seg.hidden = !cloudOn();
+  document.getElementById('dr-srv-btn').textContent = isAdmin() ? 'All units' : 'My reports (server)';
+  drShow(drMode);
+}
+function drWhen(t) { return new Date(t).toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); }
+function drCard(r, src) {
+  var ph = src === 'dev' ? (r.photos || []).map(function (p) { return '<img src="' + p + '" alt="Report photo">'; }).join('') : '';
+  return '<div class="dr-c" data-id="' + esc(r.id) + '"><div class="ib-h"><span class="ib-tag ' + (r.type === 'audit' ? 'audit' : 'instant') + '">' + (r.type === 'audit' ? 'Audit' : 'URGENT') + '</span><b style="flex:1">' + esc(r.title || 'Report') + '</b>' +
+    (src === 'dev' && r.sent ? '<span class="dr-sent">&#10004; WhatsApp</span>' : '') + '</div>' +
+    '<div class="ib-m">' + esc(r.from || '') + (r.unit ? ' · ' + esc(r.unit) : '') + ' · ' + drWhen(r.time) + '</div>' +
+    (r.text ? '<p class="ib-t">' + esc(r.text) + '</p>' : '') +
+    '<div class="ib-ph"' + (src === 'srv' ? ' data-pids="' + esc((r.pids || []).join(',')) + '"' : '') + '>' + ph + '</div>' +
+    '<div class="set-btns"><button class="btn btn-wa btn-xs" onclick="drResend(\'' + src + '\',\'' + esc(r.id) + '\')">WhatsApp</button>' +
+    ((src === 'dev' || isAdmin()) ? '<button class="btn btn-ghost btn-xs" onclick="drDel(\'' + src + '\',\'' + esc(r.id) + '\')">Delete</button>' : '') + '</div></div>';
+}
+async function drShow(mode) {
+  drMode = mode === 'srv' && cloudOn() ? 'srv' : 'dev';
+  [].forEach.call(document.querySelectorAll('#dr-seg button'), function (b) { b.classList.toggle('on', b.getAttribute('data-v') === drMode); });
+  var box = document.getElementById('dr-list');
+  if (drMode === 'dev') {
+    var a = await drAllLocal();
+    box.innerHTML = a.length ? a.map(function (r) { return drCard(r, 'dev'); }).join('') : '<p class="muted-p">No direct reports on this device yet.</p>';
+    return;
+  }
+  box.innerHTML = '<p class="muted-p">Loading...</p>';
+  try {
+    drSrv = ((await cloudCall({ action: 'listReports' })).reports || []).filter(function (r) { return r.type !== 'audit' || !r.fileId; });
+    if (!drSrv.length) { box.innerHTML = '<p class="muted-p">No reports on the server yet.</p>'; return; }
+    box.innerHTML = drSrv.map(function (r) { return drCard(r, 'srv'); }).join('');
+    var want = []; drSrv.forEach(function (r) { (r.pids || []).forEach(function (p) { if (want.indexOf(p) === -1) want.push(p); }); });
+    var got = {};
+    for (var i = 0; i < want.length && i < 48; i += 6) { var g = (await cloudCall({ action: 'getPhotos', pids: want.slice(i, i + 6) })).photos || {}; Object.keys(g).forEach(function (k) { got[k] = g[k]; }); }
+    window._drGot = got;
+    [].forEach.call(box.querySelectorAll('.ib-ph[data-pids]'), function (el) {
+      el.innerHTML = el.getAttribute('data-pids').split(',').filter(Boolean).map(function (p) { return got[p] ? '<img src="' + got[p] + '" alt="Report photo">' : ''; }).join('');
+    });
+  } catch (e) { box.innerHTML = '<p class="muted-p" style="color:var(--c-red)">' + esc(e.message) + '</p>'; }
+}
+async function drResend(src, id) {
+  if (src === 'dev') {
+    var r = await idbGet('meta', 'dr_' + id); if (!r) return;
+    if (await waShare(r, r.photos)) { r.sent = true; await drSaveLocal(r); drShow('dev'); }
+  } else {
+    var s = drSrv.filter(function (x) { return x.id === id; })[0]; if (!s) return;
+    var g = window._drGot || {};
+    await waShare(s, (s.pids || []).map(function (p) { return g[p]; }).filter(Boolean));
+  }
+}
+async function drDel(src, id) {
+  if (!confirm('Delete this direct report?')) return;
+  try {
+    if (src === 'dev') await idbDelete('meta', 'dr_' + id);
+    else await cloudCall({ action: 'delReport', id: id });
+    drShow(src);
+  } catch (e) { toast(e.message, 'err'); }
+}
+
+// ── Admin: who has access right now + devices ──
+function agoTxt(t) {
+  var s = Math.max(0, (Date.now() - t) / 1000);
+  if (s < 90) return 'just now'; if (s < 3600) return Math.round(s / 60) + ' min ago';
+  if (s < 86400) return Math.round(s / 3600) + ' h ago'; if (s < 86400 * 30) return Math.round(s / 86400) + ' d ago';
+  return new Date(t).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+}
+var accOpen = {};
+function renderAccess(d) {
+  var box = document.getElementById('adm-access'), ppl = d.people || [], me = devId();
+  var users = ppl.filter(function (p) { return p.status !== 'admin'; });
+  var online = ppl.filter(function (p) { return p.devices.some(function (v) { return v.online; }); }).length;
+  var ndev = ppl.reduce(function (n, p) { return n + p.devices.length; }, 0);
+  ppl.sort(function (a, b) {
+    var ao = a.devices.some(function (v) { return v.online; }) ? 1 : 0, bo = b.devices.some(function (v) { return v.online; }) ? 1 : 0;
+    return bo - ao || ((b.devices[0] || {}).last || 0) - ((a.devices[0] || {}).last || 0);
+  });
+  box.innerHTML = '<div class="acc-k"><div><b>' + ppl.length + '</b><span>people have access</span></div><div><b style="color:#2e7d5b">' + online + '</b><span>online now</span></div><div><b>' + ndev + '</b><span>devices in use</span></div></div>' +
+    ppl.map(function (p) {
+      var on = p.devices.filter(function (v) { return v.online; }).length, last = (p.devices[0] || {}).last || 0, k = esc(p.key);
+      var st = on ? '<span class="acc-on">Online' + (on > 1 ? ' · ' + on : '') + '</span>' : '<span class="acc-off">' + (last ? agoTxt(last) : 'not seen yet') + '</span>';
+      var dv = p.devices.map(function (v) {
+        return '<div class="acc-dv"><span class="dn">' + esc(v.name || 'Device') + (v.id === me ? ' <b style="color:#1d4e89">(this device)</b>' : '') +
+          '<small>' + (v.online ? 'online now' : 'last used ' + agoTxt(v.last)) + ' · first ' + new Date(v.first).toLocaleDateString('en-GB', { day: '2-digit', month: 'short' }) + '</small></span>' +
+          (v.id === me ? '' : '<button class="btn btn-ghost btn-xs" onclick="kickDev(\'' + k + '\',\'' + esc(v.id) + '\')">Sign out</button>') + '</div>';
+      }).join('');
+      return '<div class="acc-p"><div class="acc-h" onclick="accOpen[\'' + k + '\']=!accOpen[\'' + k + '\'];this.nextSibling.hidden=!accOpen[\'' + k + '\']">' +
+        '<div class="nm"><b>' + esc(p.name) + '</b><span>' + esc(unitCode(p.unit) || p.unit || '') + (p.id ? ' · ID ' + esc(p.id) : '') + '</span></div>' + st +
+        '<span class="acc-dc' + (p.devices.length > 2 ? ' many' : '') + '">' + p.devices.length + ' device' + (p.devices.length === 1 ? '' : 's') + '</span></div>' +
+        '<div' + (accOpen[p.key] ? '' : ' hidden') + '>' + (dv || '<div class="acc-dv"><span class="dn"><small>No device seen yet (needs the new app version).</small></span></div>') + '</div></div>';
+    }).join('') +
+    '<div class="set-btns" style="margin-top:10px"><button class="btn btn-outline btn-sm" onclick="loadAccess()">&#8635; Refresh</button></div>' +
+    '<p style="font-size:12px;color:#6b717a;margin:8px 0 0">Online = used the app in the last 5 minutes. Tap a name to see the devices. "Sign out" logs that one device out; to stop a person completely, Block them in Users.</p>';
+}
+async function loadAccess() {
+  var box = document.getElementById('adm-access'); if (!box) return;
+  try { renderAccess(await cloudCall({ action: 'access' })); }
+  catch (e) { box.innerHTML = '<p class="muted-p" style="color:var(--c-red)">' + esc(/Not allowed/.test(e.message) ? 'Update Code.gs on the server (new version) to see devices.' : e.message) + '</p>'; }
+}
+async function kickDev(k, dev) {
+  if (!confirm('Sign this device out? The person must log in again on it.')) return;
+  try { renderAccess(await cloudCall({ action: 'kickDevice', who: k, target: dev })); toast('Device signed out.', 'ok'); } catch (e) { toast(e.message, 'err'); }
+}
+var _openAdmin25 = openAdmin;
+openAdmin = function () { _openAdmin25(); if (isAdmin() && cloudOn()) loadAccess(); };
+
+function initV25() {
+  [].forEach.call(document.querySelectorAll('[onclick="menuGo(\'instant\')"], .fab-ir'), function (el) { el.style.display = ''; });
+  var rf = document.querySelector('form[onsubmit^="saveReceiver"]'); if (rf) { rf.style.display = 'grid'; var lb = rf.previousElementSibling; if (lb) lb.style.display = ''; }
+  setInbox();
+  devId();
+  var ost = openInstant; openInstant = function () { ost(); document.getElementById('ir-save').checked = false; var b = document.getElementById('ir-send'); b.disabled = false; b.textContent = 'Save & send on WhatsApp'; };
+  setTimeout(heartbeat, 1500);
+}
+initV25();
+
+// ═══ v26: colours, footer, login page, slide-out menu, profile photo, PC full screen, contact, terms, app tour ═══
+var COPY_TXT = 'All Rights Reserved © 2026 Rashedul Islam';
+// ── PC detection: any computer (mouse, not a phone) with a normal-size window ──
+isPcView = function () {
+  var m = viewMode(); if (m === 'pc') return true; if (m === 'mobile') return false;
+  var w = window.innerWidth, mob = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent), coarse = false;
+  try { coarse = matchMedia('(pointer: coarse)').matches; } catch (e) {}
+  return w >= 1024 || (!mob && !coarse && w >= 760);
+};
+var _rzT = 0; window.addEventListener('resize', function () { clearTimeout(_rzT); _rzT = setTimeout(applyView, 150); });
+function toggleFs() {
+  try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); } catch (e) { toast('Press F11 for full screen.', 'ok'); }
+}
+
+// ── contact info (admin edits it; everyone gets it) ──
+var CONTACT_DEF = { name: 'Md. Rashedul Islam', desig: 'Admin · HR & Compliance', phone: '01643096691', email: '' };
+var CONTACT = lsGet('hird_contact', null) || CONTACT_DEF;
+var _lc26 = localConfig;
+localConfig = function () { var c = _lc26(); if (isAdmin()) c.contact = CONTACT; return c; };
+var _ac26 = applyConfig;
+applyConfig = function (c) { _ac26(c); if (c && c.contact && c.contact.phone) { CONTACT = c.contact; lsSet('hird_contact', CONTACT); paintContact(); } };
+function saveContact(e) {
+  if (e) e.preventDefault();
+  var c = { name: document.getElementById('ci-name').value.trim(), desig: document.getElementById('ci-desig').value.trim(), phone: document.getElementById('ci-phone').value.trim(), email: document.getElementById('ci-email').value.trim() };
+  if (!c.name || waDigits(c.phone).length < 10) { toast('Write the name and a mobile number.', 'err'); return; }
+  CONTACT = c; lsSet('hird_contact', c); cfgTouch(); scheduleSync(true); paintContact();
+  toast('Contact info saved. Everyone gets it on their next sync.', 'ok');
+}
+function paintContact() {
+  var c = CONTACT || CONTACT_DEF, set = function (sel, v) { [].forEach.call(document.querySelectorAll(sel), function (el) { el.textContent = v; }); };
+  set('#ct-name, .tv-ct-name', c.name); set('#ct-desig, .tv-ct-desig', c.desig || ''); set('#ct-phone, .tv-ct-phone', c.phone); set('#ct-av, .tv-ct-av', ini(c.name));
+  var tel = 'tel:' + String(c.phone).replace(/[^\d+]/g, '');
+  var ph = document.getElementById('ct-phone'); if (ph) ph.href = tel;
+  var call = document.getElementById('ct-call'); if (call) call.href = tel;
+  var me = (userInfo() || {}).name || globalAuditor || '';
+  var wa = document.getElementById('ct-wa'); if (wa) wa.href = 'https://wa.me/' + waDigits(c.phone) + '?text=' + encodeURIComponent('Hello, ' + (me ? 'I am ' + me + (curUnit() ? ' (' + unitCode(curUnit()) + ')' : '') + '. ' : '') + 'I need help with the Audit Management app.');
+  var ml = document.getElementById('ct-mail'); if (ml) { ml.hidden = !c.email; ml.href = 'mailto:' + (c.email || ''); }
+}
+function openContact() { closeMenu(); paintContact(); openM('contact-modal'); }
+function loadPublicContact() {
+  if (!serverUrl()) return;
+  serverCall({ action: 'publicInfo' }).then(function (d) { if (d && d.contact && d.contact.phone) { CONTACT = d.contact; lsSet('hird_contact', CONTACT); paintContact(); } }).catch(function () {});
+}
+var _openAdmin26 = openAdmin;
+openAdmin = function () {
+  _openAdmin26();
+  var c = CONTACT || CONTACT_DEF;
+  ['name', 'desig', 'phone', 'email'].forEach(function (k) { var el = document.getElementById('ci-' + k); if (el) el.value = c[k] || ''; });
+};
+
+// ── terms ──
+function openTerms() { openM('terms-modal'); }
+function agreeTerms() { var a = document.getElementById('rg-agree'); if (a) a.checked = true; closeM('terms-modal'); }
+var _doReg26 = doRegister;
+doRegister = function (e) {
+  if (!document.getElementById('rg-agree').checked) { if (e) e.preventDefault(); authErr('Please read and agree to the Terms & Conditions.'); return; }
+  return _doReg26(e);
+};
+
+// ── profile photo (same on every device of that person) ──
+function picKey() { var u = userInfo(); return 'hird_pic_' + (u ? 'u_' + u.id : isAdmin() ? 'admin' : 'local'); }
+function myPic() { return lsGet(picKey(), ''); }
+function setMyPic(d) { lsSet(picKey(), d || ''); paintAvatars(); }
+function paintAv(el, name) {
+  if (!el) return; var pic = myPic();
+  if (pic) { el.style.backgroundImage = 'url(' + pic + ')'; el.classList.add('has-pic'); }
+  else { el.style.backgroundImage = ''; el.classList.remove('has-pic'); }
+}
+function paintAvatars() {
+  ['mn-av', 'sd-av', 'sp-av'].forEach(function (id) { paintAv(document.getElementById(id)); });
+  var mv = document.getElementById('mn-av');
+  if (mv && !mv.querySelector('.av-dot')) { var d = document.createElement('i'); d.className = 'av-dot'; mv.appendChild(d); }
+  if (mv) { var dot = mv.querySelector('.av-dot'); dot.style.display = (cloudOn() && navigator.onLine) ? '' : 'none'; }
+}
+function pickPic() { document.getElementById('inp-pic').click(); }
+function onPicFile(file) {
+  if (!file) return;
+  var rd = new FileReader();
+  rd.onload = function (ev) {
+    var im = new Image();
+    im.onload = function () {
+      var sz = 200, cv = document.createElement('canvas'); cv.width = sz; cv.height = sz;
+      var m = Math.min(im.width, im.height), sx = (im.width - m) / 2, sy = (im.height - m) / 2;
+      cv.getContext('2d').drawImage(im, sx, sy, m, m, 0, 0, sz, sz);
+      var d = cv.toDataURL('image/jpeg', 0.8);
+      setMyPic(d); toast('Profile photo saved.', 'ok');
+      if (cloudOn()) cloudCall({ action: 'setPic', pic: d }).catch(function (x) { toast('Photo saved here; cloud: ' + x.message, 'err'); });
+      renderPicActs();
+    };
+    im.src = ev.target.result;
+  };
+  rd.readAsDataURL(file);
+}
+function removePic() {
+  setMyPic(''); renderPicActs();
+  if (cloudOn()) cloudCall({ action: 'setPic', pic: '' }).catch(function () {});
+}
+function renderPicActs() {
+  var me = document.querySelector('#sp-acct .sp-me'); if (!me) return;
+  var av = document.getElementById('sp-av');
+  if (av) { av.onclick = pickPic; av.title = 'Change photo'; if (!av.querySelector('.sp-av-cam')) { var c = document.createElement('span'); c.className = 'sp-av-cam'; c.innerHTML = '&#128247;'; av.appendChild(c); } }
+  var box = document.getElementById('sp-pic-acts');
+  if (!box) { box = document.createElement('div'); box.id = 'sp-pic-acts'; box.className = 'sp-pic-acts'; var t = me.querySelector('div'); if (t) t.appendChild(box); }
+  box.innerHTML = '<a onclick="pickPic()">' + (myPic() ? 'Change photo' : 'Add profile photo') + '</a>' + (myPic() ? '<a onclick="removePic()" style="color:#b3261e">Remove</a>' : '');
+  paintAvatars();
+}
+var _cc26 = cloudCall;
+cloudCall = async function (body) {
+  var d = await _cc26(body);
+  if (body.action === 'hello' && d && typeof d.pic === 'string') {
+    if (d.pic && d.pic !== myPic()) setMyPic(d.pic);
+    else if (!d.pic && myPic()) _cc26({ action: 'setPic', pic: myPic(), dev: devId(), devName: devLabel() }).catch(function () {});
+  }
+  return d;
+};
+
+// ── slide-out menu ──
+var _fm26 = fillMenu;
+fillMenu = function () {
+  _fm26();
+  var h = document.querySelector('.mn-h'), st = document.getElementById('mn-st');
+  if (h && !st) { st = document.createElement('span'); st.id = 'mn-st'; st.className = 'mn-st'; h.querySelector('div').appendChild(st); }
+  var on = cloudOn() && navigator.onLine;
+  st.className = 'mn-st' + (on ? '' : ' off'); st.innerHTML = '<i></i>' + (on ? 'Online' : (cloudOn() ? 'Offline' : 'This phone only'));
+  paintAvatars();
+};
+var _ss26 = syncSide;
+syncSide = function () {
+  _ss26();
+  var si = document.getElementById('sd-in'); if (si) si.hidden = !!(userInfo() || (isAdmin() && cloudOn()));
+  paintAvatars();
+};
+var _ms26 = menuGo;
+menuGo = function (what) {
+  if (what === 'contact') { closeMenu(); setTimeout(openContact, 30); return; }
+  if (what === 'tour') { closeMenu(); setTimeout(openTour, 30); return; }
+  _ms26(what);
+};
+var _os26 = openSettings;
+openSettings = function () {
+  _os26();
+  renderPicActs();
+  var w = document.querySelector('#set-modal .sp-wrap');
+  if (w && !w.querySelector('.copy')) { var f = document.createElement('div'); f.className = 'copy'; f.textContent = COPY_TXT; w.appendChild(f); }
+};
+
+// ── login page ──
+var _sa26 = showAuth;
+showAuth = function (t) { _sa26(t); paintContact(); loadPublicContact(); };
+var _ha26 = hideAuth;
+hideAuth = function () { _ha26(); setTimeout(function () { heartbeat(); renderAll(); }, 900); };
+
+// ── app tour (plays like a short video) ──
+var TOUR_CAPS = [
+  ['Hirdaramani Audit Management — audits made simple.', 'অডিট এখন সহজ — ছবি, ফাইন্ডিং আর রিপোর্ট এক জায়গায়।', 4800],
+  ['Register once. The admin approves your ID, then you just log in.', 'একবার রেজিস্টার করুন। অ্যাডমিন অনুমোদন দিলে লগ ইন করুন।', 5200],
+  ['Take a photo, write what you found, choose the rating, save.', 'ছবি তুলুন, কী পেলেন লিখুন, রেটিং বেছে নিন, সেভ করুন।', 5200],
+  ['Colours show how serious it is: Critical red, Major orange, Minor yellow, Observation blue, Solved green.', 'রং দেখেই বুঝবেন: Critical লাল, Major কমলা, Minor হলুদ, Observation নীল, Solved সবুজ।', 5600],
+  ['Follow every finding until it is solved. Overdue items show in red.', 'প্রতিটি ফাইন্ডিং Solved না হওয়া পর্যন্ত ফলো-আপ করুন। দেরি হলে লাল দেখাবে।', 5600],
+  ['Something urgent? Send an instant report with a photo on WhatsApp.', 'জরুরি কিছু? ছবিসহ সাথে সাথে WhatsApp এ Instant report পাঠান।', 5000],
+  ['End the audit — the Excel report with photos is ready in your folder.', 'অডিট শেষ করুন — ছবিসহ Excel রিপোর্ট আপনার ফোল্ডারে তৈরি।', 5400],
+  ['Same account on phone and PC. Everything stays in sync.', 'ফোন আর পিসিতে একই অ্যাকাউন্ট — সব তথ্য একসাথে আপডেট থাকে।', 4800],
+  ['Need help? Contact the admin any time.', 'কোনো সমস্যা হলে অ্যাডমিনের সাথে যোগাযোগ করুন।', 5200]
+];
+var tvI = 0, tvT0 = 0, tvLeft = 0, tvTimer = 0, tvRaf = 0, tvPaused = false;
+function tourFit() {
+  var st = document.getElementById('tv-stage'), box = document.getElementById('tv-box'), cv = document.getElementById('tv-cv');
+  var k = Math.min((st.clientWidth - 16) / 640, (st.clientHeight - 8) / 400); if (!(k > 0)) k = 0.5;
+  box.style.width = Math.round(640 * k) + 'px'; box.style.height = Math.round(400 * k) + 'px'; cv.style.transform = 'scale(' + k + ')';
+}
+function openTour() {
+  closeMenu();
+  var lg = document.getElementById('sd-logo'); [].forEach.call(document.querySelectorAll('.tv-logo'), function (im) { im.src = lg ? lg.src : ''; });
+  [].forEach.call(document.querySelectorAll('.tv-month'), function (el) { el.textContent = new Date().toLocaleString('en-GB', { month: 'long', year: 'numeric' }); });
+  paintContact();
+  var bar = document.getElementById('tv-bar');
+  bar.innerHTML = TOUR_CAPS.map(function (c, i) { return '<i onclick="tourGo(' + i + ')"><b></b></i>'; }).join('');
+  document.getElementById('tour').classList.add('show');
+  try { history.pushState({ ov: 'tour', tab: curTab }, ''); } catch (e) {}
+  tourFit(); tvPaused = false; tourGo(0);
+}
+function closeTour() {
+  var t = document.getElementById('tour'); if (!t.classList.contains('show')) return;
+  t.classList.remove('show'); clearTimeout(tvTimer); cancelAnimationFrame(tvRaf);
+  if (history.state && history.state.ov === 'tour') { try { history.replaceState({ tab: curTab }, ''); } catch (e) {} }
+}
+function tourGo(i) {
+  if (i < 0) i = 0;
+  if (i >= TOUR_CAPS.length) { tourEnd(); return; }
+  tvI = i; clearTimeout(tvTimer);
+  [].forEach.call(document.querySelectorAll('#tv-cv .sc'), function (sc) { sc.classList.remove('on'); });
+  var sc = document.querySelector('#tv-cv .sc[data-i="' + i + '"]'); void sc.offsetWidth; sc.classList.add('on');
+  document.getElementById('tv-en').textContent = TOUR_CAPS[i][0];
+  document.getElementById('tv-bn').textContent = TOUR_CAPS[i][1];
+  document.getElementById('tv-count').textContent = (i + 1) + ' / ' + TOUR_CAPS.length;
+  [].forEach.call(document.querySelectorAll('#tv-bar b'), function (b, k) { b.style.width = k < i ? '100%' : '0'; });
+  tvLeft = TOUR_CAPS[i][2]; tvPaused = false; document.getElementById('tv-cv').classList.remove('paused'); ppIcon();
+  tourRun();
+}
+function tourRun() {
+  tvT0 = Date.now(); clearTimeout(tvTimer); tvTimer = setTimeout(function () { tourGo(tvI + 1); }, tvLeft);
+  cancelAnimationFrame(tvRaf);
+  var b = document.querySelectorAll('#tv-bar b')[tvI], full = TOUR_CAPS[tvI][2];
+  (function step() { if (tvPaused) return; var done = full - tvLeft + (Date.now() - tvT0); if (b) b.style.width = Math.min(100, done / full * 100) + '%'; tvRaf = requestAnimationFrame(step); })();
+}
+function tourEnd() { tvPaused = true; clearTimeout(tvTimer); cancelAnimationFrame(tvRaf); document.getElementById('tv-cv').classList.add('paused'); var pp = document.getElementById('tv-pp'); pp.innerHTML = '&#8635;'; pp.setAttribute('aria-label', 'Play again'); }
+function ppIcon() { var pp = document.getElementById('tv-pp'); pp.innerHTML = tvPaused ? '&#9654;' : '&#10074;&#10074;'; pp.setAttribute('aria-label', tvPaused ? 'Play' : 'Pause'); }
+function tourToggle() {
+  if (document.getElementById('tv-pp').getAttribute('aria-label') === 'Play again') { tourGo(0); return; }
+  if (!tvPaused) { tvPaused = true; tvLeft -= Date.now() - tvT0; clearTimeout(tvTimer); cancelAnimationFrame(tvRaf); document.getElementById('tv-cv').classList.add('paused'); }
+  else { tvPaused = false; document.getElementById('tv-cv').classList.remove('paused'); tourRun(); }
+  ppIcon();
+}
+window.addEventListener('resize', function () { if (document.getElementById('tour').classList.contains('show')) tourFit(); });
+window.addEventListener('popstate', function (e) { var t = document.getElementById('tour'); if (t.classList.contains('show')) { t.classList.remove('show'); clearTimeout(tvTimer); cancelAnimationFrame(tvRaf); e.stopImmediatePropagation(); } }, true);
+document.addEventListener('keydown', function (e) {
+  if (!document.getElementById('tour').classList.contains('show')) return;
+  if (e.key === 'Escape') closeTour(); else if (e.key === ' ') { e.preventDefault(); tourToggle(); } else if (e.key === 'ArrowRight') tourGo(tvI + 1); else if (e.key === 'ArrowLeft') tourGo(tvI - 1);
+});
+
+function initV26() {
+  // menu button on the left, as a ☰ that opens the slide-out menu
+  var mb = document.getElementById('menu-btn');
+  if (mb) { mb.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h11"/></svg>'; mb.setAttribute('aria-label', 'Menu'); mb.title = 'Menu'; }
+  var seps = document.querySelectorAll('.mnu .mn-sep'); if (seps.length) seps[seps.length - 1].classList.add('push');
+  var mnu = document.querySelector('.mnu'); if (mnu && !mnu.querySelector('.copy')) { var f = document.createElement('div'); f.className = 'copy'; f.textContent = COPY_TXT; mnu.appendChild(f); }
+  // login page: hero on the left, form on the right
+  var au = document.getElementById('auth'), box = au && au.querySelector('.au-box');
+  if (box && !au.querySelector('.au-hero')) {
+    var hero = document.createElement('div'); hero.className = 'au-hero';
+    hero.innerHTML = '<div class="au-hl"><img id="au-logo2" alt="Hirdaramani"><div><b>Hirdaramani</b><span>Bangladesh &middot; Kenpark &amp; Regency</span></div></div>' +
+      '<h1>Welcome<br>back</h1><p>Audit Management: take photos, record findings, follow them up and get the Excel report &mdash; on your phone or PC.</p>' +
+      '<div class="au-acts"><button type="button" class="tour" onclick="openTour()">&#9654; App tour</button><button type="button" onclick="openTerms()">Terms &amp; Conditions</button><button type="button" onclick="openContact()">&#128222; Contact admin</button></div>';
+    au.insertBefore(hero, box);
+    var cp = document.createElement('div'); cp.className = 'au-copy'; cp.textContent = COPY_TXT; au.appendChild(cp);
+    var lg = document.getElementById('sd-logo'); if (lg) document.getElementById('au-logo2').src = lg.src;
+  }
+  // footers on the full pages
+  ['#admin-modal .sp-wrap', '#dr-modal .sp-wrap', '#inbox-modal .sp-wrap'].forEach(function (sel) { var w = document.querySelector(sel); if (w && !w.querySelector('.copy')) { var f = document.createElement('div'); f.className = 'copy'; f.textContent = COPY_TXT; w.appendChild(f); } });
+  document.getElementById('inp-pic').addEventListener('change', function (e) { onPicFile(e.target.files[0]); e.target.value = ''; });
+  window.addEventListener('online', paintAvatars); window.addEventListener('offline', paintAvatars);
+  paintContact(); applyView(); syncSide(); paintAvatars();
+  if (document.getElementById('auth').classList.contains('show')) loadPublicContact();
+}
+initV26();
+
+
 
 
 
