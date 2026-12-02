@@ -1378,6 +1378,8 @@ body.sub #toast{bottom:90px!important}
 .hm-steps{margin:0 0 0 18px;font-size:14px;line-height:1.8}
 @media(max-width:960px){.page{padding-left:0!important;padding-right:0!important}#tab-summary,#tab-saved{padding:12px 12px 110px!important}#tab-entry{padding:10px 10px 24px!important}.kpi-v{font-size:20px!important}}
 @media(min-width:961px){.bnav{left:50%;right:auto;width:780px;transform:translateX(-50%);border-left:1px solid var(--a-line);border-right:1px solid var(--a-line)}.fab{right:calc(50% - 374px)}}
+.key-mask{-webkit-text-security:disc;text-security:disc}
+.cl-done{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;color:#2e7d5b;font-weight:600}
 </style>
 <script>/*! ExcelJS 19-10-2023 */
 
@@ -1700,7 +1702,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   <div class="fi-toolbar">
     <div class="search-wrap">
       <span class="search-icon">&#128269;</span>
-      <input type="text" id="srch" placeholder="Search by description, area, category, auditor..." oninput="renderAll()">
+      <input type="search" id="srch" name="hb-find-search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Search findings..." oninput="renderAll()">
     </div>
     <select id="flt-status" class="flt-sel" onchange="renderAll()">
       <option value="">All Statuses</option>
@@ -1879,10 +1881,13 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     <div class="set-row" style="align-items:flex-start"><div style="max-width:360px"><h4>&#9729; Cloud sync &amp; team (Google Drive)</h4><p>Keeps phone and PC in sync and saves a safe copy automatically in the admin's Google Drive. The admin sees all units; approved auditors see only their own unit. <a href="#" onclick="openM('gas-modal');return false">Setup guide (5 min)</a></p></div>
       <div class="set-col">
         <div id="acct-admin" class="set-col" style="max-width:none">
-        <input class="set-in" type="text" id="cl-url" placeholder="Google Script web app URL (.../exec)" autocomplete="off">
-        <input class="set-in" type="password" id="cl-key" placeholder="Admin key" autocomplete="off">
-        <label class="keep-row" style="margin:0"><input type="checkbox" id="cl-auto" checked> Sync automatically</label>
-        <div class="set-btns"><button class="btn btn-primary btn-sm" onclick="saveCloud()">Connect &amp; test</button><button class="btn btn-outline btn-sm" onclick="syncNow()">&#8635; Sync now</button><button class="btn btn-ghost btn-sm" onclick="disconnectCloud()">Turn off</button></div>
+        <div id="cl-done" class="cl-done" hidden><span>&#10004; Server connected</span><button class="btn btn-ghost btn-sm" onclick="showCloudFields()">Change server</button></div>
+        <div id="cl-fields" class="set-col" style="max-width:none">
+        <input class="set-in" type="text" id="cl-url" name="hb-srv" placeholder="Google Script web app URL (.../exec)" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore>
+        <input class="set-in key-mask" type="text" id="cl-key" name="hb-akey" placeholder="Admin key" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore>
+        </div>
+        <label class="keep-row" style="margin:0"><input type="checkbox" id="cl-auto" checked onchange="var c=cloudCfg();c.auto=this.checked;lsSet('hird_cloud',c)"> Sync automatically</label>
+        <div class="set-btns"><button class="btn btn-primary btn-sm" id="cl-connect" onclick="saveCloud()">Connect &amp; test</button><button class="btn btn-outline btn-sm" onclick="syncNow()">&#8635; Sync now</button><button class="btn btn-ghost btn-sm" onclick="disconnectCloud()">Turn off</button></div>
         <a href="#" onclick="closeM('set-modal');showAuth('login');return false" style="font-size:12px;color:var(--c-accent)">Auditor? Log in or register instead</a>
         </div>
         <div id="acct-user" hidden>
@@ -4162,10 +4167,18 @@ async function syncNow(silent) {
   syncing = false;
   if (syncAgain) { syncAgain = false; scheduleSync(); }
 }
-function syncCfgUi() {
+function showCloudFields() {
   var c = cloudCfg();
   document.getElementById('cl-url').value = c.url || '';
   document.getElementById('cl-key').value = c.key || '';
+  document.getElementById('cl-fields').hidden = false; document.getElementById('cl-connect').hidden = false; document.getElementById('cl-done').hidden = true;
+}
+function syncCfgUi() {
+  var c = cloudCfg();
+  var on = !!(c.url && c.key);
+  document.getElementById('cl-url').value = on ? '' : (c.url || '');
+  document.getElementById('cl-key').value = '';
+  document.getElementById('cl-fields').hidden = on; document.getElementById('cl-connect').hidden = on; document.getElementById('cl-done').hidden = !on;
   document.getElementById('cl-auto').checked = c.auto !== false;
   document.getElementById('resp-list').value = respForUnit().join('\n');
   document.getElementById('resp-unit').textContent = curUnit() ? 'For: ' + curUnit() : 'Select your auditor name first.';
@@ -4177,7 +4190,7 @@ async function saveCloud() {
   if (c.key.length < 6) { toast('Access key must be at least 6 characters.', 'err'); return; }
   lsSet('hird_cloud', c);
   setCloud('busy', 'Testing connection...');
-  try { var h = await cloudCall({ action: 'hello' }); toast(h.role === 'admin' ? 'Connected as Admin (all units). Syncing...' : ('Connected for unit ' + (h.units || []).join('/') + '. Syncing...'), 'ok'); renderAll(); syncNow(true); }
+  try { var h = await cloudCall({ action: 'hello' }); toast(h.role === 'admin' ? 'Connected as Admin (all units). Syncing...' : ('Connected for unit ' + (h.units || []).join('/') + '. Syncing...'), 'ok'); renderAll(); syncCfgUi(); if (typeof syncSettingsVis === 'function') syncSettingsVis(); syncNow(true); }
   catch (e) { setCloud('err', e.message); toast('Connection failed: ' + e.message, 'err'); }
 }
 function disconnectCloud() {
@@ -4728,6 +4741,7 @@ function initV17() {
   renderAll();
 }
 initV17();
+(function () { var s = document.getElementById('srch'); var fix = function () { if (/^https?:\/\//.test(s.value)) { s.value = ''; renderAll(); } }; fix(); setTimeout(fix, 600); setTimeout(fix, 2000); s.addEventListener('change', fix); })();
 
 
 
