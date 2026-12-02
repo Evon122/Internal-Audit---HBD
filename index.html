@@ -1517,6 +1517,7 @@ body.pc .mnu{right:16px}
 /* footer */
 .copy{text-align:center;font-size:12px;color:#8a9098;padding:18px 16px calc(176px + env(safe-area-inset-bottom,0px));letter-spacing:.2px}
 body.pc .copy.main-copy{padding-bottom:24px}
+@media(max-width:1023px){body:not(.pc) .copy.main-copy{text-align:left;max-width:210px;padding:14px 16px calc(120px + env(safe-area-inset-bottom,0px));line-height:1.5}}
 .sp-wrap .copy{padding-bottom:8px}
 
 /* login page */
@@ -1720,8 +1721,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   <button class="sn on" data-t="list" onclick="showTab('list')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6l1 2h3v14H5V6h3z"/><path d="M9 11h6M9 15h4"/></svg>Findings<span class="bdg" id="sd-cnt" style="background:rgba(255,255,255,.18)"></span></button>
   <button class="sn" data-t="summary" onclick="showTab('summary')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Summary</button>
   <button class="sn" data-t="saved" onclick="showTab('saved')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h6l2 2h8v11H4z"/></svg>Saved audits</button>
-  <button class="sn" data-dr="1" onclick="openDReports()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/><path d="M9 10h6M9 13.5h4"/></svg>Direct reports</button>
-  <button class="sn ir" data-dr="1" onclick="openInstant()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.01"/></svg>Instant report</button>
+  
+  <button class="sn ir" data-dr="1" onclick="openDReports()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.01"/></svg>Instant report</button>
   <button class="sn" onclick="menuGo('end')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>End audit &amp; export</button>
   <div id="sd-admin" hidden><div class="side-lbl">ADMIN</div>
     <button class="sn" onclick="openAdmin()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Admin panel<span class="bdg" id="sd-pend" hidden></span></button>
@@ -2061,6 +2062,11 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     <p class="muted-p" id="saved-folder" style="padding-bottom:0"></p>
     <div id="saved-list"></div>
   </div>
+  <div class="card" id="cloud-arch-card" style="margin-bottom:16px" hidden>
+    <div class="card-header"><div class="card-title"><div class="icon">&#9729;</div> Saved on the server</div><button class="btn btn-ghost btn-sm" onclick="loadCloudArchives()">&#8635; Refresh</button></div>
+    <p class="muted-p" style="padding-bottom:0">Ended audits are also kept on the server. If a phone is lost, download the Excel again from here.</p>
+    <div id="cloud-arch"></div>
+  </div>
 </div>
 
 <div class="page" id="tab-summary">
@@ -2150,8 +2156,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   <div class="mnu" role="menu">
     <div class="mn-h"><span class="mn-av" id="mn-av">?</span><div><b id="mn-name"></b><span id="mn-unit"></span></div></div>
     
-    <button class="mi" onclick="menuGo('instant')" style="color:#b3261e"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.01"/></svg>Instant report</button>
-    <button class="mi" id="mi-dr" onclick="menuGo('dreports')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/><path d="M9 10h6M9 13.5h4"/></svg>Direct reports</button>
+    <button class="mi" onclick="menuGo('dreports')" style="color:#b3261e"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.01"/></svg>Instant report</button>
+    
     <button class="mi" id="mi-inbox" onclick="menuGo('inbox')" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l2 3h4l2-3h5"/><path d="M5 5h14l2 8v6H3v-6z"/></svg>Reports inbox<span class="bdg" id="mn-inbox" hidden></span></button>
     <button class="mi" onclick="menuGo('end')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>End audit &amp; export Excel</button>
     <button class="mi" onclick="menuGo('backup')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Backup &amp; restore</button>
@@ -2174,12 +2180,14 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 <div class="modal-bg hidden" id="help-modal"><div class="modal">
   <div class="modal-hdr"><h3>Help &amp; guide</h3><button class="modal-x" onclick="closeM('help-modal')">&#215;</button></div>
   <div class="modal-body"><ol class="hm-steps">
-    <li>Tap <b>+ New finding</b>, add photos, fill the form, <b>Save</b>.</li>
-    <li>Use <b>⚡ Templates</b> for common findings; ✨ fixes the language, 🎤 types by voice.</li>
-    <li>Tap a finding to edit, copy or delete it.</li>
-    <li>When the audit is finished: ⋮ → <b>End audit &amp; export Excel</b>. The report is made only at this step; it goes to your folder (PC) or Downloads (phone).</li>
-    <li>Old reports are in <b>Saved audits</b>.</li>
-    <li>Phone <b>Back</b> closes popups and returns to the list.</li>
+    <li><b>First time:</b> open the app link, tap <b>Register</b>, choose your name and unit, make a User ID and password. After the admin approves, <b>Log in</b>.</li>
+    <li>Tap <b>+ New finding</b>, take photos, fill the form, <b>Save</b>. &#9889; Templates fill common findings; &#10024; fixes the language; &#127908; types by voice.</li>
+    <li>Colours: <b style="color:#d32f2f">Critical</b> red, <b style="color:#f57c00">Major</b> orange, <b style="color:#b98c00">Minor</b> yellow, <b style="color:#1e6fd9">Observation</b> blue, <b style="color:#2e9b57">Solved</b> green.</li>
+    <li>Tap a finding to edit, copy or delete it. Overdue findings show a red reminder at the top.</li>
+    <li><b>Urgent?</b> Tap the red &#128247; button (or &#9776; &rarr; Instant report): photo + a few words &rarr; send on WhatsApp or Email. It is kept in <b>Instant reports</b>.</li>
+    <li>Audit finished: &#9776; &rarr; <b>End audit &amp; export Excel</b>. The Excel goes to your folder (PC) or Downloads (phone). A copy stays in <b>Saved audits</b> and on the server.</li>
+    <li>Phone and PC use the same login; everything syncs by itself. Profile photo: &#9776; &rarr; Settings &rarr; tap your photo.</li>
+    <li>Forgot password or any problem: &#9776; &rarr; <b>Contact admin</b>. Watch the short <b>App tour</b> any time.</li>
   </ol></div>
   <div class="modal-foot"><button class="btn btn-primary btn-sm" onclick="closeM('help-modal')">OK</button></div>
 </div></div>
@@ -2202,27 +2210,29 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       <input class="set-in" id="ci-email" placeholder="Email (optional)" inputmode="email" style="width:100%">
       <button class="btn btn-primary btn-sm" type="submit">Save contact info</button>
     </form>
-    <div class="sp-g">DIRECT REPORT RECEIVER (WHATSAPP)</div>
+    <div class="sp-g">INSTANT REPORT RECEIVER (WHATSAPP &amp; EMAIL)</div>
     <form class="adm-card" onsubmit="saveReceiver(event)" style="display:grid;gap:8px">
-      <span style="font-size:12.5px;color:#6b717a">Instant reports go to this one person on WhatsApp. Every report is also kept separately in <b>Direct reports</b> (not mixed with findings).</span>
+      <span style="font-size:12.5px;color:#6b717a">Instant reports go to this one person on WhatsApp and Email. Every report is also kept in <b>Instant reports</b> (not mixed with findings).</span>
       <input class="set-in" id="rv-name" placeholder="Name and designation" style="width:100%">
       <input class="set-in" id="rv-phone" placeholder="WhatsApp number, e.g. 01711-000000" inputmode="tel" style="width:100%">
-      <input class="set-in" id="rv-email" placeholder="Email" inputmode="email" style="width:100%" hidden>
+      <input class="set-in" id="rv-email" placeholder="Email" inputmode="email" style="width:100%">
       <input class="set-in" id="rv-user" placeholder="" autocomplete="off" style="width:100%" hidden>
       <button class="btn btn-primary btn-sm" type="submit">Save receiver</button>
     </form>
     <div class="sp-g">REPORTS</div>
     <div class="adm-card adm-srv"><span>All units in one Excel<br><span style="font-size:12.5px;color:#6b717a">Summary sheet + one sheet per unit</span></span>
-      <span class="set-btns"><button class="btn btn-primary btn-sm" onclick="exportAllUnits()">&#11015; All units Excel</button></span></div>
+      <span class="set-btns"><button class="btn btn-primary btn-sm" onclick="exportAllUnits()">&#11015; All units Excel</button><button class="btn btn-outline btn-sm" onclick="fullBackup()">&#128190; Full backup</button></span></div>
     <div class="sp-g">USERS &amp; APPROVALS</div>
+    <div class="adm-card adm-srv"><span>New auditors can start without waiting<br><span style="font-size:12.5px;color:#6b717a">ON: anyone with the app link can register and use it at once. OFF: you approve each one.</span></span>
+      <label class="sw"><input type="checkbox" id="auto-ap" onchange="setAutoApprove(this.checked)"><span>Auto-approve</span></label></div>
     <div class="adm-card" id="adm-users-slot"></div>
     <div class="sp-g">ADMIN ACCOUNT</div>
-    <div class="adm-card"><div class="adm-srv"><span>Signed in as <b id="ac-who"></b></span><button class="btn btn-ghost btn-sm" onclick="var f=document.getElementById('ac-form');f.hidden=!f.hidden">Change ID / password</button></div>
+    <div class="adm-card"><div class="adm-srv"><span>Signed in as <b id="ac-who"></b></span><button class="btn btn-ghost btn-sm" onclick="var f=document.getElementById('ac-form');f.hidden=!f.hidden">Change password</button></div>
       <form id="ac-form" hidden onsubmit="changeAdminAcct(event)" style="margin-top:10px;display:grid;gap:8px">
-        <input class="set-in" id="ac-id" placeholder="New admin User ID" autocomplete="off" style="width:100%">
+        <input class="set-in" id="ac-id" type="hidden" value="">
         <input class="set-in" id="ac-pw" type="password" placeholder="New password (6+)" autocomplete="new-password" style="width:100%">
         <input class="set-in" id="ac-pw2" type="password" placeholder="Password again" autocomplete="new-password" style="width:100%">
-        <button class="btn btn-primary btn-sm" type="submit">Save new login</button>
+        <button class="btn btn-primary btn-sm" type="submit">Save new password</button>
       </form></div>
     <div class="sp-g">SERVER</div>
     <div class="adm-card adm-srv"><span><b style="color:#2e7d5b">&#10004; Connected as admin</b><br><span id="adm-sync" style="font-size:12.5px;color:#6b717a"></span></span>
@@ -2244,7 +2254,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   <div class="modal-hdr" style="background:#b3261e"><h3>&#128680; Instant report</h3><button class="modal-x" onclick="closeM('ir-modal')">&#215;</button></div>
   <div class="modal-body">
     <form id="ir-step1" onsubmit="sendInstant(event)" style="display:grid;gap:10px">
-      <span style="font-size:12.5px;color:#6b717a">For something that needs attention now. It is saved in <b>Direct reports</b> and sent on WhatsApp. Unit: <b id="ir-unit"></b></span>
+      <span style="font-size:12.5px;color:#6b717a">For something that needs attention now. It is saved in <b>Instant reports</b> and sent on WhatsApp or Email. Unit: <b id="ir-unit"></b></span>
       <div style="display:flex;gap:8px;flex-wrap:wrap" id="ir-thumbs"></div>
       <div class="set-btns" id="ir-addbtns"><button type="button" class="btn btn-green btn-sm" onclick="document.getElementById('inp-ir-cam').click()">&#128247; Take photo</button><button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('inp-ir').click()">Upload</button></div>
       <input type="file" id="inp-ir-cam" class="hidden-inp" accept="image/*" capture="environment">
@@ -2252,7 +2262,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       <textarea id="ir-text" rows="3" placeholder="What is happening? (e.g. fight between two workers at Line 5)" style="width:100%;padding:10px 12px;border:1.5px solid var(--c-border);border-radius:10px;font:inherit;font-size:15px;background:var(--a-card);color:var(--a-ink)"></textarea>
       <input id="ir-loc" class="set-in" placeholder="Where? (floor, line, area)" style="width:100%">
       <label class="keep-row" style="margin:0"><input type="checkbox" id="ir-save"> Also add it to the findings list (Critical)</label>
-      <button class="btn btn-red" id="ir-send" type="submit" style="height:48px;font-size:15px">Save &amp; send on WhatsApp</button>
+      <button class="btn btn-red" id="ir-send" type="submit" style="height:48px;font-size:15px">Save &amp; send</button>
     </form>
     <div class="rs" id="ir-step2" hidden>
       <div class="rs-who"></div>
@@ -2265,8 +2275,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 <div class="modal-bg hidden" id="dr-modal"><div class="modal"><div class="modal-body" style="padding:0 0 48px">
   <div class="sp-wrap">
     <div class="sp-top"><button class="sp-back" onclick="closeM('dr-modal')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>Back</button></div>
-    <h1 class="sp-title">Direct reports</h1>
-    <p style="font-size:13px;color:#6b717a;margin:-6px 0 12px">Instant reports sent on WhatsApp. Kept here separately, not in findings or Excel.</p>
+    <h1 class="sp-title">Instant reports</h1>
+    <p style="font-size:13px;color:#6b717a;margin:-6px 0 12px">Urgent issues sent on WhatsApp or Email. Kept here separately, not in findings or Excel.</p>
     <div class="set-btns" style="margin-bottom:12px;align-items:center"><button class="btn btn-red btn-sm" onclick="closeM('dr-modal');openInstant()">&#128680; New instant report</button>
       <div class="seg" id="dr-seg" hidden><button data-v="dev" class="on" onclick="drShow('dev')">This device</button><button data-v="srv" onclick="drShow('srv')" id="dr-srv-btn">All units</button></div></div>
     <div id="dr-list"></div>
@@ -2564,10 +2574,11 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       <li><b>Admin only, once, on a computer.</b> Open <b>dash.cloudflare.com</b> &rarr; <b>Sign up</b> (free, no card).</li>
       <li><b>Storage &amp; Databases &rarr; D1</b> &rarr; <b>Create database</b> &rarr; name <code>hb-main</code> &rarr; Create. Again: <code>hb-photos-1</code>.</li>
       <li><b>Compute (Workers) &rarr; Workers &amp; Pages &rarr; Create</b> &rarr; <b>Start with Hello World</b> &rarr; name <code>audit-api</code> &rarr; <b>Deploy</b>.</li>
-      <li>Open the worker &rarr; <b>Edit code</b>. Delete everything, tap <b>Copy server code</b> below and paste. Change <code>CHANGE-ME-ADMIN</code> to your own secret admin key &rarr; <b>Deploy</b>.</li>
+      <li>Open the worker &rarr; <b>Edit code</b>. Delete everything, tap <b>Copy server code</b> below and paste &rarr; <b>Deploy</b>.</li>
+      <li>Worker &rarr; <b>Settings &rarr; Variables and Secrets &rarr; Add</b>: Type <b>Secret</b>, Name <code>ADMIN_KEY</code>, Value: your own secret key (12+ letters/numbers) &rarr; Deploy.</li>
       <li>Worker &rarr; <b>Settings &rarr; Bindings &rarr; Add &rarr; D1 database</b>: Variable name <code>DB</code> &rarr; database <code>hb-main</code> &rarr; Add. Again: variable <code>PHOTOS1</code> &rarr; <code>hb-photos-1</code>.</li>
       <li>Copy the worker link, e.g. <code>https://audit-api.yourname.workers.dev</code>.</li>
-      <li>In this app: &#9776; menu &rarr; <b>Admin login</b> &rarr; <b>First-time setup</b> &rarr; paste the link and your admin key &rarr; choose your admin User ID and password.</li>
+      <li>In this app: &#9776; menu &rarr; <b>Admin login</b> &rarr; <b>First-time setup</b> &rarr; paste the link and your admin key &rarr; choose the admin password.</li>
       <li>Admin panel &rarr; <b>Share invite link</b> to your auditors. They register, you tap <b>Approve</b>. Done.</li>
     </ol>
     <p style="font-size:12px;color:var(--c-muted)">Free plan: each database holds 500 MB. Photos go to the photo databases. When the Admin panel shows photos are nearly full, create <code>hb-photos-2</code> and bind it as <code>PHOTOS2</code> (up to <code>PHOTOS9</code>). Nothing sleeps or pauses.</p>
@@ -2586,12 +2597,15 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 //    Each free database holds 500 MB. When one is full, new photos go to the next one.
 //    Add one more any time: create a D1 database, bind it with the next number.
 //
-// ADMIN_KEY is the master key: used once to create your admin login (and to reset it if
-// you forget the password). Never give it to auditors.
+// ADMIN KEY (master key): put it in Cloudflare, not in this code —
+//   Worker &gt; Settings &gt; Variables and Secrets &gt; Add &gt; Type: Secret, Name: ADMIN_KEY, Value: your key.
+// It is used once to create the admin password (and to reset it if you forget it). Never give it to auditors.
 
-const ADMIN_KEY = &#x27;CHANGE-ME-ADMIN&#x27;;
+const ADMIN_KEY_IN_CODE = &#x27;&#x27;;          // leave empty when the ADMIN_KEY secret is set (safer)
+const ADMIN_NAME = &#x27;Md. Rashedul Islam&#x27;;
 const CENTRAL = &#x27;Central (All units)&#x27;;
 const ONLINE_MS = 5 * 60 * 1000;
+let MASTER = &#x27;&#x27;;
 
 const CORS = {
   &#x27;Access-Control-Allow-Origin&#x27;: &#x27;*&#x27;,
@@ -2610,6 +2624,7 @@ const SCHEMA = [
   &#x27;CREATE TABLE IF NOT EXISTS reports (id TEXT PRIMARY KEY, by_user TEXT, time INTEGER, data TEXT)&#x27;,
   &#x27;CREATE TABLE IF NOT EXISTS files (id TEXT PRIMARY KEY, kind TEXT, name TEXT, data TEXT, created INTEGER)&#x27;,
   &#x27;CREATE TABLE IF NOT EXISTS devices (ukey TEXT, dev TEXT, name TEXT, first INTEGER, last INTEGER, kicked INTEGER DEFAULT 0, PRIMARY KEY (ukey, dev))&#x27;,
+  &#x27;CREATE TABLE IF NOT EXISTS pix (pid TEXT, code TEXT, PRIMARY KEY (pid, code))&#x27;,
 ];
 const PHOTO_SCHEMA = [&#x27;CREATE TABLE IF NOT EXISTS photos (id TEXT PRIMARY KEY, data TEXT, created INTEGER)&#x27;];
 
@@ -2620,15 +2635,18 @@ const full = {};
 
 export default {
   async fetch(request, env) {
+    MASTER = String(env.ADMIN_KEY || ADMIN_KEY_IN_CODE || &#x27;&#x27;);
     if (request.method === &#x27;OPTIONS&#x27;) return new Response(&#x27;ok&#x27;, { headers: CORS });
-    if (request.method !== &#x27;POST&#x27;) return out({ ok: true, app: &#x27;hb-audit-sync&#x27;, v: 5, db: !!env.DB, photoDbs: photoDbs(env).length });
+    const url = new URL(request.url);
+    if (request.method === &#x27;GET&#x27; &amp;&amp; url.pathname.indexOf(&#x27;/p/&#x27;) === 0) return await servePhoto(env, url.pathname.slice(3));
+    if (request.method !== &#x27;POST&#x27;) return out({ ok: true, app: &#x27;hb-audit-sync&#x27;, v: 6, db: !!env.DB, photoDbs: photoDbs(env).length, key: MASTER.length &gt;= 8 });
     let body;
     try { body = JSON.parse(await request.text()); } catch (_) { return out({ ok: false, error: &#x27;Bad request&#x27; }); }
-    if (String(ADMIN_KEY).indexOf(&#x27;CHANGE-ME&#x27;) === 0) return out({ ok: false, error: &#x27;Admin has not set ADMIN_KEY in the server code yet&#x27; });
+    if (MASTER.length &lt; 8 || MASTER.indexOf(&#x27;CHANGE-ME&#x27;) === 0) return out({ ok: false, error: &#x27;Server setup: add the ADMIN_KEY secret in Cloudflare (Settings &gt; Variables and Secrets)&#x27; });
     if (!env.DB) return out({ ok: false, error: &#x27;Server setup: bind the D1 database as &quot;DB&quot;&#x27; });
     try {
       if (!readyMain) { await env.DB.batch(SCHEMA.map((q) =&gt; env.DB.prepare(q))); readyMain = true; }
-      return out(await handle(env, body || {}));
+      return out(await handle(env, body || {}, url.origin));
     } catch (err) {
       return out({ ok: false, error: String((err &amp;&amp; err.message) || err) });
     }
@@ -2658,13 +2676,13 @@ async function pendingCount(env) { const r = await env.DB.prepare(&quot;SELECT C
 async function getConfig(env) { const r = await env.DB.prepare(&quot;SELECT v FROM config WHERE k = &#x27;config&#x27;&quot;).first(); return r ? JSON.parse(r.v) : null; }
 
 // ── entry ──
-async function handle(env, req) {
+async function handle(env, req, origin) {
   const a = req.action;
   if (a === &#x27;register&#x27;) return await register(env, req);
   if (a === &#x27;login&#x27;) return await login(env, req);
   if (a === &#x27;adminSetup&#x27;) return await adminSetup(env, req);
   if (a === &#x27;adminLogin&#x27;) return await adminLogin(env, req);
-  if (a === &#x27;publicInfo&#x27;) { const cf = (await getConfig(env)) || {}; return { ok: true, contact: cf.contact || null }; }
+  if (a === &#x27;publicInfo&#x27;) { const cf = (await getConfig(env)) || {}; return { ok: true, contact: cf.contact || null, adminName: ADMIN_NAME }; }
   const who = await whoIs(env, req.key);
   if (!who) return { ok: false, error: &#x27;Not signed in or access removed by admin&#x27;, code: &#x27;auth&#x27; };
   if (!(await touchDevice(env, who, req))) return { ok: false, error: &#x27;The admin signed this device out. Please log in again.&#x27;, code: &#x27;auth&#x27; };
@@ -2673,11 +2691,13 @@ async function handle(env, req) {
     case &#x27;hello&#x27;: return { ok: true, pic: who.pic || &#x27;&#x27;, time: Date.now(), role: roleOf(who), units: who.units, name: who.name, adminId: who.adminId || &#x27;&#x27;, pending: who.admin ? await pendingCount(env) : 0, inbox: 0, receiver: false };
     case &#x27;missingPhotos&#x27;: return { ok: true, missing: await missingPhotos(env, req.pids || []) };
     case &#x27;putPhoto&#x27;: await putPhoto(env, req.pid, req.data); return { ok: true };
-    case &#x27;getPhotos&#x27;: return { ok: true, photos: await getPhotos(env, req.pids || []) };
+    case &#x27;getPhotos&#x27;: return { ok: true, photos: await getPhotos(env, who, req.pids || []) };
+    case &#x27;photoLinks&#x27;: return { ok: true, links: await photoLinks((req.pids || []).filter((p) =&gt; PID.test(p)).slice(0, 12), origin) };
+    case &#x27;putSnap&#x27;: return await putSnap(env, who, req);
     case &#x27;sync&#x27;: return await sync(env, who, req);
     case &#x27;putArchive&#x27;: return { ok: true, url: await putArchive(env, who, req.name, req.b64) };
     case &#x27;listArchives&#x27;: return { ok: true, items: await listArchives(env, who) };
-    case &#x27;getArchive&#x27;: return { ok: true, b64: await getArchive(env, who, req.id) };
+    case &#x27;getArchive&#x27;: { const g = await getArchive(env, who, req.id); return typeof g === &#x27;string&#x27; ? { ok: true, b64: g } : { ok: true, snap: g.snap }; }
     case &#x27;listUsers&#x27;: if (!who.admin) break; return { ok: true, users: await listUsers(env) };
     case &#x27;setUser&#x27;: if (!who.admin) break; await setUser(env, req.userId, req.status); return { ok: true, users: await listUsers(env) };
     case &#x27;adminChange&#x27;: if (!who.admin) break; return await adminChange(env, req);
@@ -2685,7 +2705,7 @@ async function handle(env, req) {
     case &#x27;access&#x27;: if (!who.admin) break; return await accessInfo(env);
     case &#x27;kickDevice&#x27;: if (!who.admin) break; await kickDevice(env, req.who, req.target); return await accessInfo(env);
     case &#x27;delReport&#x27;: if (!who.admin) break; await env.DB.prepare(&#x27;DELETE FROM reports WHERE id = ?&#x27;).bind(String(req.id || &#x27;&#x27;)).run(); return { ok: true };
-    case &#x27;sendReport&#x27;: return await sendReport(env, who, req);
+    case &#x27;sendReport&#x27;: return await sendReport(env, who, req, origin);
     case &#x27;listReports&#x27;: return await listReports(env, who);
     case &#x27;reportFile&#x27;: return await reportFile(env, who, req.id);
     case &#x27;readReport&#x27;: return { ok: true };
@@ -2703,9 +2723,10 @@ async function register(env, req) {
   if (!req.name || !(codesOf(req.unit).length || req.unit === CENTRAL)) return { ok: false, error: &#x27;Choose your name and unit&#x27; };
   const u = await env.DB.prepare(&#x27;SELECT status FROM users WHERE id = ?&#x27;).bind(id).first();
   if (u &amp;&amp; u.status !== &#x27;rejected&#x27;) return { ok: false, error: &#x27;This User ID already exists. Please log in.&#x27; };
-  await env.DB.prepare(&quot;INSERT OR REPLACE INTO users (id, name, unit, hash, status, created, token, last_login, must_change, pic) VALUES (?, ?, ?, ?, &#x27;pending&#x27;, ?, NULL, 0, 0, &#x27;&#x27;)&quot;)
-    .bind(id, String(req.name).slice(0, 80), String(req.unit).slice(0, 120), await hashPw(id, pw), Date.now()).run();
-  return { ok: true, status: &#x27;pending&#x27; };
+  const cf = (await getConfig(env)) || {}, st = cf.autoApprove ? &#x27;approved&#x27; : &#x27;pending&#x27;;
+  await env.DB.prepare(&quot;INSERT OR REPLACE INTO users (id, name, unit, hash, status, created, token, last_login, must_change, pic) VALUES (?, ?, ?, ?, ?, ?, NULL, 0, 0, &#x27;&#x27;)&quot;)
+    .bind(id, String(req.name).slice(0, 80), String(req.unit).slice(0, 120), await hashPw(id, pw), st, Date.now()).run();
+  return { ok: true, status: st };
 }
 async function login(env, req) {
   const id = cleanId(req.userId);
@@ -2740,13 +2761,13 @@ async function setUser(env, id, status) {
 }
 async function whoIs(env, key) {
   if (!key) return null;
-  if (key === ADMIN_KEY) return { admin: true, units: [], name: &#x27;Admin&#x27; };
+  if (key === MASTER) return { admin: true, units: [], name: ADMIN_NAME };
   const r = await env.DB.batch([
     env.DB.prepare(&#x27;SELECT id, pic FROM admins WHERE token = ?&#x27;).bind(String(key)),
     env.DB.prepare(&quot;SELECT id, name, unit, pic FROM users WHERE token = ? AND status = &#x27;approved&#x27;&quot;).bind(String(key)),
   ]);
   const ad = r[0].results[0];
-  if (ad) return { admin: true, units: [], name: &#x27;Admin&#x27;, adminId: ad.id, pic: ad.pic || &#x27;&#x27; };
+  if (ad) return { admin: true, units: [], name: ADMIN_NAME, adminId: ad.id, pic: ad.pic || &#x27;&#x27; };
   const u = r[1].results[0];
   if (u) return { admin: false, central: u.unit === CENTRAL, units: codesOf(u.unit), name: u.name, userId: u.id, pic: u.pic || &#x27;&#x27; };
   return null;
@@ -2788,9 +2809,15 @@ async function putPhoto(env, pid, data) {
   }
   throw new Error(&#x27;Photo storage is full. Admin: add one more photo database (PHOTOS&#x27; + (dbs.length + 1) + &#x27;). &#x27; + (last ? last.message : &#x27;&#x27;));
 }
-async function getPhotos(env, pids) {
+async function getPhotos(env, who, pids) {
   pids = pids.filter((p) =&gt; PID.test(p)).slice(0, 24);
   const res = {};
+  if (pids.length &amp;&amp; !who.admin &amp;&amp; !who.central) {     // unit auditors: only photos of their own unit
+    const codes = who.units.length ? who.units : [&#x27;-&#x27;];
+    const r = await env.DB.prepare(&#x27;SELECT DISTINCT pid FROM pix WHERE pid IN (&#x27; + qs(pids.length) + &#x27;) AND code IN (&#x27; + qs(codes.length) + &#x27;)&#x27;).bind(...pids, ...codes).all();
+    const ok = {}; r.results.forEach((x) =&gt; { ok[x.pid] = 1; });
+    pids = pids.filter((p) =&gt; ok[p]);
+  }
   if (!pids.length) return res;
   for (const p of photoDbs(env)) {
     const left = pids.filter((x) =&gt; !res[x]); if (!left.length) break;
@@ -2841,6 +2868,8 @@ async function sync(env, who, req) {
   }
   const writes = [];
   win.forEach((it) =&gt; {
+    const code = codesOf(it.unit)[0] || &#x27;X&#x27;;
+    (it.pids || []).concat(it.cpids || []).filter((p) =&gt; PID.test(p)).forEach((p) =&gt; writes.push(db.prepare(&#x27;INSERT OR IGNORE INTO pix (pid, code) VALUES (?, ?)&#x27;).bind(p, code)));
     it.srvAt = now;
     writes.push(db.prepare(&#x27;INSERT INTO items (id, unit, code, deleted, num, updated_at, srv_at, data) VALUES (?, ?, ?, 0, ?, ?, ?, ?) &#x27; +
       &#x27;ON CONFLICT (id) DO UPDATE SET unit = excluded.unit, code = excluded.code, deleted = 0, num = excluded.num, updated_at = excluded.updated_at, srv_at = excluded.srv_at, data = excluded.data WHERE excluded.updated_at &gt; items.updated_at&#x27;)
@@ -2866,6 +2895,7 @@ async function sync(env, who, req) {
       if (ic.resp &amp;&amp; typeof ic.resp === &#x27;object&#x27; &amp;&amp; !Array.isArray(ic.resp)) Object.keys(ic.resp).forEach((u) =&gt; { if (allowed(who, { unit: u })) cfg.resp[u] = ic.resp[u]; });
       if (who.admin &amp;&amp; Array.isArray(ic.templates)) cfg.templates = ic.templates;
       if (who.admin &amp;&amp; ic.receiver &amp;&amp; typeof ic.receiver === &#x27;object&#x27;) cfg.receiver = ic.receiver;
+      if (who.admin &amp;&amp; typeof ic.autoApprove === &#x27;boolean&#x27;) cfg.autoApprove = ic.autoApprove;
       if (who.admin &amp;&amp; ic.contact &amp;&amp; typeof ic.contact === &#x27;object&#x27;) cfg.contact = { name: String(ic.contact.name || &#x27;&#x27;).slice(0, 80), desig: String(ic.contact.desig || &#x27;&#x27;).slice(0, 80), phone: String(ic.contact.phone || &#x27;&#x27;).slice(0, 30), email: String(ic.contact.email || &#x27;&#x27;).slice(0, 80) };
       cfg.updatedAt = ic.updatedAt;
       writes.push(db.prepare(&quot;INSERT INTO config (k, v) VALUES (&#x27;config&#x27;, ?) ON CONFLICT (k) DO UPDATE SET v = excluded.v&quot;).bind(JSON.stringify(cfg)));
@@ -2880,7 +2910,7 @@ async function sync(env, who, req) {
   if (cfg) {
     const resp = {};
     Object.keys(cfg.resp || {}).forEach((u) =&gt; { if (allowed(who, { unit: u })) resp[u] = cfg.resp[u]; });
-    outCfg = { resp, templates: cfg.templates || [], receiver: cfg.receiver || null, contact: cfg.contact || null, updatedAt: cfg.updatedAt || 0 };
+    outCfg = { resp, templates: cfg.templates || [], receiver: cfg.receiver || null, contact: cfg.contact || null, autoApprove: !!cfg.autoApprove, updatedAt: cfg.updatedAt || 0 };
   }
   const pend = who.admin ? await pendingCount(env) : 0;
   return &#x27;{&quot;ok&quot;:true,&quot;items&quot;:[&#x27; + items.join(&#x27;,&#x27;) + &#x27;],&quot;config&quot;:&#x27; + JSON.stringify(outCfg) + &#x27;,&quot;time&quot;:&#x27; + now + &#x27;,&quot;role&quot;:&#x27; + JSON.stringify(roleOf(who)) +
@@ -2901,19 +2931,19 @@ async function putArchive(env, who, name, b64) {
   return &#x27;&#x27;;
 }
 async function listArchives(env, who) {
-  const r = await env.DB.prepare(&quot;SELECT id, name, created, LENGTH(data) AS len FROM files WHERE kind = &#x27;archive&#x27; ORDER BY created DESC&quot;).all();
-  return r.results.filter((x) =&gt; archiveAllowed(who, x.name)).map((x) =&gt; ({ id: x.id, name: x.name, url: &#x27;&#x27;, date: x.created, size: Math.round(x.len * 0.75) }));
+  const r = await env.DB.prepare(&quot;SELECT id, kind, name, created, LENGTH(data) AS len FROM files WHERE kind IN (&#x27;archive&#x27;, &#x27;snap&#x27;) ORDER BY created DESC&quot;).all();
+  return r.results.filter((x) =&gt; archiveAllowed(who, x.name)).map((x) =&gt; ({ id: x.id, name: x.name, url: &#x27;&#x27;, date: x.created, size: x.kind === &#x27;snap&#x27; ? 0 : Math.round(x.len * 0.75), snap: x.kind === &#x27;snap&#x27; }));
 }
 async function getArchive(env, who, id) {
-  const r = await env.DB.prepare(&quot;SELECT name, data FROM files WHERE kind = &#x27;archive&#x27; AND id = ?&quot;).bind(String(id || &#x27;&#x27;)).first();
+  const r = await env.DB.prepare(&quot;SELECT kind, name, data FROM files WHERE kind IN (&#x27;archive&#x27;, &#x27;snap&#x27;) AND id = ?&quot;).bind(String(id || &#x27;&#x27;)).first();
   if (!r || !archiveAllowed(who, r.name)) throw new Error(&#x27;Not allowed&#x27;);
-  return r.data;
+  return r.kind === &#x27;snap&#x27; ? { snap: JSON.parse(r.data) } : r.data;
 }
 
 // ── Admin account (User ID + password, created with the master ADMIN_KEY) ──
 async function adminSetup(env, req) {
-  if (req.key !== ADMIN_KEY) return { ok: false, error: &#x27;Wrong admin key&#x27; };
-  const id = cleanId(req.userId), pw = String(req.password || &#x27;&#x27;);
+  if (req.key !== MASTER) return { ok: false, error: &#x27;Wrong admin key&#x27; };
+  const id = cleanId(req.userId) || &#x27;rashedul.islam&#x27;, pw = String(req.password || &#x27;&#x27;);
   if (id.length &lt; 3) return { ok: false, error: &#x27;Admin User ID must be at least 3 characters&#x27; };
   if (pw.length &lt; 6) return { ok: false, error: &#x27;Admin password must be at least 6 characters&#x27; };
   const tok = uid();
@@ -2924,15 +2954,18 @@ async function adminSetup(env, req) {
   return { ok: true, token: tok, adminId: id };
 }
 async function adminLogin(env, req) {
-  const id = cleanId(req.userId);
-  const a = await env.DB.prepare(&#x27;SELECT * FROM admins WHERE id = ?&#x27;).bind(id).first();
-  if (!a || a.hash !== (await hashPw(&#x27;admin|&#x27; + id, String(req.password || &#x27;&#x27;)))) return { ok: false, error: &#x27;Wrong admin User ID or password&#x27; };
+  // there is one admin (Md. Rashedul Islam): the app sends only the password
+  const a = req.userId ? await env.DB.prepare(&#x27;SELECT * FROM admins WHERE id = ?&#x27;).bind(cleanId(req.userId)).first()
+                       : await env.DB.prepare(&#x27;SELECT * FROM admins LIMIT 1&#x27;).first();
+  if (!a) return { ok: false, error: &#x27;No admin account yet. Use First-time setup.&#x27; };
+  const id = a.id;
+  if (a.hash !== (await hashPw(&#x27;admin|&#x27; + id, String(req.password || &#x27;&#x27;)))) return { ok: false, error: &#x27;Wrong admin password&#x27; };
   const tok = a.token || uid();
   await env.DB.prepare(&#x27;UPDATE admins SET token = ?, last_login = ? WHERE id = ?&#x27;).bind(tok, Date.now(), id).run();
   return { ok: true, token: tok, adminId: id, pic: a.pic || &#x27;&#x27; };
 }
 async function adminChange(env, req) {
-  const id = cleanId(req.userId), pw = String(req.password || &#x27;&#x27;);
+  const id = cleanId(req.userId) || &#x27;rashedul.islam&#x27;, pw = String(req.password || &#x27;&#x27;);
   if (id.length &lt; 3) return { ok: false, error: &#x27;Admin User ID must be at least 3 characters&#x27; };
   if (pw.length &lt; 6) return { ok: false, error: &#x27;Admin password must be at least 6 characters&#x27; };
   const old = await env.DB.prepare(&quot;SELECT pic FROM admins WHERE pic != &#x27;&#x27; LIMIT 1&quot;).first();
@@ -2965,7 +2998,7 @@ async function changePw(env, id, oldPw, newPw) {
 }
 
 // ── Direct reports (sent on WhatsApp by the auditor; a separate copy is kept here) ──
-async function sendReport(env, who, req) {
+async function sendReport(env, who, req, origin) {
   const rep = {
     id: uid(16), type: req.type === &#x27;audit&#x27; ? &#x27;audit&#x27; : &#x27;instant&#x27;,
     from: who.name || &#x27;Auditor&#x27;, by: who.userId || &#x27;admin&#x27;, unit: String(req.unit || &#x27;&#x27;).slice(0, 120), title: String(req.title || &#x27;&#x27;).slice(0, 200),
@@ -2979,8 +3012,9 @@ async function sendReport(env, who, req) {
     st.push(env.DB.prepare(&quot;INSERT INTO files (id, kind, name, data, created) VALUES (?, &#x27;report&#x27;, ?, ?, ?)&quot;).bind(rep.fileId, rep.fileName, String(req.b64), Date.now()));
   }
   st.push(env.DB.prepare(&#x27;INSERT INTO reports (id, by_user, time, data) VALUES (?, ?, ?, ?)&#x27;).bind(rep.id, rep.by, rep.time, JSON.stringify(rep)));
+  (who.units.length ? who.units : [&#x27;X&#x27;]).forEach((c) =&gt; rep.pids.forEach((p) =&gt; st.push(env.DB.prepare(&#x27;INSERT OR IGNORE INTO pix (pid, code) VALUES (?, ?)&#x27;).bind(p, c))));
   await env.DB.batch(st);
-  return { ok: true, id: rep.id };
+  return { ok: true, id: rep.id, links: await photoLinks(rep.pids, origin) };
 }
 async function listReports(env, who) {
   const r = who.admin
@@ -3004,7 +3038,7 @@ function cleanDev(d) { d = String(d || &#x27;&#x27;); return /^[a-z0-9]{8,40}$/i
 async function touchDevice(env, who, req) {
   const dev = cleanDev(req.dev); if (!dev) return true;
   const k = devKeyOf(who), ck = k + &#x27;|&#x27; + dev, now = Date.now();
-  if (seen.has(ck) &amp;&amp; now - seen.get(ck) &lt; 90000) return true;
+  if (seen.has(ck) &amp;&amp; now - seen.get(ck) &lt; 30000) return true;
   const d = await env.DB.prepare(&#x27;SELECT kicked FROM devices WHERE ukey = ? AND dev = ?&#x27;).bind(k, dev).first();
   if (d &amp;&amp; d.kicked) { await env.DB.prepare(&#x27;DELETE FROM devices WHERE ukey = ? AND dev = ?&#x27;).bind(k, dev).run(); seen.delete(ck); return false; }
   await env.DB.prepare(&#x27;INSERT INTO devices (ukey, dev, name, first, last, kicked) VALUES (?, ?, ?, ?, ?, 0) ON CONFLICT (ukey, dev) DO UPDATE SET name = excluded.name, last = excluded.last&#x27;)
@@ -3027,7 +3061,7 @@ async function accessInfo(env) {
   const by = {};
   r[2].results.forEach((d) =&gt; { (by[d.ukey] = by[d.ukey] || []).push({ id: d.dev, name: d.name, first: d.first || 0, last: d.last || 0, online: now - (d.last || 0) &lt; ONLINE_MS }); });
   const people = [];
-  r[0].results.forEach((a) =&gt; people.push({ key: &#x27;admin:&#x27; + a.id, name: &#x27;Admin&#x27;, id: a.id, pic: a.pic || &#x27;&#x27;, unit: &#x27;All units&#x27;, status: &#x27;admin&#x27;, devices: by[&#x27;admin:&#x27; + a.id] || [] }));
+  r[0].results.forEach((a) =&gt; people.push({ key: &#x27;admin:&#x27; + a.id, name: ADMIN_NAME + &#x27; (Admin)&#x27;, id: a.id, pic: a.pic || &#x27;&#x27;, unit: &#x27;All units&#x27;, status: &#x27;admin&#x27;, devices: by[&#x27;admin:&#x27; + a.id] || [] }));
   if ((by[&#x27;admin:master&#x27;] || []).length) people.push({ key: &#x27;admin:master&#x27;, name: &#x27;Admin (master key)&#x27;, id: &#x27;&#x27;, unit: &#x27;All units&#x27;, status: &#x27;admin&#x27;, devices: by[&#x27;admin:master&#x27;] });
   r[1].results.forEach((u) =&gt; people.push({ key: &#x27;u:&#x27; + u.id, name: u.name, id: u.id, pic: u.pic || &#x27;&#x27;, unit: u.unit, status: u.status, lastLogin: u.last_login || 0, devices: by[&#x27;u:&#x27; + u.id] || [] }));
   return { ok: true, now, people };
@@ -3054,6 +3088,37 @@ async function storageInfo(env) {
   }
   return { ok: true, main: { findings: main.items, bytes: main.bytes }, photos: ph, limitPerDb: 500 * 1024 * 1024 };
 }
+
+// ── Saved audit (ended audit) kept on the server as findings + photo ids; the app rebuilds the Excel ──
+async function putSnap(env, who, req) {
+  const name = String(req.name || &#x27;&#x27;).slice(0, 160);
+  if (!name || !archiveAllowed(who, name)) return { ok: false, error: &#x27;You can only save audits of your own unit&#x27; };
+  const data = JSON.stringify({ name, created: req.created || new Date().toISOString(), units: String(req.units || &#x27;&#x27;).slice(0, 300), count: (req.items || []).length, by: who.name, items: (req.items || []).slice(0, 1000) });
+  if (data.length &gt; 1900000) return { ok: false, error: &#x27;Audit is too big to keep on the server&#x27; };
+  const id = &#x27;s&#x27; + uid(19);
+  await env.DB.prepare(&quot;INSERT INTO files (id, kind, name, data, created) VALUES (?, &#x27;snap&#x27;, ?, ?, ?)&quot;).bind(id, name, data, Date.now()).run();
+  return { ok: true, id };
+}
+
+// ── Photo links (for Email / WhatsApp on PC). A link works only for that one photo. ──
+async function photoSig(pid) { return (await sha256hex(MASTER + &#x27;|photo|&#x27; + pid)).slice(0, 16); }
+async function photoLinks(pids, origin) { const r = []; for (const p of pids) r.push(origin + &#x27;/p/&#x27; + p + &#x27;-&#x27; + (await photoSig(p))); return r; }
+async function servePhoto(env, rest) {
+  const m = String(rest).match(/^([a-z0-9]{8,64})-([a-f0-9]{16})$/i);
+  if (!m || MASTER.length &lt; 8 || (await photoSig(m[1])) !== m[2]) return new Response(&#x27;Not found&#x27;, { status: 404 });
+  for (const p of photoDbs(env)) {
+    await phReady(p);
+    const r = await p.db.prepare(&#x27;SELECT data FROM photos WHERE id = ?&#x27;).bind(m[1]).first();
+    if (r) {
+      const x = String(r.data).match(/^data:([^;]+);base64,(.*)$/);
+      if (!x) break;
+      const bin = atob(x[2]), u = new Uint8Array(bin.length);
+      for (let i = 0; i &lt; bin.length; i++) u[i] = bin.charCodeAt(i);
+      return new Response(u, { headers: { &#x27;Content-Type&#x27;: x[1], &#x27;Cache-Control&#x27;: &#x27;private, max-age=86400&#x27; } });
+    }
+  }
+  return new Response(&#x27;Not found&#x27;, { status: 404 });
+}
 </textarea>
     <div style="margin-top:8px"><button class="btn btn-primary btn-sm" onclick="copyGas()">&#128203; Copy server code</button></div>
     <p style="font-size:11.5px;color:var(--c-muted);margin-top:10px">Data is stored in the admin's own Cloudflare account (free), in private databases. Approved auditors only see their own unit. Only the admin sees all units and approves users.</p>
@@ -3078,7 +3143,7 @@ async function storageInfo(env) {
     <label for="li-id">User ID</label><input id="li-id" autocomplete="username" inputmode="email">
     <label for="li-pw">Password</label><input id="li-pw" type="password" autocomplete="current-password">
     <button class="btn btn-primary btn-full" type="submit">Log in</button>
-    <p class="au-note">Forgot password? Ask the admin to delete your ID, then register again.</p>
+    <p class="au-note">Forgot password? Tap <b>Contact admin</b>. The admin gives you a new temporary password from the Admin panel.</p>
   </form>
   <div id="au-wait" hidden class="au-wait">
     <div class="big">&#9203;</div>
@@ -3090,7 +3155,7 @@ async function storageInfo(env) {
     <h3 style="margin:0 0 4px;font-size:18px">Admin login</h3>
     <p class="au-note" style="margin-top:0">For the admin only. Auditors use Register / Log in.</p>
     <div id="ad-url-wrap"><label for="ad-url">Server link</label><input id="ad-url" autocomplete="off" spellcheck="false" placeholder="https://audit-api.<your-name>.workers.dev"></div>
-    <label for="ad-id">Admin User ID</label><input id="ad-id" autocomplete="off" spellcheck="false">
+    <label for="ad-who">Admin</label><select id="ad-who"><option>Md. Rashedul Islam</option></select><input id="ad-id" type="hidden" value="">
     <label for="ad-pw">Password</label><input id="ad-pw" type="password" autocomplete="current-password">
     <button class="btn btn-primary btn-full" type="submit">Log in as admin</button>
     <a href="#" class="au-adm" onclick="authTab('adsetup');return false">First-time setup / forgot password</a>
@@ -3101,8 +3166,8 @@ async function storageInfo(env) {
     <p class="au-note" style="margin-top:0">Use the master admin key from the script once, and choose your own admin User ID and password. Doing this again replaces the old admin login.</p>
     <div id="as-url-wrap"><label for="as-url">Server link</label><input id="as-url" autocomplete="off" spellcheck="false" placeholder="https://audit-api.<your-name>.workers.dev"></div>
     <label for="as-key">Master admin key</label><input id="as-key" class="key-mask" autocomplete="off" spellcheck="false" data-lpignore="true" data-1p-ignore>
-    <label for="as-id">New admin User ID</label><input id="as-id" autocomplete="off" spellcheck="false">
-    <label for="as-pw">New password (6+ characters)</label><input id="as-pw" type="password" autocomplete="new-password">
+    <label>Admin</label><select disabled><option>Md. Rashedul Islam</option></select><input id="as-id" type="hidden" value="rashedul.islam">
+    <label for="as-pw">New admin password (6+ characters)</label><input id="as-pw" type="password" autocomplete="new-password">
     <label for="as-pw2">Password again</label><input id="as-pw2" type="password" autocomplete="new-password">
     <button class="btn btn-primary btn-full" type="submit">Create admin account</button>
     <a href="#" class="au-adm" onclick="authTab('admin');return false">&larr; Admin login</a>
@@ -5538,7 +5603,7 @@ function buildSettings() {
   grp('HELP'); put(rowBy('System check'));
   grp('ADMIN', 'sp-admin-g'); put(rowBy('Cloud sync')); put(document.getElementById('users-sec'));
   var b = document.createElement('div');
-  b.innerHTML = '<button class="sp-btn" id="sp-out" onclick="spOut()">Log out</button><p class="sp-ver" id="sp-ver" onclick="spVer()">Audit Management · version 28</p>';
+  b.innerHTML = '<button class="sp-btn" id="sp-out" onclick="spOut()">Log out</button><p class="sp-ver" id="sp-ver" onclick="spVer()">Audit Management · version 29</p>';
   wrap.appendChild(b);
   // anything left (safety) goes at the end
   [].slice.call(body.children).forEach(function (n) { if (n !== wrap) wrap.insertBefore(n, b); });
@@ -6806,6 +6871,274 @@ async function loadStorage() {
 }
 var _openAdmin28 = openAdmin;
 openAdmin = function () { _openAdmin28(); if (isAdmin() && cloudOn()) loadStorage(); };
+
+// ═══ v29: common app link, admin = Md. Rashedul Islam, one Instant report (WhatsApp + Email), overdue reminder,
+//          saved audits on the server, full backup, Bangla for new parts ═══
+var DEFAULT_SERVER = 'https://audit-api.islammdrashedul521.workers.dev';
+var ADMIN_NAME = 'Md. Rashedul Islam';
+var SRV_RE = /^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev\/?$/i;
+serverUrl = function () { return cloudCfg().url || lsGet('hird_server', '') || DEFAULT_SERVER; };
+inviteLink = function () {
+  var base = /^https?:/.test(location.protocol) ? location.origin + location.pathname : 'https://evon122.github.io/Internal-Audit---HBD/';
+  return serverUrl().replace(/\/$/, '') === DEFAULT_SERVER ? base : base + '#join=' + btoa(serverUrl()).replace(/=+$/, '');
+};
+inviteText = function () {
+  return 'Hirdaramani Audit Management\n' + inviteLink() + '\n\n1. Open the link (Chrome).\n2. Tap Register: your name, unit, a User ID (phone or email) and password.\n3. When approved, Log in. You can also install it: Chrome menu ⋮ > Add to Home screen / Install app.';
+};
+adminUrlFrom = function (id) { var el = document.getElementById(id), v = el ? el.value.trim() : ''; return v || serverUrl(); };
+var _authTab29 = authTab;
+authTab = function (t) {
+  _authTab29(t);
+  if (t === 'adsetup') { var w = document.getElementById('as-url-wrap'); w.hidden = false; var u = document.getElementById('as-url'); if (!u.value) u.value = serverUrl(); }
+  if (t === 'admin') { var w2 = document.getElementById('ad-url-wrap'); w2.hidden = SRV_RE.test(serverUrl()); var u2 = document.getElementById('ad-url'); if (!u2.value) u2.value = serverUrl(); }
+};
+doAdminLogin = async function (e) {
+  if (e) e.preventDefault();
+  var url = adminUrlFrom('ad-url'), pw = document.getElementById('ad-pw').value;
+  if (!SRV_RE.test(url)) return authErr('Server link is not right. Ask the admin.');
+  if (!pw) return authErr('Write the admin password.');
+  lsSet('hird_server', url);
+  var btn = document.querySelector('#au-admin button[type=submit]'); btn.disabled = true;
+  try { var r = await serverCall({ action: 'adminLogin', userId: '', password: pw }); document.getElementById('ad-pw').value = ''; await adminFinish(url, r.token, r.adminId); }
+  catch (err) { var c = cloudCfg(); c.key = ''; lsSet('hird_cloud', c); authErr(err.message); }
+  btn.disabled = false;
+};
+var _cAA29 = changeAdminAcct;
+changeAdminAcct = function (e) { document.getElementById('ac-id').value = lsGet('hird_adminid', '') || 'rashedul.islam'; return _cAA29(e); };
+syncAdminAcct = function () { var el = document.getElementById('ac-who'); if (el) el.textContent = ADMIN_NAME; };
+function adminDisplayName() {
+  if (!(isAdmin() && cloudOn())) return;
+  ['mn-name', 'sd-name'].forEach(function (id) { var el = document.getElementById(id); if (el && /No name selected/.test(el.textContent)) el.textContent = ADMIN_NAME; });
+  ['mn-av', 'sd-av'].forEach(function (id) { var el = document.getElementById(id); if (el && el.textContent.trim() === 'NN') { var d = el.querySelector('.av-dot'); el.textContent = 'RI'; if (d) el.appendChild(d); } });
+}
+var _fm29 = fillMenu; fillMenu = function () { _fm29(); adminDisplayName(); };
+var _ss29 = syncSide; syncSide = function () { _ss29(); adminDisplayName(); };
+
+// auto-approve (admin)
+var AUTO_AP = lsGet('hird_autoap', false);
+var _lc29 = localConfig; localConfig = function () { var c = _lc29(); if (isAdmin()) c.autoApprove = !!AUTO_AP; return c; };
+var _ac29 = applyConfig; applyConfig = function (c) { _ac29(c); if (c && typeof c.autoApprove === 'boolean') { AUTO_AP = c.autoApprove; lsSet('hird_autoap', AUTO_AP); var t = document.getElementById('auto-ap'); if (t) t.checked = AUTO_AP; } };
+function setAutoApprove(on) { AUTO_AP = !!on; lsSet('hird_autoap', AUTO_AP); cfgTouch(); scheduleSync(true); toast(on ? 'Auto-approve is ON: new auditors can start at once.' : 'Auto-approve is OFF: you approve each new auditor.', 'ok'); }
+var _openAdmin29 = openAdmin;
+openAdmin = function () { _openAdmin29(); var t = document.getElementById('auto-ap'); if (t) t.checked = !!AUTO_AP; syncAdminAcct(); };
+// after register: if the server approved at once, log straight in
+var _sc29 = serverCall;
+serverCall = async function (body) {
+  var d = await _sc29(body);
+  if (body.action === 'register' && d && d.status === 'approved') {
+    setTimeout(function () {
+      document.getElementById('li-id').value = body.userId; document.getElementById('li-pw').value = body.password;
+      authTab('login'); document.getElementById('li-id').value = body.userId; document.getElementById('li-pw').value = body.password; doLogin();
+    }, 50);
+  }
+  return d;
+};
+
+// ── Instant report: WhatsApp + Email, photo links ──
+saveReceiver = function (e) {
+  if (e) e.preventDefault();
+  var r = { name: document.getElementById('rv-name').value.trim(), phone: document.getElementById('rv-phone').value.trim(), email: document.getElementById('rv-email').value.trim() };
+  if (!r.name || (waDigits(r.phone).length < 10 && !r.email)) { toast('Write the name and a WhatsApp number or email.', 'err'); return; }
+  if (r.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(r.email)) { toast('The email looks wrong.', 'err'); return; }
+  RECEIVER = r; lsSet('hird_receiver', r); cfgTouch(); scheduleSync(true);
+  toast('Receiver saved. All devices get it on their next sync.', 'ok');
+};
+var _reportText29 = reportText;
+reportText = function (r) {
+  var t = _reportText29(r);
+  if (r.links && r.links.length) t += '\n\nPhotos:\n' + r.links.join('\n');
+  return t;
+};
+function mailShare(r) {
+  var rv = RECEIVER || {}, a = document.createElement('a');
+  a.href = 'mailto:' + encodeURIComponent(rv.email || '') + '?subject=' + encodeURIComponent((r.type === 'audit' ? 'Audit report: ' : 'URGENT: ') + (r.title || r.unit || 'Instant report')) + '&body=' + encodeURIComponent(reportText(r).replace(/\*/g, '') + ((r.photos || []).length && !(r.links || []).length ? '\n\n(Photos are in the app: Instant reports)' : ''));
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+}
+mailSend = function (pref) { var r = pref === 'ir' ? irLast : auditLast; if (!r) return; mailShare(r); if (pref === 'ir') { r.mailed = true; drSaveLocal(r); } };
+showSendStep = function (pref, res) {
+  var rv = RECEIVER || {};
+  var s1 = document.getElementById(pref + '-step1'); if (s1) s1.hidden = true;
+  var box = document.getElementById(pref + '-step2'); box.hidden = false;
+  box.querySelector('.rs-who').innerHTML = (rv.phone || rv.email) ? '<b>Send to ' + esc(rv.name || 'receiver') + '</b><span>' + [rv.phone ? 'WhatsApp ' + esc(rv.phone) : '', rv.email ? esc(rv.email) : ''].filter(Boolean).join(' &middot; ') + '</span>'
+    : '<b>No receiver set</b><span>' + (isAdmin() ? 'Set one in Admin panel. ' : '') + 'You can still choose anyone in WhatsApp or Email.</span>';
+  box.querySelector('.rs-wa').innerHTML = pref === 'ir' ? '<span>&#10004; Saved in Instant reports' + (res && res.id ? ' (copy on the server)' : '') + '</span>' : '<span>Send the audit Excel</span>';
+  box.querySelector('.rs-wa-btn').hidden = false;
+  var em = box.querySelector('.rs-em'), emb = box.querySelector('.rs-em-btn');
+  em.parentNode.hidden = pref !== 'ir';
+  em.innerHTML = '<span>Email' + (rv.email ? ': ' + esc(rv.email) : '') + '</span>';
+  emb.hidden = false; emb.textContent = 'Email';
+  var inn = box.querySelector('.rs-in'); if (inn) inn.parentNode.hidden = true;
+};
+var _sendInstant29 = sendInstant;
+sendInstant = async function (e) {
+  var _sr = cloudCall, links = null;
+  cloudCall = async function (b) { var d = await _sr(b); if (b.action === 'sendReport' && d && d.links) links = d.links; return d; };
+  try { await _sendInstant29(e); } finally { cloudCall = _sr; }
+  if (links && irLast) { irLast.links = links; await drSaveLocal(irLast); }
+};
+drCard = function (r, src) {
+  var ph = src === 'dev' ? (r.photos || []).map(function (p) { return '<img src="' + p + '" alt="Report photo">'; }).join('') : '';
+  var sent = src === 'dev' ? [r.sent ? '&#10004; WhatsApp' : '', r.mailed ? '&#10004; Email' : ''].filter(Boolean).join(' &middot; ') : '';
+  return '<div class="dr-c" data-id="' + esc(r.id) + '"><div class="ib-h"><span class="ib-tag ' + (r.type === 'audit' ? 'audit' : 'instant') + '">' + (r.type === 'audit' ? 'Audit' : 'URGENT') + '</span><b style="flex:1">' + esc(r.title || 'Report') + '</b>' +
+    (sent ? '<span class="dr-sent">' + sent + '</span>' : '') + '</div>' +
+    '<div class="ib-m">' + esc(r.from || '') + (r.unit ? ' · ' + esc(r.unit) : '') + ' · ' + drWhen(r.time) + '</div>' +
+    (r.text ? '<p class="ib-t">' + esc(r.text) + '</p>' : '') +
+    '<div class="ib-ph"' + (src === 'srv' ? ' data-pids="' + esc((r.pids || []).join(',')) + '"' : '') + '>' + ph + '</div>' +
+    '<div class="set-btns"><button class="btn btn-wa btn-xs" onclick="drResend(\'' + src + '\',\'' + esc(r.id) + '\')">WhatsApp</button>' +
+    '<button class="btn btn-outline btn-xs" onclick="drMail(\'' + src + '\',\'' + esc(r.id) + '\')">&#9993; Email</button>' +
+    ((src === 'dev' || isAdmin()) ? '<button class="btn btn-ghost btn-xs" onclick="drDel(\'' + src + '\',\'' + esc(r.id) + '\')">Delete</button>' : '') + '</div></div>';
+};
+async function drLinks(r) {
+  if (r.links && r.links.length) return r.links;
+  if (!cloudOn() || !(r.pids || []).length) return [];
+  try { return (await cloudCall({ action: 'photoLinks', pids: r.pids })).links || []; } catch (e) { return []; }
+}
+async function drMail(src, id) {
+  var r = src === 'dev' ? await idbGet('meta', 'dr_' + id) : drSrv.filter(function (x) { return x.id === id; })[0];
+  if (!r) return;
+  if (src === 'dev' && !(r.links || []).length && cloudOn() && (r.photos || []).length) { try { r.pids = r.pids || []; if (!r.pids.length) for (var i = 0; i < r.photos.length; i++) r.pids.push(await photoId(r.photos[i])); } catch (e) {} }
+  r.links = await drLinks(r);
+  mailShare(r);
+  if (src === 'dev') { r.mailed = true; await drSaveLocal(r); drShow('dev'); }
+}
+var _drResend29 = drResend;
+drResend = async function (src, id) {
+  if (src === 'srv') { var s0 = drSrv.filter(function (x) { return x.id === id; })[0]; if (s0 && !s0.links) s0.links = await drLinks(s0); }
+  return _drResend29(src, id);
+};
+var _openDR29 = openDReports;
+openDReports = function () { closeMenu(); _openDR29(); document.getElementById('dr-srv-btn').textContent = isAdmin() ? 'All units' : 'My reports (server)'; };
+var _ms29 = menuGo;
+menuGo = function (what) { if (what === 'dreports') { closeMenu(); setTimeout(openDReports, 30); return; } _ms29(what); };
+
+// ── overdue reminder ──
+var ODONLY = false;
+function overdueCount() { var t = todayISO(); return findings.filter(function (f) { return f.status !== 'Solved' && f.target && f.target < t; }).length; }
+function paintOverdue() {
+  var tab = document.getElementById('tab-list'); if (!tab) return;
+  var b = document.getElementById('od-banner');
+  if (!b) { b = document.createElement('div'); b.id = 'od-banner'; b.className = 'od-banner'; tab.insertBefore(b, tab.firstChild); }
+  var n = overdueCount();
+  if (!n) { ODONLY = false; b.hidden = true; return; }
+  b.hidden = false;
+  b.innerHTML = '<span>&#9200; <b>' + n + '</b> finding' + (n > 1 ? 's are' : ' is') + ' past the target date.</span><button class="btn btn-sm ' + (ODONLY ? 'btn-ghost' : 'btn-red') + '" onclick="ODONLY=!ODONLY;renderAll()">' + (ODONLY ? 'Show all' : 'Show them') + '</button>';
+  if (ODONLY) {
+    var t = todayISO(), od = {};
+    findings.forEach(function (f) { if (f.status !== 'Solved' && f.target && f.target < t) od[f.id] = 1; });
+    [].forEach.call(document.querySelectorAll('#full-list .fi'), function (el) {
+      var m = (el.getAttribute('onclick') || '').match(/(\d+)/); el.style.display = m && od[m[1]] ? '' : 'none';
+    });
+  }
+}
+var _ra29 = renderAll;
+renderAll = function () { _ra29(); try { paintOverdue(); } catch (e) {} };
+function overdueToast() {
+  var n = overdueCount(), k = 'hird_odday';
+  if (n && lsGet(k, '') !== todayISO()) { lsSet(k, todayISO()); setTimeout(function () { toast('⏰ ' + n + ' finding' + (n > 1 ? 's are' : ' is') + ' past the target date.', 'err'); }, 2500); }
+}
+
+// ── saved audits kept on the server (findings + photo ids; the Excel is rebuilt on download) ──
+async function uploadSnap(q) {
+  var pmap = q.pmap || {}, pids = Object.keys(pmap);
+  if (pids.length) {
+    var miss = (await cloudCall({ action: 'missingPhotos', pids: pids })).missing || [];
+    for (var m = 0; m < miss.length; m++) await cloudCall({ action: 'putPhoto', pid: miss[m], data: pmap[miss[m]] });
+  }
+  var r = await cloudCall({ action: 'putSnap', name: q.name, created: q.created, units: q.units, items: q.items });
+  if (!r.ok) throw new Error(r.error || 'Not saved');
+}
+async function snapFrom(list, fname) {
+  var pmap = {}, items = [], units = {};
+  for (var i = 0; i < list.length; i++) {
+    var f = list[i], m = metaOf(f), ph = getPhotos(f), cp = f.closePhotos || [];
+    m.pids = []; m.cpids = [];
+    for (var a = 0; a < ph.length; a++) { var id = await photoId(ph[a]); m.pids.push(id); pmap[id] = ph[a]; }
+    for (var b = 0; b < cp.length; b++) { var id2 = await photoId(cp[b]); m.cpids.push(id2); pmap[id2] = cp[b]; }
+    items.push(m); if (f.unit) units[f.unit] = 1;
+  }
+  return { key: 'snapq_' + Date.now(), name: fname, created: new Date().toISOString(), units: Object.keys(units).join(', '), items: items, pmap: pmap };
+}
+async function flushSnaps() {
+  if (!cloudOn() || !navigator.onLine) return;
+  var all = await idbGetAll('meta'), q = all.filter(function (x) { return String(x.key).indexOf('snapq_') === 0; });
+  for (var i = 0; i < q.length; i++) { try { await uploadSnap(q[i]); await idbDelete('meta', q[i].key); } catch (e) { console.warn(e); } }
+}
+var _fea29 = finishEndAudit;
+finishEndAudit = async function (list, buffer, fname, furl, savedPath) {
+  try { var q = await snapFrom(list, fname); await idbPut('meta', q); flushSnaps().then(function () { if (curTab === 'saved') loadCloudArchives(); }); } catch (e) { console.warn(e); }
+  return _fea29(list, buffer, fname, furl, savedPath);
+};
+var _syncNow29 = syncNow;
+syncNow = async function (silent) { var r = await _syncNow29(silent); flushSnaps(); return r; };
+dlCloudArchive = async function (id, name) {
+  try {
+    setOverlay(true, 'Downloading from the server...', 5);
+    var r = await cloudCall({ action: 'getArchive', id: id });
+    if (r.b64) {
+      var bin = atob(r.b64), u8 = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+      setOverlay(false);
+      var url = URL.createObjectURL(new Blob([u8], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+      var l = document.createElement('a'); l.href = url; l.download = name; document.body.appendChild(l); l.click(); document.body.removeChild(l);
+      return;
+    }
+    var items = (r.snap && r.snap.items) || [], want = [];
+    items.forEach(function (it) { (it.pids || []).concat(it.cpids || []).forEach(function (p) { if (want.indexOf(p) === -1) want.push(p); }); });
+    var got = {};
+    for (var w = 0; w < want.length; w += 6) {
+      setOverlay(true, 'Downloading photos ' + Math.min(w + 6, want.length) + ' of ' + want.length, 5 + Math.round(w / Math.max(1, want.length) * 60));
+      var g = (await cloudCall({ action: 'getPhotos', pids: want.slice(w, w + 6) })).photos || {};
+      Object.keys(g).forEach(function (k) { got[k] = g[k]; });
+    }
+    var list = items.map(function (it) {
+      var f = Object.assign({}, it);
+      f.photos = (it.pids || []).map(function (p) { return got[p]; }).filter(Boolean); f.photo = f.photos[0] || null;
+      f.closePhotos = (it.cpids || []).map(function (p) { return got[p]; }).filter(Boolean);
+      return f;
+    });
+    await buildXlsx(list);
+  } catch (e) { setOverlay(false); toast('Download failed: ' + e.message, 'err'); }
+};
+var _loadCA29 = loadCloudArchives;
+loadCloudArchives = function () {
+  var card = document.getElementById('cloud-arch-card'); if (card) card.hidden = !cloudOn();
+  if (!cloudOn()) return;
+  _loadCA29();
+};
+var _renderSaved29 = renderSaved;
+renderSaved = function () { _renderSaved29(); loadCloudArchives(); };
+
+// ── full backup (admin: every unit) ──
+async function fullBackup() {
+  toast('Getting everything from the server...', 'ok');
+  try { await syncNow(true); } catch (e) {}
+  backupNow();
+  toast('Backup file saved. Keep it in a safe place.', 'ok');
+}
+
+// ── Bangla for the new parts ──
+Object.assign(BN, {
+  'Instant report': 'জরুরি রিপোর্ট', 'Instant reports': 'জরুরি রিপোর্টসমূহ', 'New instant report': 'নতুন জরুরি রিপোর্ট', 'Save & send': 'সেভ করে পাঠান',
+  'Contact admin': 'অ্যাডমিনের সাথে যোগাযোগ', 'App tour': 'অ্যাপ ট্যুর', 'Terms & Conditions': 'শর্তাবলী', 'Settings': 'সেটিংস', 'Help & guide': 'সাহায্য ও গাইড', 'Help': 'সাহায্য',
+  'Log out': 'লগ আউট', 'Log in': 'লগ ইন', 'Register': 'রেজিস্টার', 'Backup & restore': 'ব্যাকআপ ও রিস্টোর', 'End audit & export Excel': 'অডিট শেষ ও এক্সেল', 'End audit & export': 'অডিট শেষ ও এক্সেল',
+  'Findings': 'ফাইন্ডিং', 'Summary': 'সারাংশ', 'Saved audits': 'সংরক্ষিত অডিট', 'New finding': 'নতুন ফাইন্ডিং', 'Admin panel': 'অ্যাডমিন প্যানেল',
+  'Online': 'অনলাইন', 'Offline': 'অফলাইন', 'This device': 'এই ডিভাইস', 'All units': 'সব ইউনিট', 'Delete': 'মুছুন', 'Email': 'ইমেইল',
+  'Screen layout': 'স্ক্রিন লেআউট', 'Welcome': 'স্বাগতম', 'Saved on the server': 'সার্ভারে সংরক্ষিত', 'Refresh': 'রিফ্রেশ',
+  'Show them': 'দেখান', 'Show all': 'সব দেখান', 'Call': 'কল', 'I agree': 'আমি রাজি'
+});
+try { applyLang(); } catch (e) {}
+
+function initV29() {
+  // the plain app link opens the login / register page directly
+  if (!cloudCfg().key && !userInfo() && !lsGet('hird_authskip', false)) showAuth();
+  var ad = document.getElementById('ad-url'); if (ad && !ad.value) ad.value = serverUrl();
+  var st = document.createElement('style');
+  st.textContent = '.od-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#fdecea;color:#8a1c1c;border:1px solid #f5c2c0;border-radius:12px;padding:10px 14px;margin:12px 12px 0;font-size:14px}' +
+    'body.pc .od-banner{margin:16px 0 0}[data-theme=dark] .od-banner{background:#3a1414;color:#ffb4ab;border-color:#6b2222}.od-banner[hidden]{display:none!important}' +
+    'label.sw{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;cursor:pointer}label.sw input{width:20px;height:20px;accent-color:#1d4f91}';
+  document.head.appendChild(st);
+  paintOverdue(); overdueToast(); flushSnaps();
+}
+initV29();
 
 
 
