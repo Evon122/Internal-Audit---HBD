@@ -1865,8 +1865,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 <div id="menu-bg" onclick="if(event.target===this)closeMenu()">
   <div class="mnu" role="menu">
     <div class="mn-h"><span class="mn-av" id="mn-av">?</span><div><b id="mn-name"></b><span id="mn-unit"></span></div></div>
-    <button class="mi" onclick="menuGo('export')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Export Excel</button>
-    <button class="mi" onclick="menuGo('end')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>End audit &amp; save</button>
+    
+    <button class="mi" onclick="menuGo('end')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>End audit &amp; export Excel</button>
     <button class="mi" onclick="menuGo('backup')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Backup &amp; restore</button>
     <button class="mi" onclick="menuGo('settings')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</button>
     <button class="mi" onclick="menuGo('help')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg>Help &amp; guide</button>
@@ -1888,7 +1888,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     <li>Tap <b>+ New finding</b>, add photos, fill the form, <b>Save</b>.</li>
     <li>Use <b>⚡ Templates</b> for common findings; ✨ fixes the language, 🎤 types by voice.</li>
     <li>Tap a finding to edit, copy or delete it.</li>
-    <li>When the audit is finished: ⋮ → <b>End audit &amp; save</b>. The Excel goes to your folder (PC) or Downloads (phone).</li>
+    <li>When the audit is finished: ⋮ → <b>End audit &amp; export Excel</b>. The report is made only at this step; it goes to your folder (PC) or Downloads (phone).</li>
     <li>Old reports are in <b>Saved audits</b>.</li>
     <li>Phone <b>Back</b> closes popups and returns to the list.</li>
   </ol></div>
@@ -2017,18 +2017,19 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 </div></div>
 
 <div class="modal-bg hidden" id="exp-modal"><div class="modal wide">
-  <div class="modal-hdr"><h3>&#11015; Export to Excel</h3><button class="modal-x" onclick="closeM('exp-modal')">&#215;</button></div>
+  <div class="modal-hdr"><h3>&#10004; End audit &amp; export</h3><button class="modal-x" onclick="closeM('exp-modal')">&#215;</button></div>
   <div class="modal-body">
     <div class="xf">
       <div class="fg"><label>Unit</label><select id="x-unit"></select></div>
       <div class="fg"><label>Status</label><select id="x-status"><option value="">All statuses</option><option>Pending</option><option>In Progress</option><option>Solved</option></select></div>
       <div class="fg"><label>Audit date from</label><input type="date" id="x-from"></div>
       <div class="fg"><label>Audit date to</label><input type="date" id="x-to"></div>
-      <div class="fg full"><label class="keep-row" style="text-transform:none;letter-spacing:0;font-size:12.5px;margin:0"><input type="checkbox" id="x-new"> Only findings not exported before</label></div>
+      <div class="fg full" hidden><label class="keep-row" style="text-transform:none;letter-spacing:0;font-size:12.5px;margin:0"><input type="checkbox" id="x-new"> Only findings not exported before</label></div>
+      <p class="fg full" style="font-size:12.5px;color:var(--c-muted);margin:0">The Excel report is made only when the audit is ended. Choose the unit and dates of this audit.</p>
     </div>
     <div class="x-count" id="x-count"></div>
   </div>
-  <div class="modal-foot"><button class="btn btn-ghost btn-sm" onclick="closeM('exp-modal')">Cancel</button><button class="btn btn-end btn-sm" id="x-end" onclick="askEndAudit()" title="Save the Excel in Saved Audits and clear these findings">&#10004; End Audit &amp; Save</button><button class="btn btn-gold btn-sm" id="x-go" onclick="runExport()">&#11015; Export</button></div>
+  <div class="modal-foot"><button class="btn btn-ghost btn-sm" onclick="closeM('exp-modal')">Cancel</button><button class="btn btn-end btn-sm" id="x-end" onclick="askEndAudit()" title="End the audit, export the Excel and keep it in Saved audits">&#10004; End audit &amp; export Excel</button><button class="btn btn-gold btn-sm" id="x-go" onclick="runExport()" hidden>&#11015; Export</button></div>
 </div></div>
 
 <div class="modal-bg hidden" id="rst-modal"><div class="modal">
@@ -4008,11 +4009,12 @@ function exportList() {
 }
 function updateXCount() {
   var n = exportList().length;
-  document.getElementById('x-count').textContent = n + ' finding' + (n === 1 ? '' : 's') + ' will be exported';
+  document.getElementById('x-count').textContent = n + ' finding' + (n === 1 ? '' : 's') + ' in this audit';
   document.getElementById('x-go').disabled = !n;
   document.getElementById('x-end').disabled = !n;
 }
 async function runExport() {
+  if (true) { askEndAudit(); return; }
   var list = exportList(); if (!list.length) return;
   if (typeof prepFolder === 'function') await prepFolder();
   closeM('exp-modal');
@@ -4878,7 +4880,7 @@ function menuGo(what) {
   closeMenu();
   setTimeout(function () {
     if (what === 'export') exportExcel();
-    else if (what === 'end') { exportExcel(); setTimeout(askEndAudit, 60); }
+    else if (what === 'end') exportExcel();
     else if (what === 'settings') openSettings();
     else if (what === 'backup') { openSettings(); spScroll('sp-files'); }
     else if (what === 'users') { openSettings(); spScroll('users-sec'); }
@@ -4912,7 +4914,7 @@ function buildSettings() {
   grp('HELP'); put(rowBy('System check'));
   grp('ADMIN', 'sp-admin-g'); put(rowBy('Cloud sync')); put(document.getElementById('users-sec'));
   var b = document.createElement('div');
-  b.innerHTML = '<button class="sp-btn" id="sp-out" onclick="spOut()">Log out</button><p class="sp-ver" id="sp-ver" onclick="spVer()">Audit Manager · version 21</p>';
+  b.innerHTML = '<button class="sp-btn" id="sp-out" onclick="spOut()">Log out</button><p class="sp-ver" id="sp-ver" onclick="spVer()">Audit Manager · version 22</p>';
   wrap.appendChild(b);
   // anything left (safety) goes at the end
   [].slice.call(body.children).forEach(function (n) { if (n !== wrap) wrap.insertBefore(n, b); });
