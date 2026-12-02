@@ -2705,7 +2705,21 @@ async function handle(env, req, origin) {
     case &#x27;resetPw&#x27;: if (!who.admin) break; return await resetPw(env, req.userId);
     case &#x27;access&#x27;: if (!who.admin) break; return await accessInfo(env);
     case &#x27;kickDevice&#x27;: if (!who.admin) break; await kickDevice(env, req.who, req.target); return await accessInfo(env);
-    case &#x27;delReport&#x27;: if (!who.admin) break; await env.DB.prepare(&#x27;DELETE FROM reports WHERE id = ?&#x27;).bind(String(req.id || &#x27;&#x27;)).run(); return { ok: true };
+    case &#x27;delReport&#x27;: {
+      if (!who.admin) break;
+      const r0 = await env.DB.prepare(&#x27;SELECT data FROM reports WHERE id = ?&#x27;).bind(String(req.id || &#x27;&#x27;)).first();
+      await env.DB.prepare(&#x27;DELETE FROM reports WHERE id = ?&#x27;).bind(String(req.id || &#x27;&#x27;)).run();
+      if (r0) { try { await cleanupPids(env, JSON.parse(r0.data).pids || []); } catch (e) {} }
+      return { ok: true };
+    }
+    case &#x27;delArchive&#x27;: {
+      if (!who.admin) break;
+      const f0 = await env.DB.prepare(&quot;SELECT kind, data FROM files WHERE id = ? AND kind IN (&#x27;archive&#x27;, &#x27;snap&#x27;)&quot;).bind(String(req.id || &#x27;&#x27;)).first();
+      await env.DB.prepare(&quot;DELETE FROM files WHERE id = ? AND kind IN (&#x27;archive&#x27;, &#x27;snap&#x27;)&quot;).bind(String(req.id || &#x27;&#x27;)).run();
+      if (f0 &amp;&amp; f0.kind === &#x27;snap&#x27;) { try { const its = JSON.parse(f0.data).items || []; let ps = []; its.forEach((x) =&gt; { ps = ps.concat(x.pids || [], x.cpids || []); }); await cleanupPids(env, ps); } catch (e) {} }
+      return { ok: true };
+    }
+    case &#x27;cleanPhotos&#x27;: if (!who.admin) break; return await cleanPhotos(env);
     case &#x27;sendReport&#x27;: return await sendReport(env, who, req, origin);
     case &#x27;listReports&#x27;: return await listReports(env, who);
     case &#x27;reportFile&#x27;: return await reportFile(env, who, req.id);
@@ -2835,14 +2849,21 @@ async function sync(env, who, req) {
   const inc = (req.items || []).filter((it) =&gt; it &amp;&amp; it.id != null &amp;&amp; allowed(who, it)).slice(0, 2000);
   const cur = {};
   for (const c of chunks(inc.map((it) =&gt; String(it.id)), 90)) {
-    const r = await db.prepare(&#x27;SELECT id, unit, deleted, updated_at FROM items WHERE id IN (&#x27; + qs(c.length) + &#x27;)&#x27;).bind(...c).all();
+    const r = await db.prepare(&#x27;SELECT id, unit, deleted, updated_at, data FROM items WHERE id IN (&#x27; + qs(c.length) + &#x27;)&#x27;).bind(...c).all();
     r.results.forEach((x) =&gt; { cur[x.id] = x; });
   }
   const tombs = req.tombs || {}, tids = Object.keys(tombs).filter((id) =&gt; !cur[id]);
   for (const c of chunks(tids, 90)) {
-    const r = await db.prepare(&#x27;SELECT id, unit, deleted, updated_at FROM items WHERE id IN (&#x27; + qs(c.length) + &#x27;)&#x27;).bind(...c).all();
+    const r = await db.prepare(&#x27;SELECT id, unit, deleted, updated_at, data FROM items WHERE id IN (&#x27; + qs(c.length) + &#x27;)&#x27;).bind(...c).all();
     r.results.forEach((x) =&gt; { cur[x.id] = x; });
   }
+  const dropped = [];   // photos that an edit or a delete no longer uses
+  const oldPids = (c) =&gt; {
+    if (!c || c.deleted || !c.data) return [];
+    const res = [];
+    (String(c.data).match(/&quot;c?pids&quot;:\[[^\]]*\]/g) || []).forEach((m) =&gt; { (m.match(/&quot;([a-z0-9]{8,64})&quot;/gi) || []).forEach((q) =&gt; res.push(q.replace(/&quot;/g, &#x27;&#x27;))); });
+    return res;
+  };
   // which incoming items win
   const win = [], fresh = {};
   inc.forEach((it) =&gt; {
@@ -2869,6 +2890,8 @@ async function sync(env, who, req) {
   }
   const writes = [];
   win.forEach((it) =&gt; {
+    const now2 = (it.pids || []).concat(it.cpids || []);
+    oldPids(cur[String(it.id)]).forEach((p) =&gt; { if (now2.indexOf(p) === -1) dropped.push(p); });
     const code = codesOf(it.unit)[0] || &#x27;X&#x27;;
     (it.pids || []).concat(it.cpids || []).filter((p) =&gt; PID.test(p)).forEach((p) =&gt; writes.push(db.prepare(&#x27;INSERT OR IGNORE INTO pix (pid, code) VALUES (?, ?)&#x27;).bind(p, code)));
     it.srvAt = now;
@@ -2880,6 +2903,7 @@ async function sync(env, who, req) {
     const c = cur[id];
     if (c &amp;&amp; !c.deleted &amp;&amp; !allowed(who, c)) return;
     if (!c || tombs[id] &gt;= (c.updated_at || 0)) {
+      oldPids(c).forEach((p) =&gt; dropped.push(p));
       const unit = c ? c.unit : &#x27;&#x27;, t = { id: Number(id) || id, deleted: true, updatedAt: tombs[id], unit, srvAt: now };
       writes.push(db.prepare(&#x27;INSERT INTO items (id, unit, code, deleted, num, updated_at, srv_at, data) VALUES (?, ?, ?, 1, 0, ?, ?, ?) &#x27; +
         &#x27;ON CONFLICT (id) DO UPDATE SET deleted = 1, updated_at = excluded.updated_at, srv_at = excluded.srv_at, data = excluded.data&#x27;)
@@ -2903,6 +2927,7 @@ async function sync(env, who, req) {
     }
   }
   if (writes.length) await db.batch(writes);
+  if (dropped.length) { try { await cleanupPids(env, dropped); } catch (e) { /* not important for the sync */ } }
   // send back what changed (rows are already JSON: no re-parsing, keeps the Worker fast)
   const since = Number(req.since || 0);
   const rows = (await db.prepare(&#x27;SELECT unit, deleted, data FROM items WHERE srv_at &gt; ?&#x27;).bind(since).all()).results;
@@ -3119,6 +3144,52 @@ async function servePhoto(env, rest) {
     }
   }
   return new Response(&#x27;Not found&#x27;, { status: 404 });
+}
+
+// ── Remove photos that nothing uses any more (deleted findings, edited findings, deleted reports) ──
+async function cleanupPids(env, pids) {
+  pids = Array.from(new Set(pids.filter((p) =&gt; PID.test(p)))).slice(0, 60);
+  if (!pids.length) return 0;
+  const st = [];
+  pids.forEach((p) =&gt; {
+    const like = &#x27;%&quot;&#x27; + p + &#x27;&quot;%&#x27;;
+    st.push(env.DB.prepare(&#x27;SELECT 1 AS u FROM items WHERE deleted = 0 AND data LIKE ? LIMIT 1&#x27;).bind(like));
+    st.push(env.DB.prepare(&quot;SELECT 1 AS u FROM files WHERE kind = &#x27;snap&#x27; AND data LIKE ? LIMIT 1&quot;).bind(like));
+    st.push(env.DB.prepare(&#x27;SELECT 1 AS u FROM reports WHERE data LIKE ? LIMIT 1&#x27;).bind(like));
+  });
+  const r = await env.DB.batch(st);
+  const gone = pids.filter((p, i) =&gt; !r[i * 3].results.length &amp;&amp; !r[i * 3 + 1].results.length &amp;&amp; !r[i * 3 + 2].results.length);
+  if (!gone.length) return 0;
+  for (const p of photoDbs(env)) { await phReady(p); await p.db.prepare(&#x27;DELETE FROM photos WHERE id IN (&#x27; + qs(gone.length) + &#x27;)&#x27;).bind(...gone).run(); }
+  await env.DB.prepare(&#x27;DELETE FROM pix WHERE pid IN (&#x27; + qs(gone.length) + &#x27;)&#x27;).bind(...gone).run();
+  Object.keys(full).forEach((k) =&gt; { full[k] = false; });
+  return gone.length;
+}
+// Admin: full clean-up (photos older than 2 hours that no finding, saved audit or report uses)
+async function cleanPhotos(env) {
+  const used = new Set(), grab = (txt) =&gt; { (String(txt).match(/&quot;c?pids&quot;:\[[^\]]*\]/g) || []).forEach((m) =&gt; { (m.match(/&quot;([a-z0-9]{8,64})&quot;/gi) || []).forEach((q) =&gt; used.add(q.replace(/&quot;/g, &#x27;&#x27;))); }); };
+  const r = await env.DB.batch([
+    env.DB.prepare(&#x27;SELECT data FROM items WHERE deleted = 0&#x27;),
+    env.DB.prepare(&quot;SELECT data FROM files WHERE kind = &#x27;snap&#x27;&quot;),
+    env.DB.prepare(&#x27;SELECT data FROM reports&#x27;),
+  ]);
+  r.forEach((x) =&gt; x.results.forEach((row) =&gt; grab(row.data)));
+  const old = Date.now() - 2 * 3600 * 1000;
+  let removed = 0, left = 0;
+  for (const p of photoDbs(env)) {
+    await phReady(p);
+    const all = (await p.db.prepare(&#x27;SELECT id, created FROM photos&#x27;).all()).results;
+    const gone = all.filter((x) =&gt; !used.has(x.id) &amp;&amp; (x.created || 0) &lt; old).map((x) =&gt; x.id);
+    left += all.length - gone.length;
+    const cs = chunks(gone, 90);
+    if (cs.length) {
+      await p.db.batch(cs.map((c) =&gt; p.db.prepare(&#x27;DELETE FROM photos WHERE id IN (&#x27; + qs(c.length) + &#x27;)&#x27;).bind(...c)));
+      await env.DB.batch(cs.map((c) =&gt; env.DB.prepare(&#x27;DELETE FROM pix WHERE pid IN (&#x27; + qs(c.length) + &#x27;)&#x27;).bind(...c)));
+      removed += gone.length;
+    }
+  }
+  Object.keys(full).forEach((k) =&gt; { full[k] = false; });
+  return { ok: true, removed, left };
 }
 </textarea>
     <div style="margin-top:8px"><button class="btn btn-primary btn-sm" onclick="copyGas()">&#128203; Copy server code</button></div>
@@ -5604,7 +5675,7 @@ function buildSettings() {
   grp('HELP'); put(rowBy('System check'));
   grp('ADMIN', 'sp-admin-g'); put(rowBy('Cloud sync')); put(document.getElementById('users-sec'));
   var b = document.createElement('div');
-  b.innerHTML = '<button class="sp-btn" id="sp-out" onclick="spOut()">Log out</button><p class="sp-ver" id="sp-ver" onclick="spVer()">Audit Management · version 31</p>';
+  b.innerHTML = '<button class="sp-btn" id="sp-out" onclick="spOut()">Log out</button><p class="sp-ver" id="sp-ver" onclick="spVer()">Audit Management · version 32</p>';
   wrap.appendChild(b);
   // anything left (safety) goes at the end
   [].slice.call(body.children).forEach(function (n) { if (n !== wrap) wrap.insertBefore(n, b); });
@@ -7221,6 +7292,41 @@ function initV31() {
   mergeAdminIntoSettings();
 }
 initV31();
+
+// ═══ v32: unused photos are removed; admin clean-up button; admin can delete saved audits on the server ═══
+async function cleanPhotosNow(btn) {
+  if (btn) btn.disabled = true;
+  try { var r = await cloudCall({ action: 'cleanPhotos' }); toast(r.removed ? r.removed + ' unused photo' + (r.removed > 1 ? 's' : '') + ' removed.' : 'Nothing to clean. Every photo is still used.', 'ok'); loadStorage(); }
+  catch (e) { toast(e.message, 'err'); }
+  if (btn) btn.disabled = false;
+}
+var _loadStorage32 = loadStorage;
+loadStorage = async function () {
+  await _loadStorage32();
+  var box = document.getElementById('adm-store'); if (!box || box.querySelector('.st-clean')) return;
+  var d = document.createElement('div'); d.className = 'st-clean';
+  d.innerHTML = '<p style="font-size:12px;color:#6b717a;margin:6px 0 8px">Photos of deleted findings are removed by themselves. Photos of ended audits stay, so their Excel can be downloaded again &mdash; delete an old audit in <b>Saved audits &rarr; Saved on the server</b> to free that space.</p>' +
+    '<button class="btn btn-outline btn-sm" onclick="cleanPhotosNow(this)">&#129529; Clean up unused photos</button>';
+  box.appendChild(d);
+};
+loadCloudArchives = function () {
+  var card = document.getElementById('cloud-arch-card'), box = document.getElementById('cloud-arch');
+  if (card) card.hidden = !cloudOn();
+  if (!cloudOn() || !box) return;
+  box.innerHTML = '<p class="muted-p">Loading...</p>';
+  cloudCall({ action: 'listArchives' }).then(function (r) {
+    box.innerHTML = r.items.length ? r.items.map(function (x) {
+      return '<div class="sv"><div class="sv-ic">&#9729;</div><div class="sv-b"><div class="sv-n">' + esc(x.name) + '</div><div class="sv-m">' +
+        new Date(x.date).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) + (x.size ? ' &middot; ' + fmtSize(x.size) : '') + '</div></div>' +
+        '<div class="sv-a"><button class="btn btn-primary btn-xs" onclick="dlCloudArchive(\'' + esc(x.id) + '\',\'' + esc(x.name).replace(/'/g, '') + '\')">&#11015; Download</button>' +
+        (isAdmin() ? '<button class="btn btn-ghost btn-xs" style="color:var(--c-red)" onclick="delCloudArchive(\'' + esc(x.id) + '\')">&#128465;</button>' : '') + '</div></div>';
+    }).join('') : '<p class="muted-p">No audits on the server yet.</p>';
+  }).catch(function (e) { box.innerHTML = '<p class="muted-p" style="color:var(--c-red)">' + esc(e.message) + '</p>'; });
+};
+async function delCloudArchive(id) {
+  if (!confirm('Delete this audit from the server? Its photos are removed too. Copies on phones and in folders stay.')) return;
+  try { await cloudCall({ action: 'delArchive', id: id }); toast('Deleted from the server.', 'ok'); loadCloudArchives(); } catch (e) { toast(e.message, 'err'); }
+}
 
 
 
