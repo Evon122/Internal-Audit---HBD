@@ -1189,6 +1189,34 @@ body{background:#f2f5f9!important}
 .ai-key.show{display:block}
 #toast{pointer-events:none!important;visibility:hidden}
 #toast.show{visibility:visible}
+
+/* ═══ v12 ═══ */
+.hdr-btn.cloud{position:relative;font-size:16px}
+.hdr-btn.cloud::after{content:'';position:absolute;right:5px;bottom:5px;width:8px;height:8px;border-radius:99px;background:#94a3b8;border:1.5px solid #223a56}
+.hdr-btn.cloud.ok::after{background:#62ac95}
+.hdr-btn.cloud.busy::after{background:#e6b865;animation:attn 1s infinite}
+.hdr-btn.cloud.err::after{background:#d06a6c}
+.sv{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--c-border)}
+.sv:last-child{border-bottom:0}
+.sv-ic{width:40px;height:40px;border-radius:10px;background:#e7f0e9;color:#4f9a82;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.sv-b{flex:1;min-width:0}
+.sv-n{font-weight:700;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sv-m{font-size:11.5px;color:var(--c-muted);margin-top:2px}
+.sv-m a{color:var(--c-accent)}
+.sv-a{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.muted-p{padding:14px 16px;font-size:12.5px;color:var(--c-muted)}
+.set-col{display:flex;flex-direction:column;gap:8px;align-items:stretch;width:100%;max-width:340px}
+.set-col .set-in{width:100%}
+.resp-ta{width:100%;min-height:120px;padding:9px 12px;border:1.5px solid var(--c-border);border-radius:10px;font-family:inherit;font-size:12.5px;background:#fff;color:var(--c-text)}
+#gas-code{width:100%;height:170px;font-family:Consolas,monospace;font-size:11px;padding:10px;border:1px solid var(--c-border);border-radius:10px;background:#f6f8fb;color:var(--c-text)}
+.steps{margin:0 0 12px 18px;font-size:12.5px;line-height:1.75}
+.dg{display:grid;grid-template-columns:22px 150px 1fr;gap:8px;align-items:baseline;padding:7px 0;border-bottom:1px dashed var(--c-border);font-size:12.5px}
+.dg span{font-weight:800}.dg.ok span{color:#4f9a82}.dg.bad span{color:#c4575a}.dg.na span{color:#94a3b8}
+.dg em{font-style:normal;color:var(--c-muted)}
+.btn-end{background:#4f9a82!important;color:#fff!important;border-color:transparent!important}
+[data-theme=dark] .resp-ta,[data-theme=dark] #gas-code{background:#0c1830;border-color:#263a60;color:var(--c-text)}
+[data-theme=dark] .sv-ic{background:#14302a}
+@media(max-width:960px){.dg{grid-template-columns:22px 1fr}.dg em{grid-column:2}.sv{flex-wrap:wrap}.sv-a{width:100%;justify-content:flex-start;padding-left:52px}}
 </style>
 <script>/*! ExcelJS 19-10-2023 */
 
@@ -1236,12 +1264,9 @@ https://github.com/nodeca/pako/blob/main/LICENSE
  */function i(e){return e>=65&&e<=90||95===e||e>=97&&e<=122||e>=192&&e<=214||e>=216&&e<=246||e>=248&&e<=767||e>=880&&e<=893||e>=895&&e<=8191||e>=8204&&e<=8205||e>=8304&&e<=8591||e>=11264&&e<=12271||e>=12289&&e<=55295||e>=63744&&e<=64975||e>=65008&&e<=65533||e>=65536&&e<=983039}Object.defineProperty(r,"__esModule",{value:!0}),r.NC_NAME_START_CHAR="A-Z_a-z\xc0-\xd6\xd8-\xf6\xf8-\u02ff\u0370-\u037d\u037f-\u1fff\u200c-\u200d\u2070-\u218f\u2c00-\u2fef\u3001-\ud7ff\uf900-\ufdcf\ufdf0-\ufffd\ud800\udc00-\udb7f\udfff",r.NC_NAME_CHAR="-"+r.NC_NAME_START_CHAR+".0-9\xb7\u0300-\u036f\u203f-\u2040",r.NC_NAME_START_CHAR_RE=new RegExp("^["+r.NC_NAME_START_CHAR+"]$","u"),r.NC_NAME_CHAR_RE=new RegExp("^["+r.NC_NAME_CHAR+"]$","u"),r.NC_NAME_RE=new RegExp("^["+r.NC_NAME_START_CHAR+"]["+r.NC_NAME_CHAR+"]*$","u"),r.isNCNameStartChar=i,r.isNCNameChar=function(e){return i(e)||45===e||46===e||e>=48&&e<=57||183===e||e>=768&&e<=879||e>=8255&&e<=8256}},{}]},{},[15])(15)}));
 //# sourceMappingURL=exceljs.bare.min.js.map</script>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#223a56">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Audit Manager">
 </head>
 <body>
 
@@ -1260,6 +1285,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     </div>
   </div>
   <div class="header-right">
+    <button class="hdr-btn cloud off" id="cloud-btn" onclick="syncNow()" title="Cloud sync">&#9729;</button>
     <button class="hdr-btn" onclick="openSettings()" title="Settings">&#9881;</button>
     <div class="hdr-stat">Findings <strong id="hdr-total">0</strong></div>
     <div class="hdr-stat warn hide-mob">Pending <strong id="hdr-pending">0</strong></div>
@@ -1309,6 +1335,9 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   </div>
   <div class="tab" onclick="showTab('summary')">
     <span class="ti">&#128202;</span>Summary
+  </div>
+  <div class="tab" onclick="showTab('saved')">
+    <span class="ti">&#128193;</span>Saved Audits <span class="tab-count" id="tc-saved">0</span>
   </div>
 </div>
 
@@ -1529,6 +1558,10 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       <option value="">All Ratings</option>
       <option>Critical</option><option>Major</option><option>Minor</option><option>Observation</option>
     </select>
+    <select id="flt-scope" class="flt-sel" onchange="setScope(this.value)">
+      <option value="mine">My unit only</option>
+      <option value="all">All units</option>
+    </select>
     <select id="flt-exp" class="flt-sel" onchange="renderAll()">
       <option value="">All (exported or not)</option>
       <option value="new">Not exported yet</option>
@@ -1560,6 +1593,18 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 <!-- ══════════════════════════════════════
      TAB: SUMMARY
 ══════════════════════════════════════ -->
+<div class="page" id="tab-saved">
+  <div class="card" style="margin-bottom:16px">
+    <div class="card-header"><div class="card-title"><div class="icon">&#128193;</div> Saved Audits (this device)</div></div>
+    <div id="saved-list"></div>
+  </div>
+  <div class="card">
+    <div class="card-header"><div class="card-title"><div class="icon">&#9729;</div> Saved Audits in Google Drive</div>
+      <button class="btn btn-ghost btn-sm" onclick="loadCloudArchives()">&#8635; Load list</button></div>
+    <div id="cloud-arch"><p class="muted-p">Tap "Load list" to see audits saved by all your devices and team.</p></div>
+  </div>
+</div>
+
 <div class="page" id="tab-summary">
   <div class="stats-row" id="stats-row"></div>
   <div class="sum-grid" id="sum-charts"></div>
@@ -1605,7 +1650,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       <button class="modal-x" onclick="closeM('clear-modal')">&#215;</button>
     </div>
     <div class="modal-body">
-      <p style="font-size:14px;line-height:1.7;color:var(--c-muted)">This will permanently delete <strong style="color:var(--c-red)">all findings and photos</strong>. This action cannot be undone.</p>
+      <p style="font-size:14px;line-height:1.7;color:var(--c-muted)">This will permanently delete <strong style="color:var(--c-red)">all findings and photos of <span id="clear-unit">your unit</span></strong>. Other units are not touched. This action cannot be undone.</p>
     </div>
     <div class="modal-foot">
       <button class="btn btn-ghost btn-sm" onclick="closeM('clear-modal')">Cancel</button>
@@ -1644,6 +1689,17 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         <div id="ai-prov" style="font-size:11.5px;color:var(--c-muted)"></div>
         <input class="set-in" type="text" id="ai-model" placeholder="Model (optional)" autocomplete="off" oninput="saveAiCfg()">
       </div></div>
+    <div class="set-row" style="align-items:flex-start"><div style="max-width:360px"><h4>&#9729; Cloud sync &amp; team (Google Drive)</h4><p>Keeps phone and PC in sync and saves a safe copy automatically in the admin's Google Drive. The <b>admin key</b> sees all units; a <b>unit key</b> sees only its own unit. <a href="#" onclick="openM('gas-modal');return false">Setup guide (5 min)</a></p></div>
+      <div class="set-col">
+        <input class="set-in" type="text" id="cl-url" placeholder="Google Script web app URL (.../exec)" autocomplete="off">
+        <input class="set-in" type="password" id="cl-key" placeholder="Access key (admin key or unit key)" autocomplete="off">
+        <label class="keep-row" style="margin:0"><input type="checkbox" id="cl-auto" checked> Sync automatically</label>
+        <div class="set-btns"><button class="btn btn-primary btn-sm" onclick="saveCloud()">Connect &amp; test</button><button class="btn btn-outline btn-sm" onclick="syncNow()">&#8635; Sync now</button><button class="btn btn-ghost btn-sm" onclick="disconnectCloud()">Turn off</button></div>
+        <div id="cl-st" style="font-size:11.5px;color:var(--c-muted)"></div>
+      </div></div>
+    <div class="set-row" style="align-items:flex-start"><div style="max-width:360px"><h4>Responsible persons (your unit)</h4><p>Each auditor adds the people of their own unit, one per line, e.g. <i>Name - (Designation)</i>. Only your unit's names are suggested. Optional.</p><p id="resp-unit" style="font-weight:700;color:var(--c-accent)"></p></div>
+      <div class="set-col"><textarea class="resp-ta" id="resp-list" placeholder="Name - (Designation)"></textarea><button class="btn btn-primary btn-sm" onclick="saveRespList()">Save list</button></div></div>
+    <div class="set-row" style="align-items:flex-start;flex-direction:column"><div style="display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><h4>System check</h4><p>Tests camera, voice, AI key, cloud, offline and storage on this phone.</p></div><button class="btn btn-outline btn-sm" onclick="runDiag()">Run check</button></div><div id="diag" style="width:100%"></div></div>
     <div class="set-row"><div><h4>Backup &amp; Restore</h4><p id="stor-info"></p></div>
       <div class="set-btns"><button class="btn btn-primary btn-sm" onclick="backupNow()">&#11015; Backup now</button><button class="btn btn-outline btn-sm" onclick="pickRestore()">&#11014; Restore</button></div></div>
     <div class="set-row"><div><h4>PIN lock</h4><p id="pin-state"></p></div>
@@ -1695,7 +1751,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     </div>
     <div class="x-count" id="x-count"></div>
   </div>
-  <div class="modal-foot"><button class="btn btn-ghost btn-sm" onclick="closeM('exp-modal')">Cancel</button><button class="btn btn-gold btn-sm" id="x-go" onclick="runExport()">&#11015; Export</button></div>
+  <div class="modal-foot"><button class="btn btn-ghost btn-sm" onclick="closeM('exp-modal')">Cancel</button><button class="btn btn-end btn-sm" id="x-end" onclick="askEndAudit()" title="Save the Excel in Saved Audits and clear these findings">&#10004; End Audit &amp; Save</button><button class="btn btn-gold btn-sm" id="x-go" onclick="runExport()">&#11015; Export</button></div>
 </div></div>
 
 <div class="modal-bg hidden" id="rst-modal"><div class="modal">
@@ -1727,6 +1783,238 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   <div class="modal-foot"><button class="btn btn-ghost btn-sm" onclick="closeM('ai-modal')">Cancel</button><button class="btn btn-primary btn-sm" id="ai-ok" onclick="acceptAi()">&#10004; Use this text</button></div>
 </div></div>
 
+<div class="modal-bg hidden" id="end-modal"><div class="modal">
+  <div class="modal-hdr"><h3>&#10004; End audit &amp; save</h3><button class="modal-x" onclick="closeM('end-modal')">&#215;</button></div>
+  <div class="modal-body"><p id="end-info" style="font-size:13.5px;line-height:1.7"></p>
+    <p style="font-size:12px;color:var(--c-muted);margin-top:10px">The Excel also downloads now. You can download or share it again any time from <b>Saved Audits</b>. With Cloud sync on, it is stored in Google Drive too.</p></div>
+  <div class="modal-foot"><button class="btn btn-ghost btn-sm" onclick="closeM('end-modal')">Cancel</button><button class="btn btn-end btn-sm" onclick="doEndAudit()">&#10004; End audit</button></div>
+</div></div>
+
+<div class="modal-bg hidden" id="gas-modal"><div class="modal wide">
+  <div class="modal-hdr"><h3>&#9729; Set up Cloud sync (free)</h3><button class="modal-x" onclick="closeM('gas-modal')">&#215;</button></div>
+  <div class="modal-body scroll">
+    <ol class="steps">
+      <li><b>Admin only, once:</b> on a computer open <b>script.google.com</b> with the admin Google account &rarr; <b>New project</b>.</li>
+      <li>Delete the sample code, tap <b>Copy script</b> below and paste it there. Save.</li>
+      <li>At the top choose the function <b>makeKeys</b> &rarr; <b>Run</b> (allow access). Open <b>Execution log</b>, copy the two lines and replace the <code>ADMIN_KEY</code> and <code>UNIT_KEYS</code> lines with them. Save.</li>
+      <li><b>Deploy &rarr; New deployment</b> &rarr; <b>Web app</b>. Execute as: <b>Me</b>. Who has access: <b>Anyone</b>. Deploy, then copy the <b>Web app URL</b> (ends with <code>/exec</code>).</li>
+      <li>In this app: Settings &rarr; Cloud sync &rarr; paste the URL and the <b>admin key</b> &rarr; Connect &amp; test.</li>
+      <li>Give each unit auditor the same URL and <b>only their unit key</b>. Never share the admin key.</li>
+      <li>To block someone: change that unit's key in the script, Save, then <b>Deploy &rarr; Manage deployments &rarr; Edit &rarr; New version &rarr; Deploy</b>, and send the new key to the right person.</li>
+    </ol>
+    <textarea id="gas-code" readonly>/**
+ * Hirdaramani Audit Manager — Cloud Sync (Google Apps Script)
+ * All data is stored in the Google Drive of the ADMIN who deploys this script,
+ * in a folder called &quot;HB Audit Sync&quot;.
+ *
+ * ACCESS
+ *  - ADMIN_KEY : only the admin. Sees and manages ALL units.
+ *  - UNIT_KEYS : one key per unit. A unit key can only read and write its own
+ *                unit&#x27;s findings, photos and Saved Audits.
+ *
+ * SETUP (admin, once)
+ *  1. Run the function makeKeys once (select it at the top, press Run) and copy
+ *     the random keys from the log into ADMIN_KEY and UNIT_KEYS below. Save.
+ *  2. Deploy &gt; New deployment &gt; Web app
+ *       Execute as: Me      Who has access: Anyone
+ *  3. In the app (Settings &gt; Cloud sync) paste the Web app URL and YOUR admin key.
+ *  4. Give each unit auditor the same URL and ONLY their unit key.
+ *  To block someone: change that unit&#x27;s key here, Save, then Deploy &gt; Manage
+ *  deployments &gt; Edit &gt; Version: New version &gt; Deploy.
+ */
+var ADMIN_KEY = &#x27;CHANGE-ME-ADMIN&#x27;;
+var UNIT_KEYS = {
+  K1: &#x27;CHANGE-ME-K1&#x27;,
+  K2: &#x27;CHANGE-ME-K2&#x27;,
+  K3: &#x27;CHANGE-ME-K3&#x27;,
+  K5: &#x27;CHANGE-ME-K5&#x27;,
+  R1: &#x27;CHANGE-ME-R1&#x27;,
+  R2: &#x27;CHANGE-ME-R2R5&#x27;,
+  R5: &#x27;CHANGE-ME-R2R5&#x27;,
+  R4: &#x27;CHANGE-ME-R4&#x27;
+};
+var ROOT = &#x27;HB Audit Sync&#x27;;
+
+function makeKeys() {
+  var rnd = function () { return Utilities.getUuid().replace(/-/g, &#x27;&#x27;).slice(0, 16); };
+  var r25 = rnd();
+  Logger.log(&quot;var ADMIN_KEY = &#x27;&quot; + rnd() + &quot;&#x27;;&quot;);
+  Logger.log(&quot;var UNIT_KEYS = { K1: &#x27;&quot; + rnd() + &quot;&#x27;, K2: &#x27;&quot; + rnd() + &quot;&#x27;, K3: &#x27;&quot; + rnd() + &quot;&#x27;, K5: &#x27;&quot; + rnd() +
+    &quot;&#x27;, R1: &#x27;&quot; + rnd() + &quot;&#x27;, R2: &#x27;&quot; + r25 + &quot;&#x27;, R5: &#x27;&quot; + r25 + &quot;&#x27;, R4: &#x27;&quot; + rnd() + &quot;&#x27; };&quot;);
+}
+
+function doGet() { return out({ ok: true, app: &#x27;hb-audit-sync&#x27;, v: 2 }); }
+
+function whoIs(key) {
+  if (!key || String(key).indexOf(&#x27;CHANGE-ME&#x27;) === 0) return null;
+  if (key === ADMIN_KEY) return { admin: true, units: [] };
+  var units = Object.keys(UNIT_KEYS).filter(function (u) { return UNIT_KEYS[u] === key; });
+  return units.length ? { admin: false, units: units } : null;
+}
+function codesOf(unitText) {
+  return (String(unitText || &#x27;&#x27;).match(/\(([A-Z]\d+)\)/g) || []).map(function (x) { return x.replace(/[()]/g, &#x27;&#x27;); });
+}
+function allowed(who, item) {
+  if (who.admin) return true;
+  return codesOf(item &amp;&amp; item.unit).some(function (c) { return who.units.indexOf(c) !== -1; });
+}
+
+function doPost(e) {
+  var req;
+  try { req = JSON.parse(e.postData.contents); } catch (x) { return out({ ok: false, error: &#x27;Bad request&#x27; }); }
+  if (String(ADMIN_KEY).indexOf(&#x27;CHANGE-ME&#x27;) === 0) return out({ ok: false, error: &#x27;Admin has not set the keys in the script yet&#x27; });
+  var who = whoIs(req &amp;&amp; req.key);
+  if (!who) return out({ ok: false, error: &#x27;Wrong access key&#x27; });
+  try {
+    switch (req.action) {
+      case &#x27;hello&#x27;:         return out({ ok: true, time: Date.now(), role: who.admin ? &#x27;admin&#x27; : &#x27;unit&#x27;, units: who.units });
+      case &#x27;missingPhotos&#x27;: return out({ ok: true, missing: missingPhotos(req.pids || []) });
+      case &#x27;putPhoto&#x27;:      putPhoto(req.pid, req.data); return out({ ok: true });
+      case &#x27;getPhotos&#x27;:     return out({ ok: true, photos: getPhotos(who, req.pids || []) });
+      case &#x27;sync&#x27;:          return out(sync(who, req));
+      case &#x27;putArchive&#x27;:    return out({ ok: true, url: putArchive(who, req.name, req.b64) });
+      case &#x27;listArchives&#x27;:  return out({ ok: true, items: listArchives(who) });
+      case &#x27;getArchive&#x27;:    return out({ ok: true, b64: getArchive(who, req.id) });
+    }
+    return out({ ok: false, error: &#x27;Unknown action&#x27; });
+  } catch (err) {
+    return out({ ok: false, error: String(err) });
+  }
+}
+
+function out(o) {
+  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}
+function getOrCreate(parent, name) {
+  var it = parent.getFoldersByName(name);
+  return it.hasNext() ? it.next() : parent.createFolder(name);
+}
+function folder(name) {
+  var root = getOrCreate(DriveApp.getRootFolder(), ROOT);
+  return name ? getOrCreate(root, name) : root;
+}
+function readDb() {
+  var f = folder(), it = f.getFilesByName(&#x27;db.json&#x27;);
+  var file = it.hasNext() ? it.next() : f.createFile(&#x27;db.json&#x27;, &#x27;{&quot;items&quot;:{},&quot;config&quot;:null}&#x27;, &#x27;application/json&#x27;);
+  var db = JSON.parse(file.getBlob().getDataAsString() || &#x27;{}&#x27;);
+  db.items = db.items || {};
+  return { file: file, db: db };
+}
+
+function missingPhotos(pids) {
+  var have = {}, it = folder(&#x27;photos&#x27;).getFiles();
+  while (it.hasNext()) have[it.next().getName()] = 1;
+  return pids.filter(function (p) { return !have[p + &#x27;.img&#x27;]; });
+}
+function putPhoto(pid, data) {
+  if (!/^[a-z0-9]{8,64}$/i.test(pid)) throw &#x27;Bad photo id&#x27;;
+  var f = folder(&#x27;photos&#x27;);
+  if (f.getFilesByName(pid + &#x27;.img&#x27;).hasNext()) return;
+  var m = String(data).match(/^data:([^;]+);base64,(.*)$/);
+  if (!m) throw &#x27;Bad photo data&#x27;;
+  f.createFile(Utilities.newBlob(Utilities.base64Decode(m[2]), m[1], pid + &#x27;.img&#x27;));
+}
+function getPhotos(who, pids) {
+  var ok = null;
+  if (!who.admin) {           // unit keys may only fetch photos of their own unit&#x27;s findings
+    ok = {};
+    var db = readDb().db;
+    Object.keys(db.items).forEach(function (k) {
+      var it = db.items[k];
+      if (!it.deleted &amp;&amp; allowed(who, it)) (it.pids || []).forEach(function (p) { ok[p] = 1; });
+    });
+  }
+  var f = folder(&#x27;photos&#x27;), res = {};
+  pids.slice(0, 12).forEach(function (p) {
+    if (ok &amp;&amp; !ok[p]) return;
+    var it = f.getFilesByName(p + &#x27;.img&#x27;);
+    if (it.hasNext()) {
+      var b = it.next().getBlob();
+      res[p] = &#x27;data:&#x27; + b.getContentType() + &#x27;;base64,&#x27; + Utilities.base64Encode(b.getBytes());
+    }
+  });
+  return res;
+}
+
+function sync(who, req) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    var r = readDb(), db = r.db;
+    (req.items || []).forEach(function (it) {
+      if (!allowed(who, it)) return;
+      var cur = db.items[it.id];
+      if (cur &amp;&amp; !cur.deleted &amp;&amp; !allowed(who, cur)) return;
+      if (!cur || (it.updatedAt || 0) &gt; (cur.updatedAt || 0)) db.items[it.id] = it;
+    });
+    var tombs = req.tombs || {};
+    Object.keys(tombs).forEach(function (id) {
+      var cur = db.items[id];
+      if (cur &amp;&amp; !cur.deleted &amp;&amp; !allowed(who, cur)) return;
+      if (!cur || tombs[id] &gt;= (cur.updatedAt || 0)) db.items[id] = { id: Number(id) || id, deleted: true, updatedAt: tombs[id], unit: cur ? cur.unit : &#x27;&#x27; };
+    });
+    // config: shared templates; responsible-person lists are kept per unit
+    var inc = req.config;
+    if (inc) {
+      db.config = db.config || { resp: {}, templates: [], updatedAt: 0 };
+      if (typeof db.config.resp !== &#x27;object&#x27; || Array.isArray(db.config.resp)) db.config.resp = {};
+      var newer = (inc.updatedAt || 0) &gt; (db.config.updatedAt || 0);
+      if (newer) {
+        if (inc.resp &amp;&amp; typeof inc.resp === &#x27;object&#x27; &amp;&amp; !Array.isArray(inc.resp)) {
+          Object.keys(inc.resp).forEach(function (u) { if (allowed(who, { unit: u })) db.config.resp[u] = inc.resp[u]; });
+        }
+        if (who.admin &amp;&amp; Array.isArray(inc.templates)) db.config.templates = inc.templates;
+        db.config.updatedAt = inc.updatedAt;
+      }
+    }
+    r.file.setContent(JSON.stringify(db));
+    var items = Object.keys(db.items).map(function (k) { return db.items[k]; })
+      .filter(function (it) { return allowed(who, it) || (it.deleted &amp;&amp; !it.unit); });
+    var cfg = null;
+    if (db.config) {
+      var resp = {};
+      Object.keys(db.config.resp || {}).forEach(function (u) { if (allowed(who, { unit: u })) resp[u] = db.config.resp[u]; });
+      cfg = { resp: resp, templates: db.config.templates || [], updatedAt: db.config.updatedAt || 0 };
+    }
+    return { ok: true, items: items, config: cfg, time: Date.now(), role: who.admin ? &#x27;admin&#x27; : &#x27;unit&#x27; };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function archiveAllowed(who, name) {
+  if (who.admin) return true;
+  var head = String(name || &#x27;&#x27;).split(&#x27;Internal Audit&#x27;)[0];
+  return who.units.some(function (u) { return head.indexOf(u) !== -1; });
+}
+function putArchive(who, name, b64) {
+  if (!archiveAllowed(who, name)) throw &#x27;You can only save audits of your own unit&#x27;;
+  var blob = Utilities.newBlob(Utilities.base64Decode(b64),
+    &#x27;application/vnd.openxmlformats-officedocument.spreadsheetml.sheet&#x27;, String(name || &#x27;Audit.xlsx&#x27;));
+  return folder(&#x27;Saved Audits&#x27;).createFile(blob).getUrl();
+}
+function listArchives(who) {
+  var it = folder(&#x27;Saved Audits&#x27;).getFiles(), res = [];
+  while (it.hasNext()) {
+    var x = it.next();
+    if (!archiveAllowed(who, x.getName())) continue;
+    res.push({ id: x.getId(), name: x.getName(), url: x.getUrl(), date: x.getDateCreated().getTime(), size: x.getSize() });
+  }
+  return res.sort(function (a, b) { return b.date - a.date; });
+}
+function getArchive(who, id) {
+  var x = DriveApp.getFileById(id);
+  var inFolder = false, ps = x.getParents();
+  while (ps.hasNext()) if (ps.next().getId() === folder(&#x27;Saved Audits&#x27;).getId()) inFolder = true;
+  if (!inFolder || !archiveAllowed(who, x.getName())) throw &#x27;Not allowed&#x27;;
+  return Utilities.base64Encode(x.getBlob().getBytes());
+}
+</textarea>
+    <div style="margin-top:8px"><button class="btn btn-primary btn-sm" onclick="copyGas()">&#128203; Copy script</button></div>
+    <p style="font-size:11.5px;color:var(--c-muted);margin-top:10px">Data is stored in a folder called "HB Audit Sync" in the admin's Google Drive. Unit auditors can only sync, see and download their own unit. Only the admin key can see all units.</p>
+  </div>
+</div></div>
+
 <div id="lock"><div class="lock-box"><div style="font-size:38px">&#128274;</div><h2>Audit Manager locked</h2><p>Enter your PIN to continue</p>
   <input type="password" id="lock-in" inputmode="numeric" maxlength="8" autocomplete="off"><div class="lock-err" id="lock-err"></div>
   <button class="btn btn-primary btn-full" onclick="tryUnlock()">Unlock</button></div></div>
@@ -1739,7 +2027,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 // ═══════════════════════════════════
 var STORE      = 'hird_v6';
 var DB_NAME    = 'HirdaramaniAuditDB';
-var DB_VERSION = 1;
+var DB_VERSION = 2;
 var DB_STORE   = 'findings';
 var idb        = null;   // IndexedDB instance
 
@@ -1755,6 +2043,9 @@ function openDB() {
       }
       if (!db.objectStoreNames.contains('meta')) {
         db.createObjectStore('meta', { keyPath: 'key' });
+      }
+      if (!db.objectStoreNames.contains('archives')) {
+        db.createObjectStore('archives', { keyPath: 'id' });
       }
     };
     req.onsuccess = function(e) { idb = e.target.result; resolve(idb); };
@@ -1908,12 +2199,15 @@ function saveStore() {
 }
 
 function saveOneFinding(f) {
+  f.updatedAt = Date.now();
+  if (typeof scheduleSync === 'function') scheduleSync();
   idbPut(DB_STORE, f).catch(function(e) {
     toast('Save error: ' + e.message, 'err');
   });
 }
 
 function deleteOneFinding(id) {
+  if (typeof addTomb === 'function') { addTomb(id); scheduleSync(); }
   idbDelete(DB_STORE, id).catch(function(e) {
     console.warn('Delete error:', e);
   });
@@ -1933,6 +2227,7 @@ function onAuditorChange() {
   globalAuditor = v;
   idbPut('meta', { key:'auditor', value: v }).catch(function(){});
   showChip(v);
+  refreshSuggestions(); renderAll();
 }
 
 function showChip(name) {
@@ -1959,7 +2254,7 @@ function changeAuditor() {
 // ═══════════════════════════════════
 var curTab = 'entry';
 function showTab(t, fromPop) {
-  var names = ['entry','list','summary'];
+  var names = ['entry','list','summary','saved'];
   if (!fromPop && t !== curTab) { try { history.pushState({ tab: t }, '', '#' + t); } catch (e) {} }
   curTab = t;
   window.scrollTo(0, 0);
@@ -2077,8 +2372,16 @@ function doDelete() {
   deleteOneFinding(delId);
   renderAll(); closeM('del-modal'); toast('Finding deleted.', 'ok');
 }
-function confirmClear() { openM('clear-modal'); }
-function doClear() { findings = []; clearAllFindings(); resetForm(); renderAll(); closeM('clear-modal'); toast('All findings cleared.', 'ok'); }
+function confirmClear() { document.getElementById('clear-unit').textContent = curUnit() || 'all units'; openM('clear-modal'); }
+function doClear() {
+  var u = curUnit();
+  var del = findings.filter(function(f){ return !u || f.unit === u; });
+  del.forEach(function(f){ addTomb(f.id); idbDelete(DB_STORE, f.id).catch(function(){}); });
+  var ids = {}; del.forEach(function(f){ ids[f.id] = 1; });
+  findings = findings.filter(function(f){ return !ids[f.id]; });
+  scheduleSync(); resetForm(); renderAll(); closeM('clear-modal');
+  toast(del.length + ' findings cleared' + (u ? ' for ' + u : '') + '.', 'ok');
+}
 
 // ═══════════════════════════════════
 // RENDER
@@ -2167,8 +2470,8 @@ function fiCard(f) {
   var thumb = ph.length
     ? '<div class="fi-thumb"><img src="' + ph[0] + '" alt="">' + (ph.length > 1 ? '<span class="fi-pc">' + ph.length + '</span>' : '') + '</div>'
     : '<div class="fi-thumb" style="background:var(--c-navy-lt);color:var(--c-accent);font-size:18px">&#128203;</div>';
-  var um = (f.unit || '').match(/\(([^)]+)\)/);
-  var us = um ? um[1] : (f.unit || '').slice(0,6);
+  var um = (f.unit || '').match(/\(([A-Z]\d+)\)/g);
+  var us = um ? um.map(function(x){ return x.replace(/[()]/g, ''); }).join('/') : (f.unit || '').slice(0,6);
   var picked = bulkMode && selIds[f.id];
   var click = bulkMode ? 'toggleSel(' + f.id + ')' : 'editFinding(' + f.id + ')';
   return '<div class="fi r-' + (f.rating || '') + (editId === f.id && !bulkMode ? ' sel' : '') + (bulkMode ? ' bulk' : '') + (picked ? ' picked' : '') + '" onclick="' + click + '">' +
@@ -2277,7 +2580,7 @@ function exportExcel() {
   setTimeout(buildXlsx, 80);
 }
 
-async function buildXlsx(list) {
+async function buildXlsx(list, opts) {
   list = list || findings;
   try {
     var wb = new ExcelJS.Workbook();
@@ -2300,6 +2603,7 @@ async function buildXlsx(list) {
     var fname = a.download, furl = a.href;
     lastUrl = furl;
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    if (opts && opts.endAudit) { await finishEndAudit(list, buffer, fname, furl); return; }
     var photoCount = 0;
     var stamp = new Date().toISOString();
     list.forEach(function(f){ photoCount += getPhotos(f).length; f.exportedAt = stamp; saveOneFinding(f); });
@@ -2315,9 +2619,10 @@ async function buildXlsx(list) {
 function exportName(list) {
   var codes = [], months = {};
   list.forEach(function(f) {
-    var m = (f.unit || '').match(/\(([^)]+)\)/);
-    var code = m ? m[1].trim() : '';
-    if (code && codes.indexOf(code) === -1) codes.push(code);
+    ((f.unit || '').match(/\(([A-Z]\d+)\)/g) || []).forEach(function(x) {
+      var code = x.replace(/[()]/g, '');
+      if (codes.indexOf(code) === -1) codes.push(code);
+    });
     if (f.date) {
       var d = new Date(f.date + 'T00:00:00');
       if (!isNaN(d)) { var mn = d.toLocaleDateString('en-GB', { month:'long', year:'numeric' }); months[mn] = (months[mn] || 0) + 1; }
@@ -2525,8 +2830,8 @@ function localISO(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '
 function todayISO() { return localISO(new Date()); }
 
 function nextNum() {
-  var m = 0;
-  findings.forEach(function(f) { if ((f.num || 0) > m) m = f.num; });
+  var m = 0, u = (typeof curUnit === 'function') ? curUnit() : '';
+  (window._allFindings || findings).forEach(function(f) { if ((!u || f.unit === u) && (f.num || 0) > m) m = f.num; });
   return m + 1;
 }
 
@@ -2626,9 +2931,10 @@ function restoreDraft() {
 
 // ── Suggestions for Area / Location / Responsible ──
 function refreshSuggestions() {
-  function fill(id, defaults, key) {
+  var cu = curUnit();
+  function fill(id, defaults, key, mineOnly) {
     var seen = {}, out = [];
-    findings.slice().reverse().map(function(f) { return f[key]; }).concat(defaults).forEach(function(v) {
+    findings.filter(function(f) { return !mineOnly || !cu || f.unit === cu; }).reverse().map(function(f) { return f[key]; }).concat(defaults).forEach(function(v) {
       v = (v || '').trim();
       if (!v) return;
       var k = v.toLowerCase();
@@ -2643,8 +2949,8 @@ function refreshSuggestions() {
     }).join('');
   }
   fill('dl-area', DEFAULT_AREAS, 'area');
-  fill('dl-loc', ["Behind Band-2 & Band-3", "5th Floor, South Side Stair", "Pocket Setter", "Band No. 26 Input Area", "Rooftop", "Finishing Floor", "Warehouse"], 'location');
-  fill('dl-resp', ["Rangana Karunarathna - (Factory Manager)", "Jalitha Herath - (Factory Manager)", "Khairul Islam - (APM 1-9)", "Azim Hossen - (APM 10-18)", "Suranga Jayaweera - (Sr. Manager - MNT)", "Masud Rana - (Manager - MNT)", "Ankan Chakraborty - (Sr. Executive - MNT)", "Kamal Wickremesinghe - (AGM - Finishing)", "Joynal Abedin - (Asst. Manager - Finishing)", "Mozaher Al Haque - (Sr. Executive - Store)", "Sajith Lakmal - (Manager - IE)", "Nurul Islam - (Asst. Manager - Work Study)", "Ali Akber - (In-Charge - Warehouse)"], 'resp');
+  fill('dl-loc', ['Rooftop', 'Stair', 'Cutting Floor', 'Sewing Floor', 'Finishing Floor', 'Warehouse'], 'location', true);
+  fill('dl-resp', respForUnit(), 'resp', true);
 }
 
 // ── Summary charts ──
@@ -2918,9 +3224,10 @@ function toggleBulk() {
 function toggleSel(id) { if (selIds[id]) delete selIds[id]; else selIds[id] = true; renderAll(); }
 function selAll() {
   var vis = document.querySelectorAll('#full-list .fi');
-  var all = findings.length && Object.keys(selIds).length === findings.length;
+  var vis = scopeList(findings);
+  var all = vis.length && Object.keys(selIds).length === vis.length;
   selIds = {};
-  if (!all) findings.forEach(function(f) { selIds[f.id] = true; });
+  if (!all) vis.forEach(function(f) { selIds[f.id] = true; });
   renderAll();
 }
 function updateBulkBar() {
@@ -2944,7 +3251,7 @@ function bulkStatus(s) {
 function loadTemplates() {
   return idbGet('meta', 'templates').then(function(m) { templates = (m && m.value) || []; }).catch(function() {});
 }
-function saveTemplates() { idbPut('meta', { key:'templates', value: templates }).catch(function() {}); }
+function saveTemplates() { idbPut('meta', { key:'templates', value: templates }).catch(function() {}); if (typeof cfgTouch === 'function') cfgTouch(); }
 function openTemplates() { renderTemplates(); openM('tpl-modal'); }
 function renderTemplates() {
   var all = templates.map(function(t, i) { return { t:t, src:'u', i:i }; }).concat(BUILTIN_TPL.map(function(t, i) { return { t:t, src:'b', i:i }; }));
@@ -3114,7 +3421,7 @@ function acceptAi() {
 // ── Backup / Restore ──
 var pendingRestore = null;
 function backupNow() {
-  var data = { app: 'hirdaramani-audit', version: 9, created: new Date().toISOString(), auditor: globalAuditor, templates: templates, findings: findings };
+  var data = { app: 'hirdaramani-audit', version: 12, resp: RESP_LIST, created: new Date().toISOString(), auditor: globalAuditor, templates: templates, findings: findings };
   var blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
   var a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -3151,6 +3458,7 @@ function doRestore(mode) {
     findings = Object.keys(map).map(function(k) { return map[k]; }).sort(function(a, b) { return (a.num || 0) - (b.num || 0); });
     return Promise.all(findings.map(function(f) { return idbPut(DB_STORE, f); }));
   }).then(function() {
+    if (pendingRestore.resp) { RESP_LIST = normResp(pendingRestore.resp); idbPut('meta', { key:'resplist', value: RESP_LIST }).catch(function(){}); }
     if (pendingRestore.templates && pendingRestore.templates.length && mode === 'replace') { templates = pendingRestore.templates; saveTemplates(); }
     pendingRestore = null; closeM('rst-modal'); resetForm(); renderAll();
     toast('Restored. Now ' + findings.length + ' findings.', 'ok');
@@ -3174,6 +3482,7 @@ function exportExcel() {
   ['x-status'].forEach(function(id) { document.getElementById(id).value = ''; });
   document.getElementById('x-from').value = ''; document.getElementById('x-to').value = '';
   document.getElementById('x-new').checked = false;
+  if (curUnit() && units[curUnit()]) sel.value = curUnit();
   updateXCount(); openM('exp-modal');
 }
 function exportList() {
@@ -3188,6 +3497,7 @@ function updateXCount() {
   var n = exportList().length;
   document.getElementById('x-count').textContent = n + ' finding' + (n === 1 ? '' : 's') + ' will be exported';
   document.getElementById('x-go').disabled = !n;
+  document.getElementById('x-end').disabled = !n;
 }
 function runExport() {
   var list = exportList(); if (!list.length) return;
@@ -3214,7 +3524,7 @@ function syncSeg() {
   document.getElementById('btn-lock').style.display = hasPin ? '' : 'none';
 }
 function openSettings() {
-  syncSeg(); syncAi();
+  syncSeg(); syncAi(); syncCfgUi();
   if (navigator.storage && navigator.storage.estimate) {
     navigator.storage.estimate().then(function(e) {
       document.getElementById('stor-info').textContent = findings.length + ' findings · about ' + Math.round((e.usage || 0) / 1048576) + ' MB used';
@@ -3235,7 +3545,7 @@ var BN = {
   'Findings Overview':'ফাইন্ডিং ওভারভিউ','Status & Closure':'স্ট্যাটাস ও সমাধান','Top Categories':'শীর্ষ ক্যাটাগরি','Settings':'সেটিংস','Templates':'টেমপ্লেট',
   'Backup now':'ব্যাকআপ নিন','Restore':'রিস্টোর','Dark mode':'ডার্ক মোড','Language':'ভাষা','Voice typing language':'ভয়েস টাইপিং ভাষা','Select':'সিলেক্ট',
   'Keep date, area & location for the next finding':'পরের ফাইন্ডিং-এর জন্য তারিখ, এরিয়া ও লোকেশন রাখুন','Auditor Session':'অডিটর সেশন','Change':'পরিবর্তন',
-  'Export':'এক্সপোর্ট','Clear All':'সব মুছুন','Delete':'মুছুন','Save':'সেভ','Unit':'ইউনিট','No findings yet':'এখনো কোনো ফাইন্ডিং নেই'
+  'Export':'এক্সপোর্ট','Saved Audits':'সংরক্ষিত অডিট','Clear All':'সব মুছুন','Delete':'মুছুন','Save':'সেভ','Unit':'ইউনিট','No findings yet':'এখনো কোনো ফাইন্ডিং নেই'
 };
 function applyLang() {
   var tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
@@ -3285,7 +3595,7 @@ async function tryUnlock() {
 }
 
 var _renderAllBase = renderAll;
-renderAll = function() { _renderAllBase(); updateBkBanner(); updateBulkBar(); if (LANG === 'bn') applyLang(); };
+renderAll = function() { _renderAllBase(); if (curTab === 'saved' && typeof renderSaved === 'function') renderSaved(); updateBkBanner(); updateBulkBar(); if (LANG === 'bn') applyLang(); };
 
 window.addEventListener('popstate', function(e) {
   var t = (e.state && e.state.tab) || 'entry';
@@ -3314,6 +3624,376 @@ function initV9() {
   if (LANG === 'bn') applyLang();
 }
 initV9();
+// ═══════════════════════════════════════════════
+// v12: Saved Audits, Cloud sync (Google Drive), team lists, system check
+// ═══════════════════════════════════════════════
+var RESP_LIST = {};   // { unit: [ 'Name - (Designation)', ... ] } — each unit keeps its own list
+function curUnit() { return (globalAuditor && AUDITORS[globalAuditor]) ? AUDITORS[globalAuditor].unit : ''; }
+function respForUnit() { var l = RESP_LIST ? RESP_LIST[curUnit()] : null; return Array.isArray(l) ? l : []; }
+function normResp(v) { if (Array.isArray(v)) { var o = {}; if (v.length && curUnit()) o[curUnit()] = v; return o; } return (v && typeof v === 'object') ? v : {}; }
+var syncing = false, syncAgain = false, syncTimer = null;
+
+function lsGet(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
+function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+// ── Tombstones (deleted findings, so other devices delete them too) ──
+function getTombs() { return lsGet('hird_tombs', {}); }
+function addTomb(id) { var t = getTombs(); t[id] = Date.now(); lsSet('hird_tombs', t); }
+
+// ── Shared config: responsible persons + custom templates ──
+function cfgTouch() { lsSet('hird_cfgtime', Date.now()); scheduleSync(); }
+function localConfig() { return { resp: RESP_LIST, templates: templates, updatedAt: lsGet('hird_cfgtime', 0) }; }
+function applyConfig(c) {
+  if (!c) return;
+  if (c.resp) { RESP_LIST = normResp(c.resp); idbPut('meta', { key: 'resplist', value: RESP_LIST }).catch(function () {}); }
+  if (Array.isArray(c.templates)) { var nm = {}; c.templates.forEach(function (t) { nm[t.name] = 1; }); templates = c.templates.concat(templates.filter(function (t) { return !nm[t.name]; })); idbPut('meta', { key: 'templates', value: templates }).catch(function () {}); }
+  lsSet('hird_cfgtime', c.updatedAt || 0);
+}
+function saveRespList() {
+  var u = curUnit();
+  if (!u) { toast('Select your auditor name first, so the list is saved for your unit.', 'err'); return; }
+  var list = document.getElementById('resp-list').value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+  RESP_LIST[u] = list;
+  idbPut('meta', { key: 'resplist', value: RESP_LIST }).catch(function () {});
+  cfgTouch(); refreshSuggestions();
+  toast(list.length + ' names saved for ' + u + '.', 'ok');
+}
+
+// ═══ SAVED AUDITS (End Audit) ═══
+function askEndAudit() {
+  var n = exportList().length; if (!n) return;
+  var us = {}; exportList().forEach(function(f){ us[f.unit || ''] = 1; });
+  if (Object.keys(us).length > 1) { toast('Choose one Unit to end an audit (findings of other units must stay).', 'err'); document.getElementById('x-unit').focus(); return; }
+  var only = Object.keys(us)[0];
+  if (curUnit() && only !== curUnit() && !confirm('These findings belong to ' + only + ', not your unit. End that audit anyway?')) return;
+  document.getElementById('end-info').textContent = n + ' finding' + (n === 1 ? '' : 's') + ' (with photos) will be saved as one Excel file in "Saved Audits" and then cleared from your working list.';
+  closeM('exp-modal'); openM('end-modal');
+}
+function doEndAudit() {
+  var list = exportList(); if (!list.length) return;
+  closeM('end-modal');
+  setOverlay(true, 'Preparing...', 5);
+  setTimeout(function () { buildXlsx(list, { endAudit: true }); }, 80);
+}
+function bufToB64(buf) {
+  var bytes = new Uint8Array(buf), s = '', CH = 0x8000;
+  for (var i = 0; i < bytes.length; i += CH) s += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+  return btoa(s);
+}
+async function finishEndAudit(list, buffer, fname, furl) {
+  var units = {}; list.forEach(function (f) { if (f.unit) units[f.unit] = 1; });
+  var rec = { id: Date.now(), name: fname, created: new Date().toISOString(), count: list.length,
+              units: Object.keys(units).join(', '), size: buffer.byteLength, data: buffer, cloudUrl: '' };
+  await idbPut('archives', rec);
+  var ids = {}; list.forEach(function (f) { ids[f.id] = 1; });
+  findings = findings.filter(function (f) { return !ids[f.id]; });
+  for (var i = 0; i < list.length; i++) { await idbDelete(DB_STORE, list[i].id); addTomb(list[i].id); }
+  resetForm(); renderAll();
+  showExpDone('Audit closed ✔', '"' + fname + '" is saved in Saved Audits. ' + list.length + ' findings were cleared from the working list.', furl, fname);
+  if (cloudOn()) {
+    try {
+      var r = await cloudCall({ action: 'putArchive', name: fname, b64: bufToB64(buffer) });
+      rec.cloudUrl = r.url; await idbPut('archives', rec);
+      toast('Saved Audit also stored in Google Drive.', 'ok');
+    } catch (e) { toast('Drive upload failed: ' + e.message + ' (file is still saved on this device)', 'err'); }
+    scheduleSync(true);
+  }
+  if (curTab === 'saved') renderSaved();
+}
+function fmtSize(b) { return b > 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB'; }
+function renderSaved() {
+  var box = document.getElementById('saved-list'); if (!box) return;
+  idbGetAll('archives').then(function (arr) {
+    arr.sort(function (a, b) { return b.id - a.id; });
+    document.getElementById('tc-saved').textContent = arr.length;
+    if (!arr.length) {
+      box.innerHTML = '<div class="empty-state"><div class="empty-icon">&#128193;</div><h3>No saved audits yet</h3><p>When an audit is finished, open <b>Export Excel</b> and tap <b>End Audit &amp; Save</b>. The Excel file is kept here and the findings are cleared.</p></div>';
+      return;
+    }
+    box.innerHTML = arr.map(function (a) {
+      return '<div class="sv">' +
+        '<div class="sv-ic">&#128196;</div>' +
+        '<div class="sv-b"><div class="sv-n">' + esc(a.name) + '</div>' +
+        '<div class="sv-m">' + new Date(a.created).toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' }) +
+        ' &middot; ' + a.count + ' findings &middot; ' + fmtSize(a.size) + (a.units ? ' &middot; ' + esc(a.units) : '') +
+        (a.cloudUrl ? ' &middot; ' + (lsGet('hird_role', '') !== 'admin' ? '&#9729; in Drive' : '<a href="' + esc(a.cloudUrl) + '" target="_blank" rel="noopener">&#9729; in Drive</a>') : '') + '</div></div>' +
+        '<div class="sv-a">' +
+          '<button class="btn btn-primary btn-xs" onclick="dlArchive(' + a.id + ')">&#11015; Download</button>' +
+          (navigator.share ? '<button class="btn btn-ghost btn-xs" onclick="shareArchive(' + a.id + ')">&#10150; Share</button>' : '') +
+          '<button class="btn btn-ghost btn-xs" style="color:var(--c-red)" onclick="delArchive(' + a.id + ')">&#128465;</button>' +
+        '</div></div>';
+    }).join('');
+  }).catch(function (e) { box.innerHTML = '<p style="padding:16px">Could not read saved audits: ' + esc(e.message) + '</p>'; });
+}
+function archBlob(a) { return new Blob([a.data], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }); }
+function dlArchive(id) {
+  idbGet('archives', id).then(function (a) {
+    if (!a) return;
+    var url = URL.createObjectURL(archBlob(a)), l = document.createElement('a');
+    l.href = url; l.download = a.name; document.body.appendChild(l); l.click(); document.body.removeChild(l);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+  });
+}
+function shareArchive(id) {
+  idbGet('archives', id).then(function (a) {
+    if (!a) return;
+    var file = new File([archBlob(a)], a.name, { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) navigator.share({ files: [file], title: a.name }).catch(function () {});
+    else { toast('Sharing files is not supported here. Use Download.', 'err'); }
+  });
+}
+function delArchive(id) {
+  if (!confirm('Delete this saved audit from this device?' )) return;
+  idbDelete('archives', id).then(renderSaved);
+}
+async function dlCloudArchive(id, name) {
+  try {
+    toast('Downloading from Google Drive...', 'ok');
+    var r = await cloudCall({ action: 'getArchive', id: id });
+    var bin = atob(r.b64), u8 = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    var url = URL.createObjectURL(new Blob([u8], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+    var l = document.createElement('a'); l.href = url; l.download = name; document.body.appendChild(l); l.click(); document.body.removeChild(l);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+  } catch (e) { toast('Download failed: ' + e.message, 'err'); }
+}
+function loadCloudArchives() {
+  var box = document.getElementById('cloud-arch');
+  if (!cloudOn()) { box.innerHTML = '<p class="muted-p">Connect Cloud sync in &#9881; Settings to see audits saved by every device and team member.</p>'; return; }
+  box.innerHTML = '<p class="muted-p">Loading from Google Drive...</p>';
+  cloudCall({ action: 'listArchives' }).then(function (r) {
+    box.innerHTML = r.items.length ? r.items.map(function (x) {
+      return '<div class="sv"><div class="sv-ic">&#9729;</div><div class="sv-b"><div class="sv-n">' + esc(x.name) + '</div><div class="sv-m">' +
+        new Date(x.date).toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' }) + ' &middot; ' + fmtSize(x.size) + '</div></div>' +
+        '<div class="sv-a"><button class="btn btn-primary btn-xs" onclick="dlCloudArchive(\'' + esc(x.id) + '\',\'' + esc(x.name).replace(/'/g, '') + '\')">&#11015; Download</button>' +
+        (lsGet('hird_role', '') === 'admin' ? '<a class="btn btn-ghost btn-xs" href="' + esc(x.url) + '" target="_blank" rel="noopener">Open in Drive</a>' : '') + '</div></div>';
+    }).join('') : '<p class="muted-p">No audits in Google Drive yet.</p>';
+  }).catch(function (e) { box.innerHTML = '<p class="muted-p" style="color:var(--c-red)">' + esc(e.message) + '</p>'; });
+}
+
+// ═══ CLOUD SYNC (Google Apps Script in the user's own Drive) ═══
+function cloudCfg() { return lsGet('hird_cloud', { url: '', key: '', auto: true }); }
+function cloudOn() { var c = cloudCfg(); return !!(c.url && c.key); }
+async function cloudCall(body) {
+  var c = cloudCfg(); body.key = c.key;
+  var r;
+  try {
+    r = await fetch(c.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), redirect: 'follow' });
+  } catch (e) { throw new Error(navigator.onLine ? 'Cannot reach Google Script (check the URL and that access is "Anyone")' : 'No internet'); }
+  var t = await r.text(), d;
+  try { d = JSON.parse(t); } catch (e) { throw new Error('Unexpected reply from Google Script. Check the URL ends with /exec and access is "Anyone".'); }
+  if (!d.ok) throw new Error(d.error || 'Cloud error');
+  if (d.role) { lsSet('hird_role', d.role); if (d.units) lsSet('hird_units', d.units); }
+  return d;
+}
+async function photoId(data) {
+  try {
+    var b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(data));
+    return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('').slice(0, 40);
+  } catch (e) {
+    var h1 = 0x811c9dc5, h2 = 5381;
+    for (var i = 0; i < data.length; i++) { var c = data.charCodeAt(i); h1 = Math.imul(h1 ^ c, 16777619); h2 = ((h2 << 5) + h2 + c) | 0; }
+    return ('00000000' + (h1 >>> 0).toString(16)).slice(-8) + ('00000000' + (h2 >>> 0).toString(16)).slice(-8) + data.length.toString(16);
+  }
+}
+function metaOf(f) {
+  var m = {};
+  Object.keys(f).forEach(function (k) { if (k !== 'photos' && k !== 'photo') m[k] = f[k]; });
+  return m;
+}
+function setCloud(state, msg) {
+  var b = document.getElementById('cloud-btn'); if (!b) return;
+  b.className = 'hdr-btn cloud ' + state;
+  var last = lsGet('hird_lastsync', 0);
+  var tip = state === 'off' ? 'Cloud sync is off (tap to set up)' :
+            state === 'busy' ? (msg || 'Syncing...') :
+            state === 'err' ? ('Sync problem: ' + (msg || '')) :
+            ((lsGet('hird_role', '') === 'admin' ? 'Admin (all units) \u00b7 ' : lsGet('hird_role', '') === 'unit' ? ('Unit ' + lsGet('hird_units', []).join('/') + ' \u00b7 ') : '') + 'Synced' + (last ? ' ' + new Date(last).toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit' }) : ''));
+  b.title = tip;
+  var st = document.getElementById('cl-st'); if (st) { st.textContent = tip; st.style.color = state === 'err' ? 'var(--c-red)' : 'var(--c-muted)'; }
+}
+function scheduleSync(soon) {
+  if (!cloudOn() || !cloudCfg().auto) return;
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(function () { if (navigator.onLine) syncNow(true); }, soon ? 500 : 5000);
+}
+async function syncNow(silent) {
+  if (!cloudOn()) { if (!silent) openSettings(); setCloud('off'); return; }
+  if (syncing) { syncAgain = true; return; }
+  syncing = true; setCloud('busy');
+  try {
+    // 1. photo ids
+    for (var i = 0; i < findings.length; i++) {
+      var f = findings[i], ph = getPhotos(f);
+      if (!f.pids || f.pids.length !== ph.length) {
+        f.pids = [];
+        for (var j = 0; j < ph.length; j++) f.pids.push(await photoId(ph[j]));
+        await idbPut(DB_STORE, f);
+      }
+    }
+    var pmap = {};
+    findings.forEach(function (f) { getPhotos(f).forEach(function (p, k) { if (f.pids[k]) pmap[f.pids[k]] = p; }); });
+    // 2. upload photos the cloud does not have
+    var pids = Object.keys(pmap);
+    if (pids.length) {
+      var miss = (await cloudCall({ action: 'missingPhotos', pids: pids })).missing || [];
+      for (var m = 0; m < miss.length; m++) {
+        setCloud('busy', 'Uploading photo ' + (m + 1) + ' of ' + miss.length);
+        await cloudCall({ action: 'putPhoto', pid: miss[m], data: pmap[miss[m]] });
+      }
+    }
+    // 3. exchange findings
+    var tombs = getTombs();
+    var res = await cloudCall({ action: 'sync', items: findings.map(metaOf), tombs: tombs, config: localConfig() });
+    var byId = {}; findings.forEach(function (f) { byId[f.id] = f; });
+    var need = [], gone = {};
+    for (var r = 0; r < res.items.length; r++) {
+      var it = res.items[r], loc = byId[it.id];
+      if (it.deleted) {
+        if (loc && (loc.updatedAt || 0) <= it.updatedAt) { delete byId[it.id]; gone[it.id] = 1; await idbDelete(DB_STORE, it.id); }
+        continue;
+      }
+      if (!loc || (it.updatedAt || 0) > (loc.updatedAt || 0)) need.push(it);
+    }
+    // 4. download photos we do not have
+    var want = [];
+    need.forEach(function (it) { (it.pids || []).forEach(function (p) { if (!pmap[p] && want.indexOf(p) === -1) want.push(p); }); });
+    for (var w = 0; w < want.length; w += 6) {
+      setCloud('busy', 'Downloading photos ' + Math.min(w + 6, want.length) + ' of ' + want.length);
+      var got = (await cloudCall({ action: 'getPhotos', pids: want.slice(w, w + 6) })).photos || {};
+      Object.keys(got).forEach(function (k) { pmap[k] = got[k]; });
+    }
+    for (var n = 0; n < need.length; n++) {
+      var nf = Object.assign({}, need[n]);
+      nf.photos = (nf.pids || []).map(function (p) { return pmap[p]; }).filter(Boolean);
+      nf.photo = nf.photos[0] || null;
+      byId[nf.id] = nf;
+      await idbPut(DB_STORE, nf);
+    }
+    // keep anything added or edited on this device while syncing
+    findings.forEach(function (f) {
+      if (gone[f.id]) return;
+      if (!byId[f.id] || (f.updatedAt || 0) > (byId[f.id].updatedAt || 0)) byId[f.id] = f;
+    });
+    findings = Object.keys(byId).map(function (k) { return byId[k]; })
+      .sort(function (a, b) { return (a.num || 0) - (b.num || 0) || (a.id - b.id); });
+    // 5. config + cleanup
+    if (res.config && (res.config.updatedAt || 0) > lsGet('hird_cfgtime', 0)) applyConfig(res.config);
+    var t2 = getTombs(); Object.keys(tombs).forEach(function (k) { if (t2[k] === tombs[k]) delete t2[k]; }); lsSet('hird_tombs', t2);
+    lsSet('hird_lastsync', Date.now());
+    setCloud('ok');
+    if (editId && !byId[editId]) resetForm();
+    renderAll();
+    if (!silent) toast('Synced with Google Drive ✔', 'ok');
+  } catch (e) {
+    setCloud('err', e.message);
+    if (!silent) toast('Sync failed: ' + e.message, 'err');
+  }
+  syncing = false;
+  if (syncAgain) { syncAgain = false; scheduleSync(); }
+}
+function syncCfgUi() {
+  var c = cloudCfg();
+  document.getElementById('cl-url').value = c.url || '';
+  document.getElementById('cl-key').value = c.key || '';
+  document.getElementById('cl-auto').checked = c.auto !== false;
+  document.getElementById('resp-list').value = respForUnit().join('\n');
+  document.getElementById('resp-unit').textContent = curUnit() ? 'For: ' + curUnit() : 'Select your auditor name first.';
+  setCloud(cloudOn() ? 'ok' : 'off');
+}
+async function saveCloud() {
+  var c = { url: document.getElementById('cl-url').value.trim(), key: document.getElementById('cl-key').value.trim(), auto: document.getElementById('cl-auto').checked };
+  if (!/^https:\/\/script\.google(usercontent)?\.com\//.test(c.url)) { toast('Paste the Google Script web app URL (starts with https://script.google.com/).', 'err'); return; }
+  if (c.key.length < 6) { toast('Access key must be at least 6 characters.', 'err'); return; }
+  lsSet('hird_cloud', c);
+  setCloud('busy', 'Testing connection...');
+  try { var h = await cloudCall({ action: 'hello' }); toast(h.role === 'admin' ? 'Connected as Admin (all units). Syncing...' : ('Connected for unit ' + (h.units || []).join('/') + '. Syncing...'), 'ok'); renderAll(); syncNow(true); }
+  catch (e) { setCloud('err', e.message); toast('Connection failed: ' + e.message, 'err'); }
+}
+function disconnectCloud() {
+  if (!confirm('Turn off cloud sync on this device? Your findings stay on this device and in Google Drive.')) return;
+  lsSet('hird_cloud', { url: '', key: '', auto: true }); lsSet('hird_role', ''); lsSet('hird_units', []);
+  syncCfgUi(); toast('Cloud sync is off on this device.', 'ok');
+}
+function copyGas() {
+  var t = document.getElementById('gas-code'); t.select();
+  (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(function () { toast('Script copied.', 'ok'); })
+    .catch(function () { try { document.execCommand('copy'); toast('Script copied.', 'ok'); } catch (e) { toast('Select the text and copy it manually.', 'err'); } });
+}
+
+// ═══ SYSTEM CHECK ═══
+async function runDiag() {
+  var box = document.getElementById('diag');
+  box.innerHTML = '<p class="muted-p">Checking...</p>';
+  var rows = [];
+  function row(ok, name, note) { rows.push('<div class="dg ' + (ok === true ? 'ok' : ok === false ? 'bad' : 'na') + '"><span>' + (ok === true ? '&#10004;' : ok === false ? '&#10008;' : '&#8211;') + '</span><b>' + name + '</b><em>' + note + '</em></div>'); }
+  // storage
+  var persisted = false;
+  try { persisted = navigator.storage && navigator.storage.persist ? await navigator.storage.persist() : false; } catch (e) {}
+  var est = null; try { est = navigator.storage && navigator.storage.estimate ? await navigator.storage.estimate() : null; } catch (e) {}
+  row(persisted, 'Protected storage', persisted ? 'Browser will not auto-delete your data' : 'Browser may clear data when the phone is low on space. Install the app and keep backups.');
+  if (est) row(true, 'Storage used', Math.round((est.usage || 0) / 1048576) + ' MB of about ' + Math.round((est.quota || 0) / 1048576) + ' MB');
+  var standalone = window.matchMedia && matchMedia('(display-mode: standalone)').matches;
+  row(standalone ? true : null, 'Installed as app', standalone ? 'Running as an installed app' : 'Opened in the browser');
+  var sw = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
+  row(/^https?:/.test(location.protocol) ? sw : null, 'Works offline', sw ? 'Offline copy is ready' : (/^https?:/.test(location.protocol) ? 'Open the app once more with internet' : 'Only when opened from the web link'));
+  var cam = false;
+  try { if (navigator.mediaDevices && navigator.mediaDevices.enumerateDevices) { var dv = await navigator.mediaDevices.enumerateDevices(); cam = dv.some(function (d) { return d.kind === 'videoinput'; }); } } catch (e) {}
+  row(cam, 'Camera', cam ? 'Camera found' : 'No camera found (Upload Image still works)');
+  var sr = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+  row(sr, 'Voice typing', sr ? 'Supported' : 'Not supported in this browser (use Chrome)');
+  var ai = aiCfg();
+  if (!ai.key) row(null, 'AI correction', 'No API key set');
+  else {
+    try {
+      var p = aiProv(ai.key), model = aiModelFor(ai), res, d;
+      if (p === 'claude') {
+        res = await fetch('https://api.anthropic.com/v1/messages', { method:'POST', headers:{ 'content-type':'application/json', 'x-api-key':ai.key, 'anthropic-version':'2023-06-01', 'anthropic-dangerous-direct-browser-access':'true' }, body: JSON.stringify({ model:model, max_tokens:5, messages:[{ role:'user', content:'Reply OK' }] }) });
+      } else {
+        res = await fetch('https://api.openai.com/v1/chat/completions', { method:'POST', headers:{ 'content-type':'application/json', 'authorization':'Bearer ' + ai.key }, body: JSON.stringify({ model:model, max_tokens:5, messages:[{ role:'user', content:'Reply OK' }] }) });
+      }
+      d = await res.json();
+      row(res.ok, 'AI correction', res.ok ? ('Key works (' + (p === 'claude' ? 'Claude' : 'ChatGPT') + ', ' + model + ')') : ((d.error && d.error.message) || ('HTTP ' + res.status)));
+    } catch (e) { row(false, 'AI correction', 'Cannot reach the AI service: ' + e.message); }
+  }
+  if (!cloudOn()) row(null, 'Cloud sync', 'Not set up');
+  else { try { await cloudCall({ action: 'hello' }); row(true, 'Cloud sync', 'Connected to Google Drive'); } catch (e) { row(false, 'Cloud sync', e.message); } }
+  var lb = lsGet('hird_lastbackup', 0), ls = lsGet('hird_lastsync', 0);
+  row(!!(lb || ls), 'Last safe copy', ls ? ('Cloud sync ' + new Date(ls).toLocaleString('en-GB')) : lb ? ('Backup ' + new Date(lb).toLocaleString('en-GB')) : 'No backup or sync yet');
+  box.innerHTML = rows.join('');
+}
+
+function initV12() {
+  idbGet('meta', 'resplist').then(function (m) { if (m && m.value) { RESP_LIST = normResp(m.value); refreshSuggestions(); } }).catch(function () {});
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+  setCloud(cloudOn() ? 'ok' : 'off');
+  window.addEventListener('online', function () { scheduleSync(true); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) scheduleSync(true); });
+  setTimeout(function () { if (cloudOn() && cloudCfg().auto) syncNow(true); }, 2500);
+  renderSaved();
+}
+initV12();
+
+// ═══ v13: unit scope (each auditor sees and manages their own unit by default) ═══
+function canSeeAll() { return !cloudOn() || lsGet('hird_role', '') === 'admin'; }
+function getScope() { return canSeeAll() ? lsGet('hird_scope', 'mine') : 'mine'; }
+function setScope(v) { lsSet('hird_scope', v); renderAll(); }
+function scopeList(arr) {
+  var u = curUnit();
+  if (!u || getScope() === 'all') return arr;
+  return arr.filter(function (f) { return f.unit === u; });
+}
+var _ra13 = renderAll;
+renderAll = function () {
+  var all = findings;
+  window._allFindings = all;
+  findings = scopeList(all);
+  try { _ra13(); } finally { findings = all; window._allFindings = null; }
+  var s = document.getElementById('flt-scope'); if (s) { s.value = getScope(); s.style.display = (curUnit() && canSeeAll()) ? '' : 'none'; }
+};
+renderAll();
+
+
 
 </script>
 <script>

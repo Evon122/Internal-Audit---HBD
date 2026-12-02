@@ -1,5 +1,5 @@
 // Offline cache for Hirdaramani Audit Manager
-var CACHE = 'hird-audit-v1';
+var CACHE = 'hird-audit-v12';
 var FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
