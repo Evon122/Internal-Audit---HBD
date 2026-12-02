@@ -1380,6 +1380,19 @@ body.sub #toast{bottom:90px!important}
 @media(min-width:961px){.bnav{left:50%;right:auto;width:780px;transform:translateX(-50%);border-left:1px solid var(--a-line);border-right:1px solid var(--a-line)}.fab{right:calc(50% - 374px)}}
 .key-mask{-webkit-text-security:disc;text-security:disc}
 .cl-done{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;color:#2e7d5b;font-weight:600}
+
+#admin-modal{padding:0!important;display:block!important;background:var(--s-bg)!important;backdrop-filter:none!important;z-index:250!important;overflow:auto}
+#admin-modal.hidden{display:none!important}
+#admin-modal .modal{max-width:none!important;width:100%!important;max-height:none!important;min-height:100%;border-radius:0!important;box-shadow:none!important;background:var(--s-bg)!important;font-family:Inter,Roboto,'Segoe UI',Arial,sans-serif;display:block!important;animation:none!important;transform:none!important}
+.adm-card{background:var(--a-card);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.au-row{display:grid;grid-template-columns:minmax(0,1.1fr) repeat(3,minmax(0,.8fr)) minmax(0,1.2fr);gap:6px;padding:9px 0;border-bottom:1px solid var(--a-line);font-size:14px;align-items:center}
+.au-row:last-child{border-bottom:0}
+.au-row span{text-align:center}.au-row span:last-child{text-align:right;color:#6b717a;font-size:13px}
+.au-hd{font-size:12px;color:#6b717a;font-weight:600}
+.adm-srv{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px}
+#admin-modal #users-sec{background:transparent;padding:0!important;margin:0}
+#au-admin .au-note{margin-top:8px}
+.au-adm{display:block;text-align:center;margin-top:10px;font-size:13px;color:#2563a8;font-weight:600}
 </style>
 <script>/*! ExcelJS 19-10-2023 */
 
@@ -1840,10 +1853,12 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     <button class="mi" onclick="menuGo('help')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg>Help &amp; guide</button>
     <div id="mn-admin" hidden>
       <div class="mn-sep"></div><div class="mn-lbl">ADMIN ONLY</div>
-      <button class="mi" onclick="menuGo('users')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M17 11l2 2 3.5-4"/></svg>Users &amp; approvals<span class="bdg" id="mn-pend" hidden></span></button>
+      <button class="mi" onclick="menuGo('admin')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Admin panel<span class="bdg" id="mn-pend2" hidden></span></button>
+      <button class="mi" onclick="menuGo('users')" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M17 11l2 2 3.5-4"/></svg>Users &amp; approvals<span class="bdg" id="mn-pend" hidden></span></button>
       <button class="mi" onclick="menuGo('invite')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Invite auditors</button>
     </div>
     <div class="mn-sep"></div>
+    <button class="mi" id="mi-admin" onclick="menuGo('adminlogin')" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/></svg>Admin login</button>
     <button class="mi" id="mi-login" onclick="menuGo('login')" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H5v16h4M14 8l4 4-4 4M18 12H8"/></svg>Log in / Register</button>
     <button class="mi red" id="mi-logout" onclick="menuGo('logout')" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>Log out</button>
   </div>
@@ -1860,6 +1875,28 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   </ol></div>
   <div class="modal-foot"><button class="btn btn-primary btn-sm" onclick="closeM('help-modal')">OK</button></div>
 </div></div>
+<div class="modal-bg hidden" id="admin-modal"><div class="modal"><div class="modal-body" style="padding:0 0 48px">
+  <div class="sp-wrap">
+    <div class="sp-top"><button class="sp-back" onclick="closeM('admin-modal')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>Back</button></div>
+    <h1 class="sp-title">Admin panel</h1>
+    <div class="sp-g">UNITS</div>
+    <div class="adm-card" id="adm-units"></div>
+    <div class="sp-g">USERS &amp; APPROVALS</div>
+    <div class="adm-card" id="adm-users-slot"></div>
+    <div class="sp-g">ADMIN ACCOUNT</div>
+    <div class="adm-card"><div class="adm-srv"><span>Signed in as <b id="ac-who"></b></span><button class="btn btn-ghost btn-sm" onclick="var f=document.getElementById('ac-form');f.hidden=!f.hidden">Change ID / password</button></div>
+      <form id="ac-form" hidden onsubmit="changeAdminAcct(event)" style="margin-top:10px;display:grid;gap:8px">
+        <input class="set-in" id="ac-id" placeholder="New admin User ID" autocomplete="off" style="width:100%">
+        <input class="set-in" id="ac-pw" type="password" placeholder="New password (6+)" autocomplete="new-password" style="width:100%">
+        <input class="set-in" id="ac-pw2" type="password" placeholder="Password again" autocomplete="new-password" style="width:100%">
+        <button class="btn btn-primary btn-sm" type="submit">Save new login</button>
+      </form></div>
+    <div class="sp-g">SERVER</div>
+    <div class="adm-card adm-srv"><span><b style="color:#2e7d5b">&#10004; Connected as admin</b><br><span id="adm-sync" style="font-size:12.5px;color:#6b717a"></span></span>
+      <span class="set-btns"><button class="btn btn-outline btn-sm" onclick="admSync()">&#8635; Sync now</button><button class="btn btn-ghost btn-sm" onclick="closeM('admin-modal');openSettings();spScroll('cloud-row')">Server settings</button></span></div>
+    <button class="sp-btn" onclick="adminLogout()">Log out (admin)</button>
+  </div>
+</div></div></div>
 <!-- v9 MODALS -->
 <div class="modal-bg hidden" id="set-modal"><div class="modal wide">
   <div class="modal-hdr"><h3>&#9881; Settings</h3><button class="modal-x" onclick="closeM('set-modal')">&#215;</button></div>
@@ -1887,7 +1924,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         <input class="set-in key-mask" type="text" id="cl-key" name="hb-akey" placeholder="Admin key" autocomplete="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore>
         </div>
         <label class="keep-row" style="margin:0"><input type="checkbox" id="cl-auto" checked onchange="var c=cloudCfg();c.auto=this.checked;lsSet('hird_cloud',c)"> Sync automatically</label>
-        <div class="set-btns"><button class="btn btn-primary btn-sm" id="cl-connect" onclick="saveCloud()">Connect &amp; test</button><button class="btn btn-outline btn-sm" onclick="syncNow()">&#8635; Sync now</button><button class="btn btn-ghost btn-sm" onclick="disconnectCloud()">Turn off</button></div>
+        <div class="set-btns"><button class="btn btn-primary btn-sm" id="cl-connect" onclick="saveCloud()">Connect &amp; test</button><button class="btn btn-outline btn-sm" onclick="syncNow()">&#8635; Sync now</button><button class="btn btn-ghost btn-sm" onclick="adminLogout()">Log out (admin)</button></div>
         <a href="#" onclick="closeM('set-modal');showAuth('login');return false" style="font-size:12px;color:var(--c-accent)">Auditor? Log in or register instead</a>
         </div>
         <div id="acct-user" hidden>
@@ -2019,15 +2056,22 @@ https://github.com/nodeca/pako/blob/main/LICENSE
  *  - An approved auditor sees only their own unit. The admin sees all units.
  *  - The admin can block or delete any user at any time.
  *
+ *  - Central (independent) auditors register as &quot;Central (All units)&quot; and can
+ *    audit any unit after approval.
+ *
  * SETUP (admin, once)
  *  1. Put your own secret in ADMIN_KEY below (or run makeKeys and copy the line). Save.
+ *     ADMIN_KEY is the master key: it is used once to create your admin User ID and
+ *     password, and later only to reset them if you forget the password.
  *  2. Deploy &gt; New deployment &gt; Web app.  Execute as: Me.  Who has access: Anyone.
- *  3. In the app: Settings &gt; Cloud sync &gt; paste the Web app URL + ADMIN_KEY &gt; Connect.
- *  4. Settings &gt; Users &gt; &quot;Share invite link&quot; and send it to your auditors.
+ *  3. In the app: menu &gt; Admin login &gt; First-time setup: server link + ADMIN_KEY +
+ *     your new admin User ID and password.
+ *  4. Admin panel &gt; &quot;Share invite link&quot; and send it to your auditors.
  *  After changing this script: Deploy &gt; Manage deployments &gt; Edit &gt; New version &gt; Deploy.
  */
 var ADMIN_KEY = &#x27;CHANGE-ME-ADMIN&#x27;;
 var ROOT = &#x27;HB Audit Sync&#x27;;
+var CENTRAL = &#x27;Central (All units)&#x27;;
 
 function makeKeys() {
   Logger.log(&quot;var ADMIN_KEY = &#x27;&quot; + Utilities.getUuid().replace(/-/g, &#x27;&#x27;).slice(0, 16) + &quot;&#x27;;&quot;);
@@ -2042,10 +2086,12 @@ function doPost(e) {
   try {
     if (req.action === &#x27;register&#x27;) return out(register(req));
     if (req.action === &#x27;login&#x27;) return out(login(req));
+    if (req.action === &#x27;adminSetup&#x27;) return out(adminSetup(req));
+    if (req.action === &#x27;adminLogin&#x27;) return out(adminLogin(req));
     var who = whoIs(req &amp;&amp; req.key);
     if (!who) return out({ ok: false, error: &#x27;Not signed in or access removed by admin&#x27;, code: &#x27;auth&#x27; });
     switch (req.action) {
-      case &#x27;hello&#x27;:         return out({ ok: true, time: Date.now(), role: who.admin ? &#x27;admin&#x27; : &#x27;unit&#x27;, units: who.units, name: who.name, pending: who.admin ? pendingCount() : 0 });
+      case &#x27;hello&#x27;:         return out({ ok: true, time: Date.now(), role: roleOf(who), units: who.units, name: who.name, adminId: who.adminId || &#x27;&#x27;, pending: who.admin ? pendingCount() : 0 });
       case &#x27;missingPhotos&#x27;: return out({ ok: true, missing: missingPhotos(req.pids || []) });
       case &#x27;putPhoto&#x27;:      putPhoto(req.pid, req.data); return out({ ok: true });
       case &#x27;getPhotos&#x27;:     return out({ ok: true, photos: getPhotos(who, req.pids || []) });
@@ -2055,6 +2101,7 @@ function doPost(e) {
       case &#x27;getArchive&#x27;:    return out({ ok: true, b64: getArchive(who, req.id) });
       case &#x27;listUsers&#x27;:     if (!who.admin) break; return out({ ok: true, users: listUsers() });
       case &#x27;setUser&#x27;:       if (!who.admin) break; setUser(req.userId, req.status); return out({ ok: true, users: listUsers() });
+      case &#x27;adminChange&#x27;:   if (!who.admin) break; return out(adminChange(req));
     }
     return out({ ok: false, error: &#x27;Not allowed&#x27; });
   } catch (err) {
@@ -2089,7 +2136,7 @@ function register(req) {
   var id = cleanId(req.userId), pw = String(req.password || &#x27;&#x27;);
   if (id.length &lt; 3 || id.length &gt; 60) return { ok: false, error: &#x27;User ID must be 3 to 60 characters&#x27; };
   if (pw.length &lt; 4) return { ok: false, error: &#x27;Password must be at least 4 characters&#x27; };
-  if (!req.name || !codesOf(req.unit).length) return { ok: false, error: &#x27;Choose your name and unit&#x27; };
+  if (!req.name || !(codesOf(req.unit).length || req.unit === CENTRAL)) return { ok: false, error: &#x27;Choose your name and unit&#x27; };
   return withDb(function (db) {
     var u = db.users[id];
     if (u &amp;&amp; u.status !== &#x27;rejected&#x27;) return { ok: false, error: &#x27;This User ID already exists. Please log in.&#x27; };
@@ -2107,7 +2154,7 @@ function login(req) {
     if (u.status === &#x27;blocked&#x27;) return { ok: false, error: &#x27;Your access is blocked. Please contact the admin.&#x27; };
     if (!u.token) u.token = Utilities.getUuid().replace(/-/g, &#x27;&#x27;);
     u.lastLogin = Date.now();
-    return { ok: true, status: &#x27;approved&#x27;, token: u.token, name: u.name, unit: u.unit };
+    return { ok: true, status: &#x27;approved&#x27;, token: u.token, name: u.name, unit: u.unit, role: u.unit === CENTRAL ? &#x27;central&#x27; : &#x27;unit&#x27; };
   });
 }
 function listUsers() {
@@ -2132,21 +2179,25 @@ function pendingCount() {
   Object.keys(db.users).forEach(function (k) { if (db.users[k].status === &#x27;pending&#x27;) n++; });
   return n;
 }
+function roleOf(who) { return who.admin ? &#x27;admin&#x27; : who.central ? &#x27;central&#x27; : &#x27;unit&#x27;; }
 function whoIs(key) {
   if (!key) return null;
   if (key === ADMIN_KEY) return { admin: true, units: [], name: &#x27;Admin&#x27; };
   var db = readDb().db;
+  var ad = db.admins || {};
+  var aids = Object.keys(ad);
+  for (var a = 0; a &lt; aids.length; a++) if (ad[aids[a]].token &amp;&amp; ad[aids[a]].token === key) return { admin: true, units: [], name: &#x27;Admin&#x27;, adminId: aids[a] };
   var ids = Object.keys(db.users);
   for (var i = 0; i &lt; ids.length; i++) {
     var u = db.users[ids[i]];
-    if (u.token &amp;&amp; u.token === key &amp;&amp; u.status === &#x27;approved&#x27;) return { admin: false, units: codesOf(u.unit), name: u.name };
+    if (u.token &amp;&amp; u.token === key &amp;&amp; u.status === &#x27;approved&#x27;) return { admin: false, central: u.unit === CENTRAL, units: codesOf(u.unit), name: u.name };
   }
   return null;
 }
 
 function codesOf(unitText) { return (String(unitText || &#x27;&#x27;).match(/\(([A-Z]\d+)\)/g) || []).map(function (x) { return x.replace(/[()]/g, &#x27;&#x27;); }); }
 function allowed(who, item) {
-  if (who.admin) return true;
+  if (who.admin || who.central) return true;
   return codesOf(item &amp;&amp; item.unit).some(function (c) { return who.units.indexOf(c) !== -1; });
 }
 
@@ -2166,7 +2217,7 @@ function putPhoto(pid, data) {
 }
 function getPhotos(who, pids) {
   var ok = null;
-  if (!who.admin) {
+  if (!who.admin &amp;&amp; !who.central) {
     ok = {};
     var db = readDb().db;
     Object.keys(db.items).forEach(function (k) {
@@ -2220,13 +2271,13 @@ function sync(who, req) {
     }
     var pend = 0;
     if (who.admin) Object.keys(db.users).forEach(function (k) { if (db.users[k].status === &#x27;pending&#x27;) pend++; });
-    return { ok: true, items: items, config: cfg, time: Date.now(), role: who.admin ? &#x27;admin&#x27; : &#x27;unit&#x27;, units: who.units, pending: pend };
+    return { ok: true, items: items, config: cfg, time: Date.now(), role: roleOf(who), units: who.units, pending: pend };
   });
 }
 
 // ── Saved Audits ──
 function archiveAllowed(who, name) {
-  if (who.admin) return true;
+  if (who.admin || who.central) return true;
   var head = String(name || &#x27;&#x27;).split(&#x27;Internal Audit&#x27;)[0];
   return who.units.some(function (u) { return head.indexOf(u) !== -1; });
 }
@@ -2250,6 +2301,41 @@ function getArchive(who, id) {
   while (ps.hasNext()) if (ps.next().getId() === target) inFolder = true;
   if (!inFolder || !archiveAllowed(who, x.getName())) throw &#x27;Not allowed&#x27;;
   return Utilities.base64Encode(x.getBlob().getBytes());
+}
+
+// ── Admin account (User ID + password, created with the master ADMIN_KEY) ──
+function adminSetup(req) {
+  if (req.key !== ADMIN_KEY) return { ok: false, error: &#x27;Wrong admin key&#x27; };
+  var id = cleanId(req.userId), pw = String(req.password || &#x27;&#x27;);
+  if (id.length &lt; 3) return { ok: false, error: &#x27;Admin User ID must be at least 3 characters&#x27; };
+  if (pw.length &lt; 6) return { ok: false, error: &#x27;Admin password must be at least 6 characters&#x27; };
+  return withDb(function (db) {
+    var tok = Utilities.getUuid().replace(/-/g, &#x27;&#x27;);
+    db.admins = {};                      // one admin account; setting it again replaces the old one
+    db.admins[id] = { hash: hashPw(&#x27;admin|&#x27; + id, pw), token: tok, created: Date.now() };
+    return { ok: true, token: tok, adminId: id };
+  });
+}
+function adminLogin(req) {
+  var id = cleanId(req.userId);
+  return withDb(function (db) {
+    var a = (db.admins || {})[id];
+    if (!a || a.hash !== hashPw(&#x27;admin|&#x27; + id, String(req.password || &#x27;&#x27;))) return { ok: false, error: &#x27;Wrong admin User ID or password&#x27; };
+    if (!a.token) a.token = Utilities.getUuid().replace(/-/g, &#x27;&#x27;);
+    a.lastLogin = Date.now();
+    return { ok: true, token: a.token, adminId: id };
+  });
+}
+function adminChange(req) {
+  var id = cleanId(req.userId), pw = String(req.password || &#x27;&#x27;);
+  if (id.length &lt; 3) return { ok: false, error: &#x27;Admin User ID must be at least 3 characters&#x27; };
+  if (pw.length &lt; 6) return { ok: false, error: &#x27;Admin password must be at least 6 characters&#x27; };
+  return withDb(function (db) {
+    var tok = Utilities.getUuid().replace(/-/g, &#x27;&#x27;);
+    db.admins = {};
+    db.admins[id] = { hash: hashPw(&#x27;admin|&#x27; + id, pw), token: tok, created: Date.now() };
+    return { ok: true, token: tok, adminId: id };
+  });
 }
 </textarea>
     <div style="margin-top:8px"><button class="btn btn-primary btn-sm" onclick="copyGas()">&#128203; Copy script</button></div>
@@ -2282,7 +2368,29 @@ function getArchive(who, id) {
     <p class="au-note" style="margin-top:4px"><b id="wait-name"></b>, your request is waiting for the admin's approval. After approval, log in with your ID and password.</p>
     <button class="btn btn-primary btn-full" onclick="authTab('login')">I am approved &mdash; Log in</button>
   </div>
+  <form id="au-admin" onsubmit="doAdminLogin(event)" hidden>
+    <h3 style="margin:0 0 4px;font-size:18px">Admin login</h3>
+    <p class="au-note" style="margin-top:0">For the admin only. Auditors use Register / Log in.</p>
+    <div id="ad-url-wrap"><label for="ad-url">Server link</label><input id="ad-url" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/.../exec"></div>
+    <label for="ad-id">Admin User ID</label><input id="ad-id" autocomplete="off" spellcheck="false">
+    <label for="ad-pw">Password</label><input id="ad-pw" type="password" autocomplete="current-password">
+    <button class="btn btn-primary btn-full" type="submit">Log in as admin</button>
+    <a href="#" class="au-adm" onclick="authTab('adsetup');return false">First-time setup / forgot password</a>
+    <a href="#" class="au-adm" onclick="authTab('login');return false">&larr; Auditor login</a>
+  </form>
+  <form id="au-adsetup" onsubmit="doAdminSetup(event)" hidden>
+    <h3 style="margin:0 0 4px;font-size:18px">Create admin account</h3>
+    <p class="au-note" style="margin-top:0">Use the master admin key from the script once, and choose your own admin User ID and password. Doing this again replaces the old admin login.</p>
+    <div id="as-url-wrap"><label for="as-url">Server link</label><input id="as-url" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/.../exec"></div>
+    <label for="as-key">Master admin key</label><input id="as-key" class="key-mask" autocomplete="off" spellcheck="false" data-lpignore="true" data-1p-ignore>
+    <label for="as-id">New admin User ID</label><input id="as-id" autocomplete="off" spellcheck="false">
+    <label for="as-pw">New password (6+ characters)</label><input id="as-pw" type="password" autocomplete="new-password">
+    <label for="as-pw2">Password again</label><input id="as-pw2" type="password" autocomplete="new-password">
+    <button class="btn btn-primary btn-full" type="submit">Create admin account</button>
+    <a href="#" class="au-adm" onclick="authTab('admin');return false">&larr; Admin login</a>
+  </form>
   <div class="au-err" id="au-err"></div>
+  <a href="#" class="au-adm" id="au-adm-link" onclick="authTab('admin');return false">Admin login</a>
   <a href="#" class="au-skip" onclick="skipAuth();return false">Use offline on this phone only</a>
 </div></div>
 
@@ -2547,6 +2655,7 @@ function trigGal() { var i = document.getElementById('inp-gal'); i.value = ''; i
 // ═══════════════════════════════════
 function saveFinding() {
   if (!globalAuditor) { needAuditor(); return; }
+  if (!curUnit()) { toast('Choose the unit you are auditing first (top of the Findings list).', 'err'); return; }
   if (!validateForm()) return;
   var date = document.getElementById('f-date').value;
   var area = document.getElementById('f-area').value.trim();
@@ -2560,7 +2669,7 @@ function saveFinding() {
   var entry = {
     id: editId || Date.now(),
     num: editId ? ex.num : nextNum(),
-    auditor: globalAuditor, designation: au.desig, unit: au.unit,
+    auditor: globalAuditor, designation: au.desig, unit: curUnit(),
     date: date, area: area, location: location, category: cat,
     rating:    document.getElementById('f-rating').value,
     desc:      desc,
@@ -4366,9 +4475,10 @@ async function doLogin(e) {
     var r = await serverCall({ action: 'login', userId: id, password: pw });
     lsSet('hird_regid', id);
     if (r.status === 'pending') { document.getElementById('wait-name').textContent = r.name || id; authTab('wait'); }
+    else if (false) {}
     else {
       var c = cloudCfg(); c.url = serverUrl(); c.key = r.token; c.auto = true; lsSet('hird_cloud', c);
-      lsSet('hird_role', 'unit');
+      lsSet('hird_role', r.role || 'unit');
       var u = { id: id, name: r.name, unit: r.unit }; lsSet('hird_user', u);
       document.getElementById('li-pw').value = '';
       hideAuth(); applyUser(u); setCloud('busy');
@@ -4443,7 +4553,7 @@ async function setUserStatus(id, st) {
 }
 function setPendingBadge(n) {
   var g = document.getElementById('menu-btn'); if (!g) return;
-  var mp = document.getElementById('mn-pend'); if (mp) { mp.hidden = !(n > 0); mp.textContent = n; }
+  ['mn-pend', 'mn-pend2'].forEach(function (id) { var mp = document.getElementById(id); if (mp) { mp.hidden = !(n > 0); mp.textContent = n; } });
   g.classList.toggle('has-pend', n > 0); g.setAttribute('data-n', n > 0 ? n : '');
   if (n > 0 && lsGet('hird_pendseen', 0) !== n) { lsSet('hird_pendseen', n); toast(n + ' new user request' + (n > 1 ? 's' : '') + ' waiting. Open ⋮ → Users & approvals.', 'ok'); }
 }
@@ -4624,6 +4734,7 @@ function fillMenu() {
   var lo = document.getElementById('mi-logout'), li = document.getElementById('mi-login');
   lo.hidden = !(u || adm);
   li.hidden = !!(u || adm || !serverUrl());
+  document.getElementById('mi-admin').hidden = !!(u || adm);
 }
 function menuGo(what) {
   closeMenu();
@@ -4635,8 +4746,10 @@ function menuGo(what) {
     else if (what === 'users') { openSettings(); spScroll('users-sec'); }
     else if (what === 'invite') { openSettings(); shareInvite(); spScroll('users-sec'); }
     else if (what === 'help') openM('help-modal');
+    else if (what === 'admin') openAdmin();
+    else if (what === 'adminlogin') showAuth('admin');
     else if (what === 'login') showAuth('login');
-    else if (what === 'logout') { if (userInfo()) signOut(); else disconnectCloud(); fillMenu(); }
+    else if (what === 'logout') { if (userInfo()) signOut(); else adminLogout(); fillMenu(); }
   }, 30);
 }
 function spScroll(id) { setTimeout(function () { var el = document.getElementById(id); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'start' }); }, 80); }
@@ -4651,7 +4764,7 @@ function buildSettings() {
   var wrap = document.createElement('div'); wrap.className = 'sp-wrap';
   wrap.innerHTML = '<div class="sp-top"><button class="sp-back" onclick="closeM(\'set-modal\')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>Back</button></div>' +
     '<h1 class="sp-title">Settings</h1>' +
-    '<div class="sp-acct" id="sp-acct"><div class="sp-me"><span class="sp-av" id="sp-av">?</span><div><b id="sp-name"></b><span id="sp-sub"></span></div></div><div id="sp-pick"></div></div>';
+    '<div class="sp-acct" id="sp-acct"><div class="sp-me"><span class="sp-av" id="sp-av">?</span><div><b id="sp-name"></b><span id="sp-sub"></span></div></div><div id="sp-pick"></div><div id="wu-row2" hidden><label style="font-size:12.5px;color:#6b717a">Unit you are auditing</label><select id="wu-sel2" class="aud-select" onchange="setWorkUnit(this.value)" style="width:100%"></select></div></div>';
   var grp = function (label, id) { var d = document.createElement('div'); d.className = 'sp-g'; d.textContent = label; if (id) d.id = id; wrap.appendChild(d); return d; };
   var put = function (r) { if (r) wrap.appendChild(r); };
   var pinNote = [].find.call(body.querySelectorAll(':scope > p'), function (p) { return /PIN keeps/.test(p.textContent); });
@@ -4661,7 +4774,7 @@ function buildSettings() {
   grp('HELP'); put(rowBy('System check'));
   grp('ADMIN', 'sp-admin-g'); put(rowBy('Cloud sync')); put(document.getElementById('users-sec'));
   var b = document.createElement('div');
-  b.innerHTML = '<button class="sp-btn" id="sp-out" onclick="spOut()">Log out</button><p class="sp-ver" id="sp-ver" onclick="spVer()">Audit Manager · version 17</p>';
+  b.innerHTML = '<button class="sp-btn" id="sp-out" onclick="spOut()">Log out</button><p class="sp-ver" id="sp-ver" onclick="spVer()">Audit Manager · version 20</p>';
   wrap.appendChild(b);
   // anything left (safety) goes at the end
   [].slice.call(body.children).forEach(function (n) { if (n !== wrap) wrap.insertBefore(n, b); });
@@ -4675,26 +4788,25 @@ var adminReveal = 0;
 function spVer() { if (++adminReveal >= 5) { adminReveal = 0; lsSet('hird_showadmin', true); syncSettingsVis(); toast('Admin setup shown.', 'ok'); } }
 function spOut() {
   if (userInfo()) signOut();
-  else if (isAdmin() && cloudOn()) { disconnectCloud(); syncSettingsVis(); }
-  else if (serverUrl()) { closeM('set-modal'); showAuth('login'); }
+  else if (isAdmin() && cloudOn()) { adminLogout(); }
+  else { closeM('set-modal'); showAuth(serverUrl() ? 'login' : 'admin'); }
 }
 function syncSettingsVis() {
   var u = userInfo(), adm = isAdmin() && cloudOn();
   var showSetup = adm || (!u && !serverUrl()) || lsGet('hird_showadmin', false);
   var cr = document.getElementById('cloud-row'); if (cr) cr.hidden = !showSetup || !!u;
-  var us = document.getElementById('users-sec'); if (us) us.hidden = !adm;
+  var us = document.getElementById('users-sec'); if (us) us.hidden = false;
   var g = document.getElementById('sp-admin-g'); if (g) g.hidden = !(showSetup && !u);
   var name = (u && u.name) || globalAuditor;
   document.getElementById('sp-av').textContent = name ? ini(name) : '?';
   document.getElementById('sp-name').textContent = name || 'Select your name';
-  document.getElementById('sp-sub').textContent = name ? ((adm ? 'Admin · ' : '') + curUnit() + (u ? ' · ID ' + u.id : '')) : 'Your unit and designation fill in automatically';
+  document.getElementById('sp-sub').textContent = name ? ((adm ? 'Admin · ' : '') + (isCentral() ? 'Independent Auditor · ' + (curUnit() || 'choose a unit') : curUnit()) + (u ? ' · ID ' + u.id : '')) : 'Your unit and designation fill in automatically';
   document.getElementById('aud-select-wrap').style.display = u ? 'none' : '';
   var sel = document.getElementById('global-auditor'); if (sel && globalAuditor) sel.value = globalAuditor;
   var out = document.getElementById('sp-out');
   if (u) { out.hidden = false; out.textContent = 'Log out'; out.className = 'sp-btn'; }
   else if (adm) { out.hidden = false; out.textContent = 'Log out (admin)'; out.className = 'sp-btn'; }
-  else if (serverUrl()) { out.hidden = false; out.textContent = 'Log in / Register'; out.className = 'sp-btn blue'; }
-  else out.hidden = true;
+  else { out.hidden = false; out.textContent = serverUrl() ? 'Log in / Register' : 'Admin login'; out.className = 'sp-btn blue'; }
 }
 var _openSettings17 = openSettings;
 openSettings = function () { _openSettings17(); syncSettingsVis(); var m = document.getElementById('set-modal'); m.scrollTop = 0; };
@@ -4721,7 +4833,7 @@ function initV17() {
   // home: move KPI + backup banner to the top of the findings list
   var list = document.getElementById('tab-list');
   var top = document.createElement('div');
-  top.innerHTML = '<div class="need-aud" id="need-aud" hidden><b>Select your name to start</b><button class="btn btn-primary btn-sm" onclick="openSettings()">Open Settings</button></div>';
+  top.innerHTML = '<div class="need-aud" id="wu-row" hidden><b>Auditing unit</b><select id="wu-sel" class="aud-select" onchange="setWorkUnit(this.value)" style="flex:1 1 220px;min-width:0"></select></div><div class="need-aud" id="need-aud" hidden><b>Select your name to start</b><button class="btn btn-primary btn-sm" onclick="openSettings()">Open Settings</button></div>';
   list.insertBefore(top, list.firstChild);
   var bk = document.getElementById('bk-banner'), kp = document.querySelector('.kpi-strip');
   if (kp) list.insertBefore(kp, top.nextSibling);
@@ -4741,6 +4853,211 @@ function initV17() {
   renderAll();
 }
 initV17();
+// ═══ v19: Admin login + Admin panel ═══
+authTab = function (t) {
+  ['register', 'login', 'wait', 'admin'].forEach(function (k) { var el = document.getElementById('au-' + k); if (el) el.hidden = (k !== t); });
+  document.querySelectorAll('#auth .seg button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-v') === t); });
+  document.getElementById('au-tabs').hidden = (t === 'wait' || t === 'admin');
+  document.getElementById('au-err').textContent = '';
+  document.getElementById('au-adm-link').hidden = (t === 'admin');
+  if (t === 'login') document.getElementById('li-id').value = lsGet('hird_regid', '');
+  if (t === 'admin') {
+    document.getElementById('ad-url-wrap').hidden = !!serverUrl();
+    var ak = document.getElementById('ad-pw'); if (ak) ak.value = '';
+    setTimeout(function () { try { document.getElementById(serverUrl() ? 'ad-id' : 'ad-url').focus(); } catch (e) {} }, 50);
+  }
+};
+var _showAuth19 = showAuth;
+showAuth = function (tab) {
+  if (!tab && lsGet('hird_lastrole', '') === 'admin') tab = 'admin';
+  _showAuth19(tab);
+};
+async function doAdminLogin(e) {
+  if (e) e.preventDefault();
+  var url = serverUrl() || document.getElementById('ad-url').value.trim();
+  var key = document.getElementById('ad-key').value.trim();
+  if (!/^https:\/\/script\.google(usercontent)?\.com\//.test(url)) return authErr('Paste the server link (it starts with https://script.google.com/).');
+  if (key.length < 6) return authErr('Write the admin key.');
+  var btn = document.querySelector('#au-admin button[type=submit]'); btn.disabled = true;
+  var prev = cloudCfg();
+  lsSet('hird_cloud', { url: url, key: key, auto: true });
+  try {
+    var h = await cloudCall({ action: 'hello' });
+    if (h.role !== 'admin') throw new Error('This is not the admin key.');
+    lsSet('hird_server', url); lsSet('hird_role', 'admin'); lsSet('hird_lastrole', 'admin'); lsSet('hird_authskip', false); lsSet('hird_user', null);
+    document.getElementById('ad-key').value = '';
+    hideAuth(); setCloud('busy');
+    var ch = document.querySelector('.aud-chip-change'); if (ch) ch.style.display = '';
+    toast('Welcome Admin. All units are syncing...', 'ok');
+    renderAll(); syncNow(true);
+    if (typeof h.pending === 'number') setPendingBadge(h.pending);
+  } catch (err) {
+    lsSet('hird_cloud', { url: prev.url || url, key: '', auto: true });
+    authErr(err.message === 'Not signed in or access removed by admin' ? 'Wrong admin key.' : err.message);
+  }
+  btn.disabled = false;
+}
+function adminLogout() {
+  if (!confirm('Log out as admin on this device? The findings stay safe on the server.')) return;
+  var c = cloudCfg(); lsSet('hird_server', c.url || serverUrl()); c.key = ''; lsSet('hird_cloud', c);
+  lsSet('hird_role', ''); lsSet('hird_units', []); lsSet('hird_lastrole', 'admin'); lsSet('hird_showadmin', false);
+  setCloud('off'); setPendingBadge(0);
+  ['set-modal', 'admin-modal'].forEach(function (id) { var el = document.getElementById(id); if (el && !el.classList.contains('hidden')) closeM(id); });
+  renderAll(); showAuth('admin');
+}
+disconnectCloud = adminLogout;
+
+// ── Admin panel ──
+function openAdmin() {
+  if (!(isAdmin() && cloudOn())) { showAuth('admin'); return; }
+  renderUnits(); openM('admin-modal'); loadUsers();
+  document.getElementById('admin-modal').scrollTop = 0;
+  var last = lsGet('hird_lastsync', 0);
+  document.getElementById('adm-sync').textContent = last ? 'Last sync ' + new Date(last).toLocaleString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : 'Not synced yet';
+}
+function renderUnits() {
+  var all = window._allFindings || findings, today = todayISO(), by = {};
+  all.forEach(function (f) {
+    var k = f.unit || 'Unknown';
+    var r = by[k] || (by[k] = { unit: k, total: 0, open: 0, over: 0, last: '' });
+    r.total++;
+    if (f.status !== 'Solved') r.open++;
+    if (f.status !== 'Solved' && f.target && f.target < today) r.over++;
+    if ((f.date || '') > r.last) r.last = f.date || '';
+  });
+  var rows = Object.keys(by).map(function (k) { return by[k]; }).sort(function (a, b) { return unitCode(a.unit).localeCompare(unitCode(b.unit)); });
+  var box = document.getElementById('adm-units');
+  if (!rows.length) { box.innerHTML = '<p class="muted-p">No findings from any unit yet.</p>'; return; }
+  box.innerHTML = '<div class="au-row au-hd"><span>Unit</span><span>Total</span><span>Open</span><span>Overdue</span><span>Last audit</span></div>' +
+    rows.map(function (r) {
+      return '<div class="au-row"><b>' + esc(unitCode(r.unit) || r.unit) + '</b><span>' + r.total + '</span><span>' + r.open + '</span><span' + (r.over ? ' style="color:#b3261e;font-weight:700"' : '') + '>' + r.over + '</span><span>' + (r.last ? new Date(r.last + 'T00:00:00').toLocaleDateString('en-GB', { day: '2-digit', month: 'short' }) : '-') + '</span></div>';
+    }).join('');
+}
+function admSync() { syncNow(); setTimeout(function () { if (!document.getElementById('admin-modal').classList.contains('hidden')) { renderUnits(); openAdmin(); } }, 4000); }
+
+function initV19() {
+  // move the Users section into the Admin panel
+  var us = document.getElementById('users-sec'), slot = document.getElementById('adm-users-slot');
+  if (us && slot) { slot.appendChild(us); us.hidden = false; }
+}
+initV19();
+// ═══ v20: central (independent) auditors + admin User ID / password ═══
+var CENTRAL = 'Central (All units)';
+['Md. Arshaful Haque', 'Ohidul Islam Chy', 'Sabbir Hossain Khan'].forEach(function (n) {
+  AUDITORS[n] = { unit: CENTRAL, desig: 'Independent Auditor', central: true };
+});
+function isCentral() { var a = globalAuditor && AUDITORS[globalAuditor]; return !!(a && a.central); }
+curUnit = function () {
+  var a = globalAuditor && AUDITORS[globalAuditor];
+  if (!a) return '';
+  return a.central ? lsGet('hird_workunit', '') : a.unit;
+};
+function workUnits() { return knownUnits().filter(function (u) { return u !== CENTRAL; }); }
+function setWorkUnit(u) {
+  lsSet('hird_workunit', u);
+  ['wu-sel', 'wu-sel2'].forEach(function (id) { var s = document.getElementById(id); if (s) s.value = u; });
+  refreshSuggestions(); renderAll(); if (typeof syncSettingsVis === 'function' && document.getElementById('sp-name')) syncSettingsVis();
+  if (u) toast('Now auditing ' + u, 'ok');
+}
+function fillWorkUnits() {
+  var opts = '<option value="">— Choose unit to audit —</option>' + workUnits().map(function (u) { return '<option>' + esc(u) + '</option>'; }).join('');
+  ['wu-sel', 'wu-sel2'].forEach(function (id) { var s = document.getElementById(id); if (s) { s.innerHTML = opts; s.value = lsGet('hird_workunit', ''); } });
+}
+canSeeAll = function () { var r = lsGet('hird_role', ''); return !cloudOn() || r === 'admin' || r === 'central'; };
+var _ensure20 = ensureAuditor;
+ensureAuditor = function (name, unit) {
+  if (unit === CENTRAL && !AUDITORS[name]) AUDITORS[name] = { unit: CENTRAL, desig: 'Independent Auditor', central: true };
+  _ensure20(name, unit);
+};
+var _ra20 = renderAll;
+renderAll = function () {
+  _ra20();
+  var w = document.getElementById('wu-row'); if (w) w.hidden = !isCentral();
+  var w2 = document.getElementById('wu-row2'); if (w2) w2.hidden = !isCentral();
+  var na = document.getElementById('need-aud');
+  if (na && isCentral() && !curUnit()) na.hidden = true;
+};
+
+// ── admin account: login / first-time setup / change ──
+function adminUrlFrom(id) { var el = document.getElementById(id); return serverUrl() || (el ? el.value.trim() : ''); }
+async function adminFinish(url, token, adminId) {
+  lsSet('hird_cloud', { url: url, key: token, auto: true });
+  var h = await cloudCall({ action: 'hello' });
+  if (h.role !== 'admin') throw new Error('Not an admin account.');
+  lsSet('hird_server', url); lsSet('hird_role', 'admin'); lsSet('hird_lastrole', 'admin'); lsSet('hird_authskip', false); lsSet('hird_user', null);
+  lsSet('hird_adminid', adminId || h.adminId || '');
+  hideAuth(); setCloud('busy');
+  var ch = document.querySelector('.aud-chip-change'); if (ch) ch.style.display = '';
+  toast('Welcome Admin. All units are syncing...', 'ok');
+  renderAll(); syncNow(true);
+  if (typeof h.pending === 'number') setPendingBadge(h.pending);
+}
+doAdminLogin = async function (e) {
+  if (e) e.preventDefault();
+  var url = adminUrlFrom('ad-url'), id = document.getElementById('ad-id').value.trim(), pw = document.getElementById('ad-pw').value;
+  if (!/^https:\/\/script\.google(usercontent)?\.com\//.test(url)) return authErr('Paste the server link (it starts with https://script.google.com/).');
+  if (!id || !pw) return authErr('Write the admin User ID and password.');
+  if (!serverUrl()) lsSet('hird_server', url);
+  var btn = document.querySelector('#au-admin button[type=submit]'); btn.disabled = true;
+  try { var r = await serverCall({ action: 'adminLogin', userId: id, password: pw }); document.getElementById('ad-pw').value = ''; await adminFinish(url, r.token, r.adminId); }
+  catch (err) { var c = cloudCfg(); c.key = ''; lsSet('hird_cloud', c); authErr(err.message); }
+  btn.disabled = false;
+};
+async function doAdminSetup(e) {
+  if (e) e.preventDefault();
+  var url = adminUrlFrom('as-url'), key = document.getElementById('as-key').value.trim();
+  var id = document.getElementById('as-id').value.trim(), pw = document.getElementById('as-pw').value, pw2 = document.getElementById('as-pw2').value;
+  if (!/^https:\/\/script\.google(usercontent)?\.com\//.test(url)) return authErr('Paste the server link (it starts with https://script.google.com/).');
+  if (key.length < 6) return authErr('Write the master admin key from the script.');
+  if (id.length < 3) return authErr('Admin User ID must be at least 3 characters.');
+  if (pw.length < 6) return authErr('Admin password must be at least 6 characters.');
+  if (pw !== pw2) return authErr('The two passwords are not the same.');
+  lsSet('hird_server', url);
+  var btn = document.querySelector('#au-adsetup button[type=submit]'); btn.disabled = true;
+  try {
+    var r = await serverCall({ action: 'adminSetup', key: key, userId: id, password: pw });
+    ['as-key', 'as-pw', 'as-pw2'].forEach(function (x) { document.getElementById(x).value = ''; });
+    await adminFinish(url, r.token, r.adminId);
+    toast('Admin account created. Next time log in with ' + r.adminId + '.', 'ok');
+  } catch (err) { authErr(err.message); }
+  btn.disabled = false;
+}
+var _authTab20 = authTab;
+authTab = function (t) {
+  var asf = document.getElementById('au-adsetup'); if (asf) asf.hidden = (t !== 'adsetup');
+  _authTab20(t === 'adsetup' ? 'none' : t);
+  if (t === 'adsetup') {
+    document.getElementById('au-tabs').hidden = true; document.getElementById('au-adm-link').hidden = true;
+    document.getElementById('as-url-wrap').hidden = !!serverUrl();
+  }
+  if (t === 'admin') document.getElementById('ad-id').value = lsGet('hird_adminid', '');
+};
+async function changeAdminAcct(e) {
+  if (e) e.preventDefault();
+  var id = document.getElementById('ac-id').value.trim(), pw = document.getElementById('ac-pw').value, pw2 = document.getElementById('ac-pw2').value;
+  if (id.length < 3) { toast('Admin User ID must be at least 3 characters.', 'err'); return; }
+  if (pw.length < 6) { toast('Password must be at least 6 characters.', 'err'); return; }
+  if (pw !== pw2) { toast('The two passwords are not the same.', 'err'); return; }
+  try {
+    var r = await cloudCall({ action: 'adminChange', userId: id, password: pw });
+    var c = cloudCfg(); c.key = r.token; lsSet('hird_cloud', c); lsSet('hird_adminid', r.adminId);
+    ['ac-pw', 'ac-pw2'].forEach(function (x) { document.getElementById(x).value = ''; });
+    document.getElementById('ac-form').hidden = true; syncAdminAcct();
+    toast('Admin ID and password changed. Other admin devices must log in again.', 'ok');
+  } catch (err) { toast(err.message, 'err'); }
+}
+function syncAdminAcct() { var el = document.getElementById('ac-who'); if (el) el.textContent = lsGet('hird_adminid', '') || 'admin key (old login)'; }
+var _openAdmin20 = openAdmin;
+openAdmin = function () { _openAdmin20(); syncAdminAcct(); };
+
+function initV20() {
+  fillRegForm(); fillWorkUnits();
+  var u = userInfo(); if (u) applyUser(u);
+  renderAll();
+}
+initV20();
+
+
 (function () { var s = document.getElementById('srch'); var fix = function () { if (/^https?:\/\//.test(s.value)) { s.value = ''; renderAll(); } }; fix(); setTimeout(fix, 600); setTimeout(fix, 2000); s.addEventListener('change', fix); })();
 
 
