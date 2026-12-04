@@ -1594,7 +1594,7 @@ body.pc #menu-btn{display:none}
 
 /* PC: full screen */
 body.pc .modal-bg{left:248px!important}
-body.pc #tour{left:248px}
+body.pc.side-on #tour{left:248px}
 body.pc #set-modal .sp-wrap,body.pc #admin-modal .sp-wrap,body.pc #dr-modal .sp-wrap{max-width:980px;padding:0 32px}
 #fs-btn{display:none}body.pc #fs-btn{display:flex}
 #dr-modal{padding:0!important;display:block!important;background:var(--s-bg)!important;backdrop-filter:none!important;z-index:250!important;overflow:auto}
@@ -1613,7 +1613,12 @@ body.pc #set-modal .sp-wrap,body.pc #admin-modal .sp-wrap,body.pc #dr-modal .sp-
 #tour{position:fixed;inset:0;z-index:2100;background:#08131f;color:#fff;display:none;flex-direction:column;font-family:Inter,Roboto,'Segoe UI',Arial,sans-serif}
 #tour.show{display:flex}
 .tv-top{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 8px}
-.tv-top b{font-size:16px;flex:1}.tv-top span{font-size:12.5px;color:#9fb3c8}
+.tv-top b{font-size:16px;flex:1}
+.tv-vc{display:flex;background:rgba(255,255,255,.1);border-radius:99px;padding:3px;gap:2px}
+.tv-vc button{border:0;background:none;color:#cfe0f5;font:600 12.5px Inter,Roboto,'Segoe UI',Arial,sans-serif;padding:6px 10px;border-radius:99px;cursor:pointer}
+.tv-vc button.on{background:#f08c46;color:#fff}
+.tv-note{position:absolute;left:50%;transform:translateX(-50%);bottom:8px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;padding:5px 10px;border-radius:8px;white-space:nowrap;pointer-events:none}
+@media(max-width:520px){.tv-top b{font-size:0}.tv-top b::before{content:"\25B6";font-size:16px}.tv-vc button{padding:6px 8px;font-size:12px}}.tv-top span{font-size:12.5px;color:#9fb3c8}
 .tv-x{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:22px;cursor:pointer}
 .tv-stage{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;min-height:0;padding:0 8px}
 .tv-box{position:relative;overflow:hidden;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
@@ -1660,6 +1665,21 @@ body.pc #set-modal .sp-wrap,body.pc #admin-modal .sp-wrap,body.pc #dr-modal .sp-
 .sc.on .l{opacity:0;animation:tvFromL .6s ease forwards}
 .sc.on .f i{animation:tvFill 1s ease forwards}
 .sc.on .d{opacity:0;animation:tvDrop .8s ease forwards}
+
+/* v36: gentle motion through the whole scene, so the tour never looks frozen */
+@keyframes tvZoom{from{transform:scale(1)}to{transform:scale(1.07)}}
+@keyframes tvDrift{0%{background-position:0% 0%}100%{background-position:100% 100%}}
+@keyframes tvGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}50%{box-shadow:0 0 0 9px rgba(255,255,255,.28)}}
+@keyframes tvFloat{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.sc .bg{background-size:160% 160%!important}
+.sc.on .bg{animation:tvDrift 9s ease-in-out infinite alternate}
+.sc.on{animation:tvZoom var(--sd,6s) linear forwards;transform-origin:50% 50%}
+.sc[data-i="3"].on .p{animation:tvPop .55s ease forwards,tvGlow 1.6s ease-in-out infinite}
+.sc.on .card3,.sc.on .ph{animation-name:tvFromR,tvFloat;animation-duration:.6s,3.2s;animation-timing-function:ease,ease-in-out;animation-iteration-count:1,infinite;animation-fill-mode:forwards,none}
+.sc.on .ph.l{animation-name:tvFromL,tvFloat}
+.sc.on .card3.a{animation-name:tvIn,tvFloat}
+.sc.on .card3.p{animation-name:tvPop,tvFloat}
+.sc.on .ph:not(.l):not(.r),.sc.on .card3:not(.a):not(.p):not(.r):not(.l){animation:tvFloat 3.2s ease-in-out infinite}
 </style>
 <script>/*! ExcelJS 19-10-2023 */
 
@@ -2311,7 +2331,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   <div class="modal-foot"><button class="btn btn-primary btn-sm" onclick="agreeTerms()">I agree</button></div>
 </div></div>
 <div id="tour" aria-label="App tour">
-  <div class="tv-top"><b>&#9654; App tour</b><span id="tv-count"></span><button class="tv-x" onclick="closeTour()" aria-label="Close">&#215;</button></div>
+  <div class="tv-top"><b>&#9654; App tour</b><div class="tv-vc" id="tv-vc" aria-label="Voice" style="display:none"><button data-v="bn">বাংলা</button><button data-v="en">English</button><button data-v="both">দুটো</button><button data-v="off" aria-label="Voice off">&#128263;</button></div><span id="tv-count"></span><button class="tv-x" onclick="closeTour()" aria-label="Close">&#215;</button></div>
   <div class="tv-stage" id="tv-stage"><div class="tv-box" id="tv-box"><div class="tv-cv" id="tv-cv">
 
     <div class="sc" data-i="0"><div class="bg" style="background:radial-gradient(circle at 50% 40%,#22508a,#0c1d33 70%)"></div>
@@ -5675,7 +5695,7 @@ function buildSettings() {
   grp('HELP'); put(rowBy('System check'));
   grp('ADMIN', 'sp-admin-g'); put(rowBy('Cloud sync')); put(document.getElementById('users-sec'));
   var b = document.createElement('div');
-  b.innerHTML = '<button class="sp-btn" id="sp-out" onclick="spOut()">Log out</button><p class="sp-ver" id="sp-ver" onclick="spVer()">Audit Management · version 32</p>';
+  b.innerHTML = '<button class="sp-btn" id="sp-out" onclick="spOut()">Log out</button><p class="sp-ver" id="sp-ver" onclick="spVer()">Audit Management · version 40</p>';
   wrap.appendChild(b);
   // anything left (safety) goes at the end
   [].slice.call(body.children).forEach(function (n) { if (n !== wrap) wrap.insertBefore(n, b); });
@@ -7327,6 +7347,284 @@ async function delCloudArchive(id) {
   if (!confirm('Delete this audit from the server? Its photos are removed too. Copies on phones and in folders stay.')) return;
   try { await cloudCall({ action: 'delArchive', id: id }); toast('Deleted from the server.', 'ok'); loadCloudArchives(); } catch (e) { toast(e.message, 'err'); }
 }
+
+// ═══ v33: App tour with voice (Bangla / English / both / off), using the phone's or PC's own voice ═══
+var TV_VOICE = lsGet('hird_tvvoice', 'bn');
+var tvSpeakDone = true, tvWaiting = false, tvSpeakId = 0;
+function tvVoiceList() { try { return window.speechSynthesis ? speechSynthesis.getVoices() || [] : []; } catch (e) { return []; } }
+function tvPickVoice(lang) {
+  var v = tvVoiceList(), re = lang === 'bn' ? /^bn/i : /^en/i;
+  var all = v.filter(function (x) { return re.test(x.lang); });
+  if (lang === 'en') all.sort(function (a, b) { return (/en-(IN|GB)/i.test(b.lang) ? 1 : 0) - (/en-(IN|GB)/i.test(a.lang) ? 1 : 0); });
+  return all[0] || null;
+}
+function tvNote(t) {
+  var box = document.getElementById('tv-box'); if (!box) return;
+  var n = box.querySelector('.tv-note'); if (!n) { n = document.createElement('div'); n.className = 'tv-note'; box.appendChild(n); }
+  n.textContent = t; n.style.display = t ? '' : 'none';
+}
+function tvWaitVoices(cb) {
+  if (tvVoiceList().length || !window.speechSynthesis) { cb(); return; }
+  var done = false, go = function () { if (!done) { done = true; cb(); } };
+  try { speechSynthesis.addEventListener('voiceschanged', go, { once: true }); } catch (e) {}
+  setTimeout(go, 700);
+}
+function tvStopVoice() { tvSpeakId++; tvSpeakDone = true; tvWaiting = false; try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {} }
+function tvSpeak(i) {
+  tvStopVoice(); tvNote('');
+  if (TV_VOICE === 'off' || !window.speechSynthesis || i < 0 || i >= TOUR_CAPS.length) return;
+  var id = tvSpeakId; tvSpeakDone = false;
+  tvWaitVoices(function () {
+    if (id !== tvSpeakId) return;
+    var want = TV_VOICE === 'both' ? ['en', 'bn'] : [TV_VOICE], hasBn = !!tvPickVoice('bn'), voicesKnown = tvVoiceList().length > 0;
+    if (want.indexOf('bn') !== -1 && voicesKnown && !hasBn) {
+      tvNote('এই ডিভাইসে বাংলা voice নেই — English এ শোনাচ্ছে');
+      want = ['en'];
+    }
+    var k = 0;
+    (function next() {
+      if (id !== tvSpeakId) return;
+      if (k >= want.length) { tvSpeakDone = true; if (tvWaiting) { tvWaiting = false; tourGo(tvI + 1); } return; }
+      var lang = want[k++], u = new SpeechSynthesisUtterance(lang === 'bn' ? TOUR_CAPS[i][1] : TOUR_CAPS[i][0]);
+      u.lang = lang === 'bn' ? 'bn-BD' : 'en-US'; var v = tvPickVoice(lang); if (v) u.voice = v;
+      u.rate = lang === 'bn' ? 0.95 : 1; u.pitch = 1;
+      u.onend = u.onerror = function () { setTimeout(next, 250); };
+      try { speechSynthesis.speak(u); } catch (e) { next(); }
+    })();
+  });
+}
+// the scene moves on only when its time is up AND the voice has finished
+tourRun = function () {
+  tvT0 = Date.now(); clearTimeout(tvTimer);
+  tvTimer = setTimeout(function () { if (!tvSpeakDone && TV_VOICE !== 'off') { tvWaiting = true; return; } tourGo(tvI + 1); }, tvLeft);
+  cancelAnimationFrame(tvRaf);
+  var b = document.querySelectorAll('#tv-bar b')[tvI], full = TOUR_CAPS[tvI][2];
+  (function step() { if (tvPaused) return; var done = full - tvLeft + (Date.now() - tvT0); if (b) b.style.width = Math.min(100, done / full * 100) + '%'; tvRaf = requestAnimationFrame(step); })();
+};
+var _tourGo33 = tourGo;
+tourGo = function (i) {
+  tvWaiting = false;
+  _tourGo33(i);
+  if (i >= 0 && i < TOUR_CAPS.length) tvSpeak(i < 0 ? 0 : i); else tvStopVoice();
+};
+var _tourToggle33 = tourToggle;
+tourToggle = function () {
+  var replay = document.getElementById('tv-pp').getAttribute('aria-label') === 'Play again';
+  _tourToggle33();
+  if (replay) return;
+  if (tvPaused) tvStopVoice(); else tvSpeak(tvI);
+};
+var _closeTour33 = closeTour;
+closeTour = function () { tvStopVoice(); _closeTour33(); };
+var _tourEnd33 = tourEnd;
+tourEnd = function () { _tourEnd33(); };
+window.addEventListener('popstate', function () { if (!document.getElementById('tour').classList.contains('show')) tvStopVoice(); });
+document.addEventListener('visibilitychange', function () { if (document.hidden) tvStopVoice(); });
+function tvSetVoice(v) {
+  TV_VOICE = v; lsSet('hird_tvvoice', v);
+  [].forEach.call(document.querySelectorAll('#tv-vc button'), function (b) { b.classList.toggle('on', b.getAttribute('data-v') === v); });
+  if (document.getElementById('tour').classList.contains('show') && !tvPaused) tvSpeak(tvI); else tvStopVoice();
+}
+
+// ═══ v34: the admin's own recorded English voice for the App tour ═══
+var TOUR_EN_AUDIO = { src: '', cuts: [0.0, 2.824, 7.597, 12.051, 20.918, 25.442, 29.656, 33.456, 37.458, 40.543] };
+var tvAudio = null;
+function tvRecStop() { if (tvAudio) { try { tvAudio.pause(); } catch (e) {} tvAudio.ontimeupdate = null; } }
+function tvPlayRec(i, done) {
+  if (!tvAudio) { tvAudio = new Audio(TOUR_EN_AUDIO.src); tvAudio.preload = 'auto'; }
+  var a = tvAudio, s = TOUR_EN_AUDIO.cuts[i], e = TOUR_EN_AUDIO.cuts[i + 1], fin = false;
+  var end = function () { if (fin) return; fin = true; a.ontimeupdate = null; try { a.pause(); } catch (x) {} clearTimeout(guard); done(); };
+  var guard = setTimeout(end, (e - s) * 1000 + 1500);
+  a.ontimeupdate = function () { if (a.currentTime >= e - 0.03) end(); };
+  try { a.currentTime = s; var pr = a.play(); if (pr && pr.catch) pr.catch(function () { end(); }); } catch (x) { end(); }
+}
+var _tvStop34 = tvStopVoice;
+tvStopVoice = function () { tvRecStop(); _tvStop34(); };
+tvSpeak = function (i) {
+  tvStopVoice(); tvNote('');
+  if (TV_VOICE === 'off' || i < 0 || i >= TOUR_CAPS.length) return;
+  var id = tvSpeakId; tvSpeakDone = false;
+  var finish = function () { if (id !== tvSpeakId) return; tvSpeakDone = true; if (tvWaiting) { tvWaiting = false; tourGo(tvI + 1); } };
+  var speakBn = function (cb) {
+    if (!window.speechSynthesis) { cb(); return; }
+    tvWaitVoices(function () {
+      if (id !== tvSpeakId) return;
+      if (tvVoiceList().length && !tvPickVoice('bn')) { tvNote('এই ডিভাইসে বাংলা voice নেই'); cb(); return; }
+      var u = new SpeechSynthesisUtterance(TOUR_CAPS[i][1]); u.lang = 'bn-BD'; var v = tvPickVoice('bn'); if (v) u.voice = v; u.rate = 0.95;
+      u.onend = u.onerror = function () { setTimeout(function () { if (id === tvSpeakId) cb(); }, 250); };
+      try { speechSynthesis.speak(u); } catch (e) { cb(); }
+    });
+  };
+  if (TV_VOICE === 'en') tvPlayRec(i, finish);
+  else if (TV_VOICE === 'both') tvPlayRec(i, function () { if (id !== tvSpeakId) return; setTimeout(function () { if (id === tvSpeakId) speakBn(finish); }, 300); });
+  else speakBn(function () {
+    // no Bangla voice on this device: play the recorded English instead
+    if (id !== tvSpeakId) return;
+    if (tvVoiceList().length && !tvPickVoice('bn')) tvPlayRec(i, finish); else finish();
+  });
+};
+
+// ═══ v35: with the recorded English voice the tour flows without pauses (each scene lasts as long as its line) ═══
+var TOUR_DUR0 = TOUR_CAPS.map(function (c) { return c[2]; });
+var _tourGo35 = tourGo;
+tourGo = function (i) {
+  if (i >= 0 && i < TOUR_CAPS.length) {
+    var c = TOUR_EN_AUDIO.cuts;
+    TOUR_CAPS[i][2] = TV_VOICE === 'en' ? Math.round((c[i + 1] - c[i]) * 1000) + (i === TOUR_CAPS.length - 1 ? 900 : 60) : TOUR_DUR0[i];
+  }
+  _tourGo35(i);
+};
+
+// v36: each scene zooms slowly for exactly as long as it lasts
+var _tourGo36 = tourGo;
+tourGo = function (i) {
+  _tourGo36(i);
+  if (i >= 0 && i < TOUR_CAPS.length) { var sc = document.querySelector('#tv-cv .sc[data-i="' + i + '"]'); if (sc) sc.style.setProperty('--sd', TOUR_CAPS[i][2] + 'ms'); }
+};
+
+// v36: the tour sits beside the side menu only when the menu is on screen (not over the login page)
+var _openTour36 = openTour;
+openTour = function () {
+  var side = document.querySelector('.side'), au = document.getElementById('auth');
+  var sideOn = !!(side && side.offsetWidth && !(au && au.classList.contains('show')));
+  document.body.classList.toggle('side-on', sideOn);
+  _openTour36();
+  tourFit();
+};
+
+// ═══ v37: recorded Bangla voice too — বাংলা, English or both, all recorded, no pauses ═══
+var TOUR_BN_AUDIO = { src: '', cuts: [0.0, 4.027, 9.524, 14.34, 21.361, 27.663, 33.621, 37.992, 43.074, 47.443] };
+var tvAudios = {};
+function tvRecStop2() { Object.keys(tvAudios).forEach(function (k) { var a = tvAudios[k]; try { a.pause(); } catch (e) {} a.ontimeupdate = null; }); }
+function tvPlayRec2(which, i, done) {
+  var src = which === 'bn' ? TOUR_BN_AUDIO : TOUR_EN_AUDIO;
+  if (!tvAudios[which]) { tvAudios[which] = new Audio(src.src); tvAudios[which].preload = 'auto'; }
+  var a = tvAudios[which], s = src.cuts[i], e = src.cuts[i + 1], fin = false;
+  var end = function () { if (fin) return; fin = true; a.ontimeupdate = null; try { a.pause(); } catch (x) {} clearTimeout(guard); done(); };
+  var guard = setTimeout(end, (e - s) * 1000 + 1500);
+  a.ontimeupdate = function () { if (a.currentTime >= e - 0.03) end(); };
+  try { a.currentTime = s; var pr = a.play(); if (pr && pr.catch) pr.catch(function () { end(); }); } catch (x) { end(); }
+}
+function tvSegLen(which, i) { var c = (which === 'bn' ? TOUR_BN_AUDIO : TOUR_EN_AUDIO).cuts; return c[i + 1] - c[i]; }
+var _tvStop37 = tvStopVoice;
+tvStopVoice = function () { tvRecStop2(); _tvStop37(); };
+tvSpeak = function (i) {
+  tvStopVoice(); tvNote('');
+  if (TV_VOICE === 'off' || i < 0 || i >= TOUR_CAPS.length) return;
+  var id = tvSpeakId; tvSpeakDone = false;
+  var finish = function () { if (id !== tvSpeakId) return; tvSpeakDone = true; if (tvWaiting) { tvWaiting = false; tourGo(tvI + 1); } };
+  if (TV_VOICE === 'both') tvPlayRec2('en', i, function () { if (id !== tvSpeakId) return; setTimeout(function () { if (id === tvSpeakId) tvPlayRec2('bn', i, finish); }, 300); });
+  else tvPlayRec2(TV_VOICE === 'en' ? 'en' : 'bn', i, finish);
+};
+// each scene lasts exactly as long as its voice, so the tour flows without stopping
+var TOUR_ORIG37 = TOUR_DUR0.slice();
+var _tourGo37 = tourGo;
+tourGo = function (i) {
+  if (i >= 0 && i < TOUR_CAPS.length) {
+    var last = i === TOUR_CAPS.length - 1 ? 900 : 60, ms;
+    if (TV_VOICE === 'en') ms = tvSegLen('en', i) * 1000;
+    else if (TV_VOICE === 'bn') ms = tvSegLen('bn', i) * 1000;
+    else if (TV_VOICE === 'both') ms = (tvSegLen('en', i) + tvSegLen('bn', i)) * 1000 + 120;
+    else ms = TOUR_DUR0[i];
+    TOUR_CAPS[i][2] = Math.round(ms) + (TV_VOICE === 'off' ? 0 : last);
+    TOUR_DUR0[i] = TV_VOICE === 'off' ? TOUR_ORIG37[i] : TOUR_CAPS[i][2];
+  }
+  _tourGo37(i);
+};
+
+// ═══ v38: the voice drives the tour — audio plays continuously (no jumping), scenes follow the voice ═══
+var tvDrv = { raf: 0, phase: '', cur: null };
+function tvAud(which) {
+  var src = which === 'bn' ? TOUR_BN_AUDIO : TOUR_EN_AUDIO;
+  if (!tvAudios[which]) { tvAudios[which] = new Audio(src.src); tvAudios[which].preload = 'auto'; }
+  return tvAudios[which];
+}
+function tvCuts(which) { return (which === 'bn' ? TOUR_BN_AUDIO : TOUR_EN_AUDIO).cuts; }
+function tvPrime() {   // unlock the Bangla player inside the tap that opened the tour (iPhone needs this for "both")
+  var a = tvAud('bn');
+  try { a.muted = true; var pr = a.play(); var un = function () { if (tvDrv.cur !== a) a.pause(); a.muted = false; }; if (pr && pr.then) pr.then(un).catch(function () { a.muted = false; }); else un(); } catch (e) {}
+}
+function tvHalt() { if (tvDrv.w) tvDrv.w.kill(); tvDrv.w = null; ['en', 'bn'].forEach(function (w) { if (tvAudios[w]) { try { tvAudios[w].pause(); } catch (e) {} } }); }
+function tvPlace(a, t) { if (Math.abs(a.currentTime - t) > 0.25) { try { a.currentTime = t; } catch (e) {} } }
+function tvWatch(a, until, next) {
+  if (tvDrv.w) tvDrv.w.kill();
+  var fired = false, raf = 0, guard = 0;
+  var w = { kill: function () { fired = true; clearTimeout(guard); cancelAnimationFrame(raf); } };
+  tvDrv.w = w;
+  var arm = function () { clearTimeout(guard); guard = setTimeout(go, Math.max(1500, (until - a.currentTime) * 1000 + 2500)); };
+  function go() { if (fired) return; if (a.paused && tvPaused) { arm(); return; } w.kill(); if (tvDrv.w === w) tvDrv.w = null; next(); }
+  arm();
+  (function loop() { if (fired) return; if ((!a.paused && a.currentTime >= until - 0.02) || a.ended) { go(); return; } raf = requestAnimationFrame(loop); })();
+}
+function tvDrive(i) {
+  var id = ++tvSpeakId, N = TOUR_CAPS.length;
+  if (TV_VOICE === 'off') return;
+  var after = function () {   // this scene's voice is over: go straight on
+    if (id !== tvSpeakId) return;
+    if (i + 1 < N) tourGo(i + 1); else { tvHalt(); tourEnd(); }
+  };
+  var playFrom = function (which, k, done) {
+    var a = tvAud(which), c = tvCuts(which);
+    tvPlace(a, c[k]); tvDrv.cur = a;
+    var pr; try { pr = a.play(); } catch (e) {}
+    if (pr && pr.catch) pr.catch(function () { done(); });
+    tvWatch(a, c[k + 1], function () { if (id !== tvSpeakId) return; done(); });
+  };
+  if (TV_VOICE === 'both') {
+    var bnA = tvAud('bn'); if (tvDrv.cur !== bnA || !bnA.muted) bnA.pause();
+    tvPlace(bnA, tvCuts('bn')[i]);                      // the Bangla line is ready before English ends
+    playFrom('en', i, function () {
+      tvAud('en').pause();
+      setTimeout(function () { if (id === tvSpeakId) playFrom('bn', i, function () { tvAud('bn').pause(); after(); }); }, 120);
+    });
+  } else {
+    var w = TV_VOICE === 'en' ? 'en' : 'bn', other = w === 'en' ? 'bn' : 'en';
+    if (tvAudios[other]) tvAudios[other].pause();
+    // the same file simply keeps playing into the next line: no pause, no jump
+    playFrom(w, i, after);
+  }
+}
+// no timers decide the next scene any more while a voice is on
+var _tourRun38 = tourRun;
+tourRun = function () {
+  if (TV_VOICE === 'off') return _tourRun38();
+  tvT0 = Date.now(); clearTimeout(tvTimer); cancelAnimationFrame(tvRaf);
+  var b = document.querySelectorAll('#tv-bar b')[tvI], full = TOUR_CAPS[tvI][2];
+  (function step() { if (tvPaused) return; var done = full - tvLeft + (Date.now() - tvT0); if (b) b.style.width = Math.min(100, done / full * 100) + '%'; tvRaf = requestAnimationFrame(step); })();
+};
+tvSpeak = function (i) { tvNote(''); if (TV_VOICE === 'off' || i < 0 || i >= TOUR_CAPS.length) { tvHalt(); return; } tvDrive(i); };
+tvStopVoice = function () { tvSpeakId++; tvHalt(); try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {} };
+tourToggle = function () {
+  var pp = document.getElementById('tv-pp');
+  if (pp.getAttribute('aria-label') === 'Play again') { tvSpeakId++; tvHalt(); ['en', 'bn'].forEach(function (w) { if (tvAudios[w]) tvPlace(tvAudios[w], 0); }); tourGo(0); return; }
+  if (!tvPaused) {
+    tvPaused = true; tvLeft -= Date.now() - tvT0; clearTimeout(tvTimer); cancelAnimationFrame(tvRaf);
+    document.getElementById('tv-cv').classList.add('paused');
+    if (TV_VOICE !== 'off' && tvDrv.cur) { try { tvDrv.cur.pause(); } catch (e) {} }
+  } else {
+    tvPaused = false; document.getElementById('tv-cv').classList.remove('paused'); tourRun();
+    if (TV_VOICE !== 'off' && tvDrv.cur) { try { tvDrv.cur.play(); } catch (e) {} }
+  }
+  ppIcon();
+};
+var _openTour38 = openTour;
+openTour = function () { tvSpeakId++; tvHalt(); if (TV_VOICE === 'both') tvPrime(); ['en', 'bn'].forEach(function (w) { if (tvAudios[w]) tvPlace(tvAudios[w], 0); }); _openTour38(); };
+
+// ═══ v40: App tour without any sound — pictures and words only, at an easy reading pace ═══
+var TOUR_SILENT_MS = [6000, 6500, 6500, 8000, 7000, 6500, 6500, 6000, 6500];
+TV_VOICE = 'off'; try { lsSet('hird_tvvoice', 'off'); } catch (e) {}
+TOUR_SILENT_MS.forEach(function (ms, i) { TOUR_CAPS[i][2] = ms; TOUR_DUR0[i] = ms; TOUR_ORIG37[i] = ms; });
+tvSetVoice = function () { TV_VOICE = 'off'; };
+tvSpeak = function () {};
+function initV33() {
+  [].forEach.call(document.querySelectorAll('#tv-vc button'), function (b) {
+    b.addEventListener('click', function () { tvSetVoice(b.getAttribute('data-v')); });
+    b.classList.toggle('on', b.getAttribute('data-v') === TV_VOICE);
+  });
+  if (!window.speechSynthesis) { var vc = document.getElementById('tv-vc'); if (vc) vc.style.display = 'none'; }
+  try { if (window.speechSynthesis) speechSynthesis.getVoices(); } catch (e) {}
+}
+initV33();
 
 
 
