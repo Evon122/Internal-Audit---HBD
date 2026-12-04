@@ -1680,6 +1680,50 @@ body.pc #set-modal .sp-wrap,body.pc #admin-modal .sp-wrap,body.pc #dr-modal .sp-
 .sc.on .card3.a{animation-name:tvIn,tvFloat}
 .sc.on .card3.p{animation-name:tvPop,tvFloat}
 .sc.on .ph:not(.l):not(.r),.sc.on .card3:not(.a):not(.p):not(.r):not(.l){animation:tvFloat 3.2s ease-in-out infinite}
+
+/* v41 design: calmer list screen, getting-started guide */
+.flt-tog{display:none;gap:6px;align-items:center;white-space:nowrap}
+.flt-n{background:#1d4f91;color:#fff;border-radius:99px;font-size:11px;font-weight:700;min-width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;padding:0 5px}
+@media(max-width:1023px){
+  body:not(.pc) .flt-tog{display:inline-flex}
+  body:not(.pc) .fi-toolbar .search-wrap{flex:1 1 60%;min-width:0}
+  body:not(.pc):not(.flt-open) #flt-rating,body:not(.pc):not(.flt-open) #flt-scope,body:not(.pc):not(.flt-open) #flt-exp,body:not(.pc):not(.flt-open) #flt-sort,body:not(.pc):not(.flt-open) #btn-bulk{display:none!important}
+  body.flt-open .flt-tog{background:#e3ecf6;color:#1d4f91}
+  .bk-banner{flex-wrap:wrap;gap:6px 10px;font-size:13.5px}
+}
+.bk-later{color:#7a5b00}
+.od-banner{font-size:13.5px;padding:8px 12px}
+.mnu .mn-help{padding-top:10px}
+.gs-card{background:var(--a-card,#fff);border-radius:16px;padding:18px;margin:12px;border:1px solid var(--c-border,#e3e6ea)}
+.gs-card h3{margin:0 0 4px;font-size:17px}.gs-card>p{margin:0 0 12px;color:#6b717a;font-size:13.5px}
+.gs-step{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--c-border,#eceef1)}
+.gs-step:first-of-type{border-top:0}
+.gs-n{width:30px;height:30px;border-radius:50%;background:#1d4f91;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.gs-step.done .gs-n{background:#2e9b57}
+.gs-step div{flex:1;min-width:0}.gs-step b{display:block;font-size:14.5px}.gs-step span{font-size:12.5px;color:#6b717a}
+body.pc .gs-card{margin:16px 0;max-width:720px}
+
+/* v42 design polish */
+@media(max-width:1023px){body:not(.pc) .fi-list:has(.gs-card){padding-bottom:150px}}
+.date-due{background:#f1f4f8;color:#44546a;border:1px solid #dde3ea}
+[data-theme=dark] .date-due{background:#16233d;color:#b9c6da;border-color:#263a60}
+.fi-sub{display:flex!important;flex-wrap:wrap;align-items:center;gap:6px 10px!important;white-space:normal!important}
+.fi-where{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.fi-tags{display:inline-flex;gap:6px;flex-wrap:nowrap}
+.fi-tags .badge{white-space:nowrap}
+.gs-n{color:#fff!important;font-size:14px}
+@media(max-width:1023px){
+  body:not(.pc) .fi-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  body:not(.pc) .fi-toolbar .search-wrap{flex:1 1 0!important;min-width:0!important;width:auto!important}
+  body:not(.pc) .fi-toolbar .flt-tog{flex:0 0 auto;height:44px;border-radius:22px;padding:0 14px}
+  body:not(.pc):not(.flt-open) #flt-status{display:none!important}
+  body.flt-open .fi-toolbar .flt-sel{flex:1 1 calc(50% - 8px)}
+  .bk-banner[style*=flex]{display:grid!important;grid-template-columns:1fr auto auto;gap:4px 8px!important;align-items:center;padding:10px 12px!important}
+  .bk-banner>span{grid-column:1 / -1}
+    .bk-banner>span{font-weight:500}
+  .bk-banner .btn{margin:0!important;white-space:nowrap}
+  .bk-banner .btn-gold{grid-column:2}.bk-banner .bk-later{grid-column:3}
+}
 </style>
 <script>/*! ExcelJS 19-10-2023 */
 
@@ -1726,10 +1770,6 @@ https://github.com/nodeca/pako/blob/main/LICENSE
  * @copyright Louis-Dominique Dubeau
  */function i(e){return e>=65&&e<=90||95===e||e>=97&&e<=122||e>=192&&e<=214||e>=216&&e<=246||e>=248&&e<=767||e>=880&&e<=893||e>=895&&e<=8191||e>=8204&&e<=8205||e>=8304&&e<=8591||e>=11264&&e<=12271||e>=12289&&e<=55295||e>=63744&&e<=64975||e>=65008&&e<=65533||e>=65536&&e<=983039}Object.defineProperty(r,"__esModule",{value:!0}),r.NC_NAME_START_CHAR="A-Z_a-z\xc0-\xd6\xd8-\xf6\xf8-\u02ff\u0370-\u037d\u037f-\u1fff\u200c-\u200d\u2070-\u218f\u2c00-\u2fef\u3001-\ud7ff\uf900-\ufdcf\ufdf0-\ufffd\ud800\udc00-\udb7f\udfff",r.NC_NAME_CHAR="-"+r.NC_NAME_START_CHAR+".0-9\xb7\u0300-\u036f\u203f-\u2040",r.NC_NAME_START_CHAR_RE=new RegExp("^["+r.NC_NAME_START_CHAR+"]$","u"),r.NC_NAME_CHAR_RE=new RegExp("^["+r.NC_NAME_CHAR+"]$","u"),r.NC_NAME_RE=new RegExp("^["+r.NC_NAME_START_CHAR+"]["+r.NC_NAME_CHAR+"]*$","u"),r.isNCNameStartChar=i,r.isNCNameChar=function(e){return i(e)||45===e||46===e||e>=48&&e<=57||183===e||e>=768&&e<=879||e>=8255&&e<=8256}},{}]},{},[15])(15)}));
 //# sourceMappingURL=exceljs.bare.min.js.map</script>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
-<meta name="mobile-web-app-capable" content="yes">
 </head>
 <body>
 
@@ -1820,7 +1860,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
      TAB: ADD FINDING
 ══════════════════════════════════════ -->
 <div class="page active" id="tab-entry">
-<div class="bk-banner" id="bk-banner" style="display:none">&#128190; <span id="bk-text"></span> <span>Take a backup so your findings are safe.</span><button class="btn btn-gold btn-sm" onclick="backupNow()">Backup now</button></div>
+<div class="bk-banner" id="bk-banner" style="display:none"><span>&#128190; <b id="bk-text"></b> Take a backup so your findings are safe.</span><button class="btn btn-gold btn-sm" onclick="backupNow()">Backup now</button><button class="btn btn-ghost btn-sm bk-later" onclick="bkLater()">Later</button></div>
 <div class="kpi-strip">
   <div class="kpi k-total"><div class="kpi-ic">&#128196;</div><div><div class="kpi-v" id="kpi-total">0</div><div class="kpi-l">Total Findings</div></div></div>
   <div class="kpi k-pend"><div class="kpi-ic">&#9203;</div><div><div class="kpi-v" id="kpi-pend">0</div><div class="kpi-l">Open / Pending</div></div></div>
@@ -2034,6 +2074,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       <span class="search-icon">&#128269;</span>
       <input type="search" id="srch" name="hb-find-search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Search findings..." oninput="renderAll()">
     </div>
+    <button class="btn btn-ghost btn-sm flt-tog" id="flt-tog" onclick="document.body.classList.toggle('flt-open')" aria-label="More filters"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg> Filters<span class="flt-n" id="flt-n" hidden></span></button>
     <select id="flt-status" class="flt-sel" onchange="renderAll()">
       <option value="">All Statuses</option>
       <option>Pending</option><option>In Progress</option><option>Solved</option>
@@ -2183,6 +2224,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     <button class="mi" onclick="menuGo('end')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>End audit &amp; export Excel</button>
     <button class="mi" onclick="menuGo('backup')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Backup &amp; restore</button>
     <button class="mi" onclick="menuGo('settings')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Settings</button>
+    <div class="mn-lbl mn-help">HELP</div>
     <button class="mi" onclick="menuGo('help')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg>Help &amp; guide</button>
     <button class="mi" onclick="menuGo('contact')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Contact admin</button>
     <button class="mi" onclick="menuGo('tour')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg>App tour</button>
@@ -2266,7 +2308,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   <form class="modal-body" onsubmit="doChangePw(event)" style="display:grid;gap:10px">
     <p id="pw-msg" style="font-size:13px;color:#6b717a;margin:0"></p>
     <input class="set-in" id="pw-old" type="password" placeholder="Current (or temporary) password" autocomplete="current-password" style="width:100%">
-    <input class="set-in" id="pw-new" type="password" placeholder="New password (4+)" autocomplete="new-password" style="width:100%">
+    <input class="set-in" id="pw-new" type="password" placeholder="New password (6+)" autocomplete="new-password" style="width:100%">
     <input class="set-in" id="pw-new2" type="password" placeholder="New password again" autocomplete="new-password" style="width:100%">
     <button class="btn btn-primary btn-sm" type="submit">Save password</button>
   </form>
@@ -2649,6 +2691,12 @@ const SCHEMA = [
 ];
 const PHOTO_SCHEMA = [&#x27;CREATE TABLE IF NOT EXISTS photos (id TEXT PRIMARY KEY, data TEXT, created INTEGER)&#x27;];
 
+const MIGRATE = [
+  &#x27;ALTER TABLE users ADD COLUMN token_at INTEGER DEFAULT 0&#x27;,
+  &#x27;ALTER TABLE admins ADD COLUMN token_at INTEGER DEFAULT 0&#x27;,
+  &#x27;CREATE TABLE IF NOT EXISTS fails (k TEXT PRIMARY KEY, n INTEGER DEFAULT 0, until INTEGER DEFAULT 0)&#x27;,
+];
+const SESSION_DAYS = 30, LOCK_TRIES = 5, LOCK_MIN = 15, PBKDF2_ITER = 5000;
 let readyMain = false;
 const readyPh = {};
 const seen = new Map();
@@ -2660,13 +2708,13 @@ export default {
     if (request.method === &#x27;OPTIONS&#x27;) return new Response(&#x27;ok&#x27;, { headers: CORS });
     const url = new URL(request.url);
     if (request.method === &#x27;GET&#x27; &amp;&amp; url.pathname.indexOf(&#x27;/p/&#x27;) === 0) return await servePhoto(env, url.pathname.slice(3));
-    if (request.method !== &#x27;POST&#x27;) return out({ ok: true, app: &#x27;hb-audit-sync&#x27;, v: 6, db: !!env.DB, photoDbs: photoDbs(env).length, key: MASTER.length &gt;= 8 });
+    if (request.method !== &#x27;POST&#x27;) return out({ ok: true, app: &#x27;hb-audit-sync&#x27;, v: 7, db: !!env.DB, photoDbs: photoDbs(env).length, key: MASTER.length &gt;= 8 });
     let body;
     try { body = JSON.parse(await request.text()); } catch (_) { return out({ ok: false, error: &#x27;Bad request&#x27; }); }
     if (MASTER.length &lt; 8 || MASTER.indexOf(&#x27;CHANGE-ME&#x27;) === 0) return out({ ok: false, error: &#x27;Server setup: add the ADMIN_KEY secret in Cloudflare (Settings &gt; Variables and Secrets)&#x27; });
     if (!env.DB) return out({ ok: false, error: &#x27;Server setup: bind the D1 database as &quot;DB&quot;&#x27; });
     try {
-      if (!readyMain) { await env.DB.batch(SCHEMA.map((q) =&gt; env.DB.prepare(q))); readyMain = true; }
+      if (!readyMain) { await env.DB.batch(SCHEMA.map((q) =&gt; env.DB.prepare(q))); for (const q of MIGRATE) { try { await env.DB.prepare(q).run(); } catch (e) { /* already there */ } } readyMain = true; }
       return out(await handle(env, body || {}, url.origin));
     } catch (err) {
       return out({ ok: false, error: String((err &amp;&amp; err.message) || err) });
@@ -2681,7 +2729,29 @@ async function sha256hex(s) {
   const d = await crypto.subtle.digest(&#x27;SHA-256&#x27;, new TextEncoder().encode(s));
   return Array.from(new Uint8Array(d)).map((b) =&gt; (&#x27;0&#x27; + b.toString(16)).slice(-2)).join(&#x27;&#x27;);
 }
-function hashPw(id, pw) { return sha256hex(&#x27;hb|&#x27; + String(id).toLowerCase() + &#x27;|&#x27; + pw); }
+function legacyHash(id, pw) { return sha256hex(&#x27;hb|&#x27; + String(id).toLowerCase() + &#x27;|&#x27; + pw); }
+const hex = (u8) =&gt; Array.from(u8).map((b) =&gt; (&#x27;0&#x27; + b.toString(16)).slice(-2)).join(&#x27;&#x27;);
+async function pbkdf2(pw, saltHex, iter) {
+  const key = await crypto.subtle.importKey(&#x27;raw&#x27;, new TextEncoder().encode(pw), &#x27;PBKDF2&#x27;, false, [&#x27;deriveBits&#x27;]);
+  const salt = new Uint8Array(saltHex.match(/../g).map((h) =&gt; parseInt(h, 16)));
+  return hex(new Uint8Array(await crypto.subtle.deriveBits({ name: &#x27;PBKDF2&#x27;, hash: &#x27;SHA-256&#x27;, salt, iterations: iter }, key, 256)));
+}
+// password stored as p2$iterations$salt$hash (salted, slow to guess); old plain SHA-256 ones still work and are upgraded at the next login
+async function hashPw(id, pw) { const salt = hex(crypto.getRandomValues(new Uint8Array(16))); return &#x27;p2$&#x27; + PBKDF2_ITER + &#x27;$&#x27; + salt + &#x27;$&#x27; + (await pbkdf2(String(pw), salt, PBKDF2_ITER)); }
+async function checkPw(stored, id, pw) {
+  stored = String(stored || &#x27;&#x27;);
+  if (stored.indexOf(&#x27;p2$&#x27;) === 0) { const x = stored.split(&#x27;$&#x27;); return { ok: (await pbkdf2(String(pw), x[2], Number(x[1]))) === x[3], old: false }; }
+  return { ok: stored === (await legacyHash(id, pw)), old: true };
+}
+// too many wrong passwords: lock that account for a while
+async function lockLeft(env, k) { const r = await env.DB.prepare(&#x27;SELECT n, until FROM fails WHERE k = ?&#x27;).bind(k).first(); return r &amp;&amp; r.until &gt; Date.now() ? Math.ceil((r.until - Date.now()) / 60000) : 0; }
+async function failed(env, k) {
+  const r = await env.DB.prepare(&#x27;INSERT INTO fails (k, n, until) VALUES (?, 1, 0) ON CONFLICT (k) DO UPDATE SET n = n + 1 RETURNING n&#x27;).bind(k).first();
+  if (r &amp;&amp; r.n &gt;= LOCK_TRIES) { await env.DB.prepare(&#x27;UPDATE fails SET n = 0, until = ? WHERE k = ?&#x27;).bind(Date.now() + LOCK_MIN * 60000, k).run(); return LOCK_MIN; }
+  return 0;
+}
+async function cleared(env, k) { await env.DB.prepare(&#x27;DELETE FROM fails WHERE k = ?&#x27;).bind(k).run(); }
+const lockMsg = (m) =&gt; &#x27;Too many wrong passwords. Try again in &#x27; + m + &#x27; minute&#x27; + (m &gt; 1 ? &#x27;s&#x27; : &#x27;&#x27;) + &#x27;, or ask the admin.&#x27;;
 function cleanId(id) { return String(id || &#x27;&#x27;).trim().toLowerCase(); }
 function codesOf(unitText) { return (String(unitText || &#x27;&#x27;).match(/\(([A-Z]\d+)\)/g) || []).map((x) =&gt; x.replace(/[()]/g, &#x27;&#x27;)); }
 function roleOf(who) { return who.admin ? &#x27;admin&#x27; : who.central ? &#x27;central&#x27; : &#x27;unit&#x27;; }
@@ -2754,7 +2824,7 @@ async function handle(env, req, origin) {
 async function register(env, req) {
   const id = cleanId(req.userId), pw = String(req.password || &#x27;&#x27;);
   if (id.length &lt; 3 || id.length &gt; 60) return { ok: false, error: &#x27;User ID must be 3 to 60 characters&#x27; };
-  if (pw.length &lt; 4) return { ok: false, error: &#x27;Password must be at least 4 characters&#x27; };
+  if (pw.length &lt; 6) return { ok: false, error: &#x27;Password must be at least 6 characters&#x27; };
   if (!req.name || !(codesOf(req.unit).length || req.unit === CENTRAL)) return { ok: false, error: &#x27;Choose your name and unit&#x27; };
   const u = await env.DB.prepare(&#x27;SELECT status FROM users WHERE id = ?&#x27;).bind(id).first();
   if (u &amp;&amp; u.status !== &#x27;rejected&#x27;) return { ok: false, error: &#x27;This User ID already exists. Please log in.&#x27; };
@@ -2764,14 +2834,18 @@ async function register(env, req) {
   return { ok: true, status: st };
 }
 async function login(env, req) {
-  const id = cleanId(req.userId);
+  const id = cleanId(req.userId), lk = &#x27;u:&#x27; + id;
+  const left = await lockLeft(env, lk); if (left) return { ok: false, error: lockMsg(left) };
   const u = await env.DB.prepare(&#x27;SELECT * FROM users WHERE id = ?&#x27;).bind(id).first();
-  if (!u || u.hash !== (await hashPw(id, String(req.password || &#x27;&#x27;)))) return { ok: false, error: &#x27;Wrong User ID or password&#x27; };
+  const chk = u ? await checkPw(u.hash, id, String(req.password || &#x27;&#x27;)) : { ok: false };
+  if (!chk.ok) { const m = await failed(env, lk); return { ok: false, error: m ? lockMsg(m) : &#x27;Wrong User ID or password&#x27; }; }
+  await cleared(env, lk);
+  if (chk.old) await env.DB.prepare(&#x27;UPDATE users SET hash = ? WHERE id = ?&#x27;).bind(await hashPw(id, String(req.password || &#x27;&#x27;)), id).run();
   if (u.status === &#x27;pending&#x27;) return { ok: true, status: &#x27;pending&#x27;, name: u.name };
   if (u.status === &#x27;rejected&#x27;) return { ok: false, error: &#x27;Admin did not approve this request. You can register again.&#x27; };
   if (u.status === &#x27;blocked&#x27;) return { ok: false, error: &#x27;Your access is blocked. Please contact the admin.&#x27; };
   const tok = u.token || uid();
-  await env.DB.prepare(&#x27;UPDATE users SET token = ?, last_login = ? WHERE id = ?&#x27;).bind(tok, Date.now(), id).run();
+  await env.DB.prepare(&#x27;UPDATE users SET token = ?, token_at = ?, last_login = ? WHERE id = ?&#x27;).bind(tok, Date.now(), Date.now(), id).run();
   return { ok: true, status: &#x27;approved&#x27;, token: tok, name: u.name, unit: u.unit, role: u.unit === CENTRAL ? &#x27;central&#x27; : &#x27;unit&#x27;, mustChange: !!u.must_change, pic: u.pic || &#x27;&#x27; };
 }
 async function listUsers(env) {
@@ -2798,12 +2872,21 @@ async function whoIs(env, key) {
   if (!key) return null;
   if (key === MASTER) return { admin: true, units: [], name: ADMIN_NAME };
   const r = await env.DB.batch([
-    env.DB.prepare(&#x27;SELECT id, pic FROM admins WHERE token = ?&#x27;).bind(String(key)),
-    env.DB.prepare(&quot;SELECT id, name, unit, pic FROM users WHERE token = ? AND status = &#x27;approved&#x27;&quot;).bind(String(key)),
+    env.DB.prepare(&#x27;SELECT id, pic, token_at FROM admins WHERE token = ?&#x27;).bind(String(key)),
+    env.DB.prepare(&quot;SELECT id, name, unit, pic, token_at FROM users WHERE token = ? AND status = &#x27;approved&#x27;&quot;).bind(String(key)),
   ]);
+  const now = Date.now(), DAY = 86400000;
+  // a login stays valid while it is used; after 30 days without use it ends and the person logs in again
+  const fresh = async (table, row) =&gt; {
+    const at = row.token_at || 0;
+    if (at &amp;&amp; now - at &gt; SESSION_DAYS * DAY) { await env.DB.prepare(&#x27;UPDATE &#x27; + table + &#x27; SET token = NULL WHERE id = ?&#x27;).bind(row.id).run(); return false; }
+    if (now - at &gt; DAY) await env.DB.prepare(&#x27;UPDATE &#x27; + table + &#x27; SET token_at = ? WHERE id = ?&#x27;).bind(now, row.id).run();
+    return true;
+  };
   const ad = r[0].results[0];
-  if (ad) return { admin: true, units: [], name: ADMIN_NAME, adminId: ad.id, pic: ad.pic || &#x27;&#x27; };
+  if (ad) return (await fresh(&#x27;admins&#x27;, ad)) ? { admin: true, units: [], name: ADMIN_NAME, adminId: ad.id, pic: ad.pic || &#x27;&#x27; } : null;
   const u = r[1].results[0];
+  if (u &amp;&amp; !(await fresh(&#x27;users&#x27;, u))) return null;
   if (u) return { admin: false, central: u.unit === CENTRAL, units: codesOf(u.unit), name: u.name, userId: u.id, pic: u.pic || &#x27;&#x27; };
   return null;
 }
@@ -2988,14 +3071,16 @@ async function getArchive(env, who, id) {
 
 // ── Admin account (User ID + password, created with the master ADMIN_KEY) ──
 async function adminSetup(env, req) {
-  if (req.key !== MASTER) return { ok: false, error: &#x27;Wrong admin key&#x27; };
+  const sl = await lockLeft(env, &#x27;setup&#x27;); if (sl) return { ok: false, error: lockMsg(sl) };
+  if (req.key !== MASTER) { const m = await failed(env, &#x27;setup&#x27;); return { ok: false, error: m ? lockMsg(m) : &#x27;Wrong admin key&#x27; }; }
+  await cleared(env, &#x27;setup&#x27;);
   const id = cleanId(req.userId) || &#x27;rashedul.islam&#x27;, pw = String(req.password || &#x27;&#x27;);
   if (id.length &lt; 3) return { ok: false, error: &#x27;Admin User ID must be at least 3 characters&#x27; };
   if (pw.length &lt; 6) return { ok: false, error: &#x27;Admin password must be at least 6 characters&#x27; };
   const tok = uid();
   await env.DB.batch([   // one admin account; setting it again replaces the old one
     env.DB.prepare(&#x27;DELETE FROM admins&#x27;),
-    env.DB.prepare(&#x27;INSERT INTO admins (id, hash, token, created) VALUES (?, ?, ?, ?)&#x27;).bind(id, await hashPw(&#x27;admin|&#x27; + id, pw), tok, Date.now()),
+    env.DB.prepare(&#x27;INSERT INTO admins (id, hash, token, created, token_at) VALUES (?, ?, ?, ?, ?)&#x27;).bind(id, await hashPw(&#x27;admin|&#x27; + id, pw), tok, Date.now(), Date.now()),
   ]);
   return { ok: true, token: tok, adminId: id };
 }
@@ -3005,9 +3090,13 @@ async function adminLogin(env, req) {
                        : await env.DB.prepare(&#x27;SELECT * FROM admins LIMIT 1&#x27;).first();
   if (!a) return { ok: false, error: &#x27;No admin account yet. Use First-time setup.&#x27; };
   const id = a.id;
-  if (a.hash !== (await hashPw(&#x27;admin|&#x27; + id, String(req.password || &#x27;&#x27;)))) return { ok: false, error: &#x27;Wrong admin password&#x27; };
+  const al = await lockLeft(env, &#x27;admin&#x27;); if (al) return { ok: false, error: lockMsg(al) };
+  const chk = await checkPw(a.hash, &#x27;admin|&#x27; + id, String(req.password || &#x27;&#x27;));
+  if (!chk.ok) { const m = await failed(env, &#x27;admin&#x27;); return { ok: false, error: m ? lockMsg(m) : &#x27;Wrong admin password&#x27; }; }
+  await cleared(env, &#x27;admin&#x27;);
   const tok = a.token || uid();
-  await env.DB.prepare(&#x27;UPDATE admins SET token = ?, last_login = ? WHERE id = ?&#x27;).bind(tok, Date.now(), id).run();
+  await env.DB.prepare(&#x27;UPDATE admins SET token = ?, token_at = ?, last_login = ?&#x27; + (chk.old ? &#x27;, hash = ?&#x27; : &#x27;&#x27;) + &#x27; WHERE id = ?&#x27;)
+    .bind(...[tok, Date.now(), Date.now()].concat(chk.old ? [await hashPw(&#x27;admin|&#x27; + id, String(req.password || &#x27;&#x27;))] : [], [id])).run();
   return { ok: true, token: tok, adminId: id, pic: a.pic || &#x27;&#x27; };
 }
 async function adminChange(env, req) {
@@ -3018,7 +3107,7 @@ async function adminChange(env, req) {
   const tok = uid();
   await env.DB.batch([
     env.DB.prepare(&#x27;DELETE FROM admins&#x27;),
-    env.DB.prepare(&#x27;INSERT INTO admins (id, hash, token, created, pic) VALUES (?, ?, ?, ?, ?)&#x27;).bind(id, await hashPw(&#x27;admin|&#x27; + id, pw), tok, Date.now(), old ? old.pic : &#x27;&#x27;),
+    env.DB.prepare(&#x27;INSERT INTO admins (id, hash, token, created, pic, token_at) VALUES (?, ?, ?, ?, ?, ?)&#x27;).bind(id, await hashPw(&#x27;admin|&#x27; + id, pw), tok, Date.now(), old ? old.pic : &#x27;&#x27;, Date.now()),
   ]);
   return { ok: true, token: tok, adminId: id };
 }
@@ -3031,14 +3120,15 @@ async function resetPw(env, id) {
   const temp = String(Math.floor(100000 + Math.random() * 900000));
   const st = (u.status === &#x27;blocked&#x27; || u.status === &#x27;rejected&#x27;) ? &#x27;approved&#x27; : u.status;
   await env.DB.prepare(&#x27;UPDATE users SET hash = ?, token = NULL, must_change = 1, status = ? WHERE id = ?&#x27;).bind(await hashPw(id, temp), st, id).run();
+  await cleared(env, &#x27;u:&#x27; + id);
   return { ok: true, temp };
 }
 async function changePw(env, id, oldPw, newPw) {
   newPw = String(newPw || &#x27;&#x27;);
-  if (newPw.length &lt; 4) return { ok: false, error: &#x27;New password must be at least 4 characters&#x27; };
+  if (newPw.length &lt; 6) return { ok: false, error: &#x27;New password must be at least 6 characters&#x27; };
   const u = await env.DB.prepare(&#x27;SELECT hash FROM users WHERE id = ?&#x27;).bind(id).first();
   if (!u) return { ok: false, error: &#x27;User not found&#x27; };
-  if (u.hash !== (await hashPw(id, String(oldPw || &#x27;&#x27;)))) return { ok: false, error: &#x27;Current password is wrong&#x27; };
+  if (!(await checkPw(u.hash, id, String(oldPw || &#x27;&#x27;))).ok) return { ok: false, error: &#x27;Current password is wrong&#x27; };
   await env.DB.prepare(&#x27;UPDATE users SET hash = ?, must_change = 0 WHERE id = ?&#x27;).bind(await hashPw(id, newPw), id).run();
   return { ok: true };
 }
@@ -3225,7 +3315,7 @@ async function cleanPhotos(env) {
     <div id="rg-other-wrap" hidden><label for="rg-other">Full name</label><input id="rg-other" autocomplete="name"></div>
     <label for="rg-unit">Unit</label><select id="rg-unit"></select>
     <label for="rg-id">User ID (phone number or email)</label><input id="rg-id" autocomplete="username" inputmode="email">
-    <label for="rg-pw">Password</label><input id="rg-pw" type="password" autocomplete="new-password">
+    <label for="rg-pw">Password (6+ characters)</label><input id="rg-pw" type="password" autocomplete="new-password">
     <label for="rg-pw2">Password again</label><input id="rg-pw2" type="password" autocomplete="new-password">
     <label class="au-agree"><input type="checkbox" id="rg-agree"> I agree to the <a href="#" onclick="openTerms();return false">Terms &amp; Conditions</a></label>
     <button class="btn btn-primary btn-full" type="submit">Send request to admin</button>
@@ -3711,6 +3801,10 @@ function renderSummary() {
   }).join('');
 }
 
+function fmtShort(iso) {
+  var m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/); if (!m) return iso || '';
+  return Number(m[3]) + ' ' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][Number(m[2]) - 1];
+}
 function fiCard(f) {
   var today = new Date(); today.setHours(0,0,0,0);
   var db = '';
@@ -3719,9 +3813,7 @@ function fiCard(f) {
     var diff = Math.ceil((d - today) / 86400000);
     if (diff < 0)       db = '<span class="date-badge date-over">Overdue ' + Math.abs(diff) + 'd</span>';
     else if (diff <= 7) db = '<span class="date-badge date-warn">' + (diff === 0 ? 'Due today' : diff + 'd left') + '</span>';
-    else                db = '<span class="date-badge date-ok">' + f.target + '</span>';
-  } else if (f.target && f.status === 'Solved') {
-    db = '<span class="date-badge date-ok">&#10003; Solved</span>';
+    else                db = '<span class="date-badge date-due">Due ' + fmtShort(f.target) + '</span>';
   }
   var ph = getPhotos(f);
   var thumb = ph.length
@@ -3742,9 +3834,9 @@ function fiCard(f) {
       '</div>' +
       '<div class="fi-desc">' + esc(f.desc) + '</div>' +
       '<div class="fi-sub">' +
-        '&#128205; ' + esc(f.area) + (f.location ? ' &mdash; ' + esc(f.location) : '') +
-        ' &nbsp;&#183;&nbsp; <span class="badge ' + rc(f.rating) + '">' + (f.rating || 'NC') + '</span>' +
-        ' &nbsp;&#183;&nbsp; <span class="badge ' + sc(f.status) + '">' + f.status + '</span>' +
+        ((f.area || f.location) ? '<span class="fi-where">&#128205; ' + esc([f.area, f.location].filter(Boolean).join(' · ')) + '</span>' : '') +
+        '<span class="fi-tags"><span class="badge ' + rc(f.rating) + '">' + (f.rating || 'NC') + '</span>' +
+        '<span class="badge ' + sc(f.status) + '">' + (f.status === 'Solved' ? '&#10003; ' : '') + f.status + '</span></span>' +
       '</div>' +
     '</div>' +
     '<div class="fi-right">' + db +
@@ -4749,7 +4841,8 @@ function updateBkBanner() {
   var el = document.getElementById('bk-banner'); if (!el) return;
   var last = 0; try { last = parseInt(localStorage.getItem('hird_lastbackup') || '0', 10); } catch (e) {}
   var days = last ? Math.floor((Date.now() - last) / 86400000) : 999;
-  var show = findings.length >= 3 && days >= 7;
+  var later = 0; try { later = parseInt(localStorage.getItem('hird_bklater') || '0', 10); } catch (e) {}
+  var show = findings.length >= 3 && days >= 7 && Date.now() - later > 3 * 86400000;
   el.style.display = show ? 'flex' : 'none';
   if (show) document.getElementById('bk-text').textContent = last ? ('Last backup was ' + days + ' days ago.') : 'You have not taken a backup yet.';
 }
@@ -5361,7 +5454,7 @@ async function doRegister(e) {
   var id = document.getElementById('rg-id').value.trim(), pw = document.getElementById('rg-pw').value, pw2 = document.getElementById('rg-pw2').value;
   if (!name || !unit) return authErr('Select your name and unit.');
   if (id.length < 3) return authErr('Write a User ID (your phone number or email).');
-  if (pw.length < 4) return authErr('Password must be at least 4 characters.');
+  if (pw.length < 6) return authErr('Password must be at least 6 characters.');
   if (pw !== pw2) return authErr('The two passwords are not the same.');
   var btn = e.submitter || document.querySelector('#au-register button[type=submit]'); btn.disabled = true;
   try {
@@ -5695,7 +5788,7 @@ function buildSettings() {
   grp('HELP'); put(rowBy('System check'));
   grp('ADMIN', 'sp-admin-g'); put(rowBy('Cloud sync')); put(document.getElementById('users-sec'));
   var b = document.createElement('div');
-  b.innerHTML = '<button class="sp-btn" id="sp-out" onclick="spOut()">Log out</button><p class="sp-ver" id="sp-ver" onclick="spVer()">Audit Management · version 40</p>';
+  b.innerHTML = '<button class="sp-btn" id="sp-out" onclick="spOut()">Log out</button><p class="sp-ver" id="sp-ver" onclick="spVer()">Audit Management · version 42</p>';
   wrap.appendChild(b);
   // anything left (safety) goes at the end
   [].slice.call(body.children).forEach(function (n) { if (n !== wrap) wrap.insertBefore(n, b); });
@@ -6139,7 +6232,7 @@ function openPw(msg) {
 async function doChangePw(e) {
   if (e) e.preventDefault();
   var o = document.getElementById('pw-old').value, n = document.getElementById('pw-new').value, n2 = document.getElementById('pw-new2').value;
-  if (n.length < 4) { toast('New password must be at least 4 characters.', 'err'); return; }
+  if (n.length < 6) { toast('New password must be at least 6 characters.', 'err'); return; }
   if (n !== n2) { toast('The two new passwords are not the same.', 'err'); return; }
   try { await cloudCall({ action: 'changePw', oldPassword: o, newPassword: n }); closeM('pw-modal'); toast('Password changed.', 'ok'); }
   catch (err) { toast(err.message, 'err'); }
@@ -6413,7 +6506,7 @@ fiCard = function (f) {
   var over = f.target && f.status !== 'Solved' && f.target < today;
   var rc2 = { Critical: '#d32f2f', Major: '#e86f00', Minor: '#b98c00', Observation: '#1e6fd9' }[f.rating] || 'var(--a-mut)';
   var stc = f.status === 'Solved' ? 's' : f.status === 'In Progress' ? 'i' : 'p';
-  var tgt = f.status === 'Solved' ? (f.closedOn ? 'Closed ' + f.closedOn.slice(5) : 'Closed') : (f.target ? (over ? 'Overdue ' + f.target.slice(5) : f.target) : '—');
+  var tgt = f.status === 'Solved' ? (f.closedOn ? 'Closed ' + fmtShort(f.closedOn) : 'Closed') : (f.target ? (over ? 'Overdue · ' + fmtShort(f.target) : fmtShort(f.target)) : '—');
   return '<div class="fi frow r-' + (f.rating || '') + (editId === f.id ? ' sel' : '') + '" onclick="editFinding(' + f.id + ')">' +
     (ph.length ? '<img class="fr-ph" src="' + ph[0] + '" alt="">' : '<span class="fr-ph"></span>') +
     '<span class="fr-no">F-' + String(f.num).padStart(3, '0') + '</span>' +
@@ -7218,6 +7311,68 @@ Object.assign(BN, {
   'Show them': 'দেখান', 'Show all': 'সব দেখান', 'Call': 'কল', 'I agree': 'আমি রাজি'
 });
 try { applyLang(); } catch (e) {}
+Object.assign(BN, {"Internal Audit": "ইন্টারনাল অডিট", "Select your name in Settings": "সেটিংসে আপনার নাম বাছুন", "— Select Category —": "— ক্যাটাগরি বাছুন —", "— Choose unit to audit —": "— কোন ইউনিট অডিট করবেন —", "Select your name to start": "শুরু করতে আপনার নাম বাছুন", "Open Settings": "সেটিংস খুলুন", "Total": "মোট", "Open": "খোলা", "All": "সব", "In progress": "চলমান", "Filters": "ফিল্টার", "All Statuses": "সব স্ট্যাটাস", "All statuses": "সব স্ট্যাটাস", "All Ratings": "সব রেটিং", "My unit only": "শুধু আমার ইউনিট", "All (exported or not)": "সব (এক্সপোর্ট হোক বা না হোক)", "Not exported yet": "এখনো এক্সপোর্ট হয়নি", "Newest first": "নতুনগুলো আগে", "Oldest first": "পুরনোগুলো আগে", "By severity": "গুরুত্ব অনুযায়ী", "By target date": "টার্গেট তারিখ অনুযায়ী", "By status": "স্ট্যাটাস অনুযায়ী", "Welcome! Start in 3 steps": "স্বাগতম! ৩ ধাপে শুরু করুন", "This list fills up as you add findings.": "ফাইন্ডিং যোগ করলে এই তালিকা ভরে উঠবে।", "Choose your name": "আপনার নাম বাছুন", "Your unit and designation fill in by themselves.": "ইউনিট ও পদবি নিজে থেকেই বসে যাবে।", "Choose": "বাছুন", "Add a finding": "ফাইন্ডিং যোগ করুন", "Take a photo, write what you found, pick the rating.": "ছবি তুলুন, কী পেলেন লিখুন, রেটিং দিন।", "+ New": "+ নতুন", "End the audit": "অডিট শেষ করুন", "Menu → End audit & export Excel gives the report.": "মেনু → অডিট শেষ ও Excel এক্সপোর্ট থেকে রিপোর্ট পাবেন।", "New here? Watch the": "নতুন? দেখে নিন", "(1 minute).": "(১ মিনিট)।", "total findings": "টি ফাইন্ডিং", "All Rights Reserved © 2026 Rashedul Islam": "সর্বস্বত্ব সংরক্ষিত © ২০২৬ রাশেদুল ইসলাম", "— Select Auditor (remembered for all findings) —": "— অডিটর বাছুন (সব ফাইন্ডিংয়ে মনে থাকবে) —", "Fix spelling & grammar": "বানান ও ব্যাকরণ ঠিক করুন", "Professional audit style": "প্রফেশনাল অডিট ভাষায়", "Bangla / Banglish → English": "বাংলা / বাংলিশ → ইংরেজি", "Make shorter": "ছোট করুন", "back": "ফিরে যান", "Audit Management: take photos, record findings, follow them up and get the Excel report — on your phone or PC.": "অডিট ম্যানেজমেন্ট: ছবি তুলুন, ফাইন্ডিং লিখুন, ফলো-আপ করুন আর Excel রিপোর্ট নিন — ফোনে বা পিসিতে।", "▶ App tour": "▶ অ্যাপ ট্যুর", "📞 Contact admin": "📞 অ্যাডমিনের সাথে যোগাযোগ", "Your name": "আপনার নাম", "— Select your name —": "— আপনার নাম বাছুন —", "Other (new auditor)": "অন্য (নতুন অডিটর)", "— Select unit —": "— ইউনিট বাছুন —", "Central (All units)": "সেন্ট্রাল (সব ইউনিট)", "User ID (phone number or email)": "ইউজার আইডি (ফোন নম্বর বা ইমেইল)", "Password (6+ characters)": "পাসওয়ার্ড (৬+ অক্ষর)", "Password again": "আবার পাসওয়ার্ড", "I agree to the": "আমি রাজি আছি", "Send request to admin": "অ্যাডমিনকে অনুরোধ পাঠান", "The admin will approve your ID. Then log in once and the app is ready.": "অ্যাডমিন আপনার আইডি অনুমোদন দেবেন। তারপর একবার লগ ইন করলেই অ্যাপ তৈরি।", "Admin login": "অ্যাডমিন লগ ইন", "Use offline on this phone only": "শুধু এই ফোনে অফলাইনে ব্যবহার করুন", "Search findings...": "ফাইন্ডিং খুঁজুন...", "You have not taken a backup yet.": "এখনো কোনো ব্যাকআপ নেননি।", "Take a backup so your findings are safe.": "ফাইন্ডিং নিরাপদ রাখতে ব্যাকআপ নিন।", "Later": "পরে", "● NEW": "● নতুন", "✓ Solved": "✓ সমাধান হয়েছে", "☑ Select": "☑ বাছাই", "This phone only": "শুধু এই ফোন", "HELP": "সাহায্য", "Log in / Register": "লগ ইন / রেজিস্টার", "Drag & drop": "টেনে আনুন", "photos here": "ছবি এখানে", "or use the buttons below": "অথবা নিচের বোতাম ব্যবহার করুন", "📷 Take Photo": "📷 ছবি তুলুন", "💾 Upload Image": "💾 ছবি আপলোড", "⚡ Templates": "⚡ টেমপ্লেট", "(tap again to clear)": "(মুছতে আবার চাপুন)", "+7 days": "+৭ দিন", "+15 days": "+১৫ দিন", "+30 days": "+৩০ দিন", "+60 days": "+৬০ দিন", "Clear": "মুছুন", "e.g. Warehouse, Sewing": "যেমন: Warehouse, Sewing", "e.g. Building 2, Floor 3, near Gate 1": "যেমন: Building 2, Floor 3, Gate 1 এর কাছে", "Describe the audit finding in detail...": "অডিট ফাইন্ডিং বিস্তারিত লিখুন...", "What is the root cause?": "মূল কারণ কী?", "Actions to be taken...": "কী ব্যবস্থা নেওয়া হবে...", "Name and designation": "নাম ও পদবি", "Optional notes...": "ঐচ্ছিক নোট...", "History": "ইতিহাস", "No history yet. Changes are recorded from now on.": "এখনো কোনো ইতিহাস নেই। এখন থেকে পরিবর্তন রেকর্ড হবে।", "Auditor": "অডিটর", "Date": "তারিখ", "Area / Location": "এলাকা / লোকেশন", "Category": "ক্যাটাগরি", "Rating": "রেটিং", "Responsible": "দায়িত্বপ্রাপ্ত", "Target": "টার্গেট", "Saved Audits (this device)": "সংরক্ষিত অডিট (এই ডিভাইস)", "📂 Choose folder": "📂 ফোল্ডার বাছুন", "No folder chosen. Files go to Downloads.": "কোনো ফোল্ডার বাছা হয়নি। ফাইল Downloads এ যাবে।", "No saved audits yet": "এখনো কোনো সংরক্ষিত অডিট নেই", "When an audit is finished, open": "অডিট শেষ হলে খুলুন", "and tap": "এবং চাপুন", "End Audit & Save": "অডিট শেষ ও সংরক্ষণ", ". The Excel goes to your folder, a copy stays here, and the findings are cleared.": "। Excel আপনার ফোল্ডারে যাবে, একটি কপি এখানে থাকবে, আর ফাইন্ডিং তালিকা খালি হবে।", "Back": "পেছনে", "Add profile photo": "প্রোফাইল ছবি যোগ করুন", "APP": "অ্যাপ", "Easier on the eyes at night": "রাতে চোখের জন্য আরামদায়ক", "Light": "লাইট", "Dark": "ডার্ক", "PC view has a side menu and a findings table": "পিসি ভিউতে পাশে মেনু ও ফাইন্ডিং টেবিল থাকে", "Auto": "অটো", "PC": "পিসি", "Mobile": "মোবাইল", "App labels (Excel stays English)": "অ্যাপের ভাষা (Excel ইংরেজিই থাকবে)", "PIN lock": "পিন লক", "PIN is OFF": "পিন বন্ধ", "Set / change PIN": "পিন সেট / পরিবর্তন", "PIN keeps casual users out of the app. It does not encrypt data, so keep backups private.": "পিন অন্যদের অ্যাপে ঢুকতে বাধা দেয়। এটি ডেটা এনক্রিপ্ট করে না, তাই ব্যাকআপ গোপন রাখুন।", "WRITING": "লেখা", "Use the 🎤 button inside text boxes (Chrome, needs internet)": "লেখার ঘরে 🎤 বোতাম ব্যবহার করুন (Chrome, ইন্টারনেট লাগবে)", "✨ AI correction": "✨ AI সংশোধন", "No key saved yet": "এখনো কোনো কী সংরক্ষিত নেই", "Responsible persons (your unit)": "দায়িত্বপ্রাপ্ত ব্যক্তি (আপনার ইউনিট)", "Each auditor adds the people of their own unit, one per line, e.g.": "প্রত্যেক অডিটর নিজের ইউনিটের লোকদের নাম দেবেন, প্রতি লাইনে একজন, যেমন", ". Only your unit's names are suggested. Optional.": "। শুধু আপনার ইউনিটের নামই দেখাবে। ঐচ্ছিক।", "Save list": "তালিকা সংরক্ষণ", "FILES": "ফাইল", "📂 Save folder (PC)": "📂 সেভ ফোল্ডার (পিসি)", "Backup & Restore": "ব্যাকআপ ও রিস্টোর", "⬇ Backup now": "⬇ এখনই ব্যাকআপ", "⬆ Restore": "⬆ রিস্টোর", "System check": "সিস্টেম চেক", "Tests camera, voice, AI key, cloud, offline and storage on this phone.": "এই ফোনে ক্যামেরা, ভয়েস, AI কী, সার্ভার, অফলাইন ও স্টোরেজ পরীক্ষা করে।", "Run check": "চেক করুন", "Paste one API key (Claude or ChatGPT)": "একটি API কী পেস্ট করুন (Claude বা ChatGPT)", "Model (optional)": "মডেল (ঐচ্ছিক)", "🚨 Instant report": "🚨 জরুরি রিপোর্ট", "For something that needs attention now. It is saved in": "এখনই নজর দরকার এমন বিষয়ের জন্য। এটি সংরক্ষিত হবে", "and sent on WhatsApp or Email. Unit:": "এবং WhatsApp বা ইমেইলে যাবে। ইউনিট:", "📷 Take photo": "📷 ছবি তুলুন", "Upload": "আপলোড", "Also add it to the findings list (Critical)": "ফাইন্ডিং তালিকাতেও যোগ করুন (Critical)", "Save & send on WhatsApp": "সংরক্ষণ ও WhatsApp এ পাঠান", "What is happening? (e.g. fight between two workers at Line 5)": "কী ঘটছে? (যেমন: Line 5 এ দুই শ্রমিকের মধ্যে ঝগড়া)", "Where? (floor, line, area)": "কোথায়? (ফ্লোর, লাইন, এলাকা)", "Admin · HR & Compliance": "অ্যাডমিন · এইচআর ও কমপ্লায়েন্স", "📞 Call": "📞 কল", "For a new ID, a forgotten password, or any problem with the app.": "নতুন আইডি, পাসওয়ার্ড ভুলে গেলে বা অ্যাপের যেকোনো সমস্যায়।", "This app is only for internal audits of Hirdaramani Bangladesh units (Kenpark & Regency). Use it for company work only.": "এই অ্যাপ শুধু হিরদারামানি বাংলাদেশের ইউনিটগুলোর (Kenpark ও Regency) ইন্টারনাল অডিটের জন্য। শুধু অফিসের কাজে ব্যবহার করুন।", "Your User ID and password are personal. Do not share them. Everything done with your ID is your responsibility.": "আপনার ইউজার আইডি ও পাসওয়ার্ড ব্যক্তিগত। কাউকে দেবেন না। আপনার আইডি দিয়ে যা করা হবে তার দায় আপনার।", "Findings, photos and reports are confidential company information. Do not share them outside the company without permission.": "ফাইন্ডিং, ছবি ও রিপোর্ট কোম্পানির গোপন তথ্য। অনুমতি ছাড়া কোম্পানির বাইরে দেবেন না।", "Take photos of the workplace issue, not of people. If a person must be in a photo, avoid showing their face.": "কর্মস্থলের সমস্যার ছবি তুলুন, মানুষের নয়। কেউ ছবিতে থাকলে মুখ না দেখানোর চেষ্টা করুন।", "Write findings honestly and correctly. Do not delete or change another auditor's work without reason.": "ফাইন্ডিং সৎভাবে ও সঠিকভাবে লিখুন। কারণ ছাড়া অন্য অডিটরের কাজ মুছবেন বা বদলাবেন না।", "Data is stored on the company's private server, managed by the admin. The admin can see all units, and can approve, block or remove any user or device.": "ডেটা অ্যাডমিন পরিচালিত কোম্পানির নিজস্ব সার্ভারে থাকে। অ্যাডমিন সব ইউনিট দেখতে পারেন এবং যেকোনো ইউজার বা ডিভাইস অনুমোদন, ব্লক বা বাদ দিতে পারেন।", "The admin can see which devices use your ID and when they were last used, to keep the app safe.": "অ্যাপ নিরাপদ রাখতে অ্যাডমিন দেখতে পারেন কোন ডিভাইসে আপনার আইডি চলছে এবং শেষ কবে ব্যবহার হয়েছে।", "If you leave the company or lose your phone, tell the admin at once so your access can be removed.": "কোম্পানি ছাড়লে বা ফোন হারালে সাথে সাথে অ্যাডমিনকে জানান, যাতে আপনার অ্যাক্সেস বন্ধ করা যায়।", "By registering you agree to these terms. All Rights Reserved © 2026 Rashedul Islam": "রেজিস্টার করলে আপনি এই শর্তগুলোতে রাজি। সর্বস্বত্ব সংরক্ষিত © ২০২৬ রাশেদুল ইসলাম", "⚡ Quick Templates": "⚡ দ্রুত টেমপ্লেট", "Save current form as a template": "এই ফর্মটি টেমপ্লেট হিসেবে রাখুন", "Search templates (fire, guard, pathway...)": "টেমপ্লেট খুঁজুন (fire, guard, pathway...)", "Template name (optional)": "টেমপ্লেটের নাম (ঐচ্ছিক)", "✔ End audit & export": "✔ অডিট শেষ ও এক্সপোর্ট", "Audit date from": "অডিট শুরুর তারিখ", "Audit date to": "অডিট শেষের তারিখ", "The Excel report is made only when the audit is ended. Choose the unit and dates of this audit.": "অডিট শেষ করলেই Excel রিপোর্ট তৈরি হয়। এই অডিটের ইউনিট ও তারিখ বাছুন।"});
+Object.assign(BN, {'finding is past the target date.':'টি ফাইন্ডিংয়ের টার্গেট তারিখ পার হয়ে গেছে।','findings are past the target date.':'টি ফাইন্ডিংয়ের টার্গেট তারিখ পার হয়ে গেছে।',
+'Set the key once — it works for every ✨ button in the app. Claude keys start with':'একবার কী দিলেই অ্যাপের সব ✨ বোতামে কাজ করবে। Claude কী শুরু হয়',
+', anything else is treated as ChatGPT. Needs internet. The text you correct is sent to the provider you choose.':' দিয়ে, অন্য সব ChatGPT ধরা হবে। ইন্টারনেট লাগবে। সংশোধনের লেখা আপনার বাছাই করা সেবায় পাঠানো হয়।',
+'✔ End audit & export Excel':'✔ অডিট শেষ ও Excel এক্সপোর্ট','English':'English'});
+var BN_RX = [
+  [/^(\d+) findings? (?:is|are) past the target date\.$/, function (m) { return m[1] + 'টি ফাইন্ডিংয়ের টার্গেট তারিখ পার হয়ে গেছে।'; }],
+  [/^Overdue (\d+)d$/, function (m) { return m[1] + ' দিন দেরি'; }],
+  [/^(\d+)d left$/, function (m) { return m[1] + ' দিন বাকি'; }],
+  [/^Due today$/, function () { return 'আজই শেষ দিন'; }],
+  [/^Due (.+)$/, function (m) { return 'শেষ তারিখ ' + m[1]; }],
+  [/^(\d+) findings? in this audit$/, function (m) { return 'এই অডিটে ' + m[1] + 'টি ফাইন্ডিং'; }],
+  [/^(\d+) \/ (\d+) photos · tap a photo to mark it up$/, function (m) { return m[1] + ' / ' + m[2] + ' ছবি · দাগ দিতে ছবিতে চাপুন'; }],
+  [/^(\d+) saved$/, function (m) { return m[1] + 'টি সংরক্ষিত'; }],
+  [/^(\d+) findings? · about (.+) MB used$/, function (m) { return m[1] + 'টি ফাইন্ডিং · প্রায় ' + m[2] + ' MB ব্যবহৃত'; }],
+  [/^of findings closed \((\d+) of (\d+)\)$/, function (m) { return 'ফাইন্ডিং বন্ধ হয়েছে (' + m[2] + 'টির মধ্যে ' + m[1] + 'টি)'; }],
+  [/^Last backup was (\d+) days ago\.$/, function (m) { return 'শেষ ব্যাকআপ ' + m[1] + ' দিন আগে।'; }],
+  [/^Edit (F-\d+)$/, function (m) { return m[1] + ' এডিট'; }],
+  [/^For: (.+)$/, function (m) { return 'ইউনিট: ' + m[1]; }],
+  [/^Audit Management · version (\d+)$/, function (m) { return 'অডিট ম্যানেজমেন্ট · ভার্সন ' + m[1]; }]
+];
+(function () {
+  var _al2 = applyLang;
+  applyLang = function () {
+    _al2();
+    var tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = tw.nextNode())) {
+      var p = n.parentNode; if (!p || /^(SCRIPT|STYLE|TEXTAREA|OPTION)$/.test(p.nodeName) || n._key !== undefined) continue;
+      if (n._rx === undefined) { if (!/[A-Za-z]/.test(n.nodeValue)) continue; }
+      var src = n._rx !== undefined ? n._rx : n.nodeValue, t = src.trim(), hit = null;
+      for (var i = 0; i < BN_RX.length && !hit; i++) { var m = t.match(BN_RX[i][0]); if (m) hit = src.replace(t, BN_RX[i][1](m)); }
+      if (!hit) continue;
+      n._rx = src; var v = LANG === 'bn' ? hit : src; if (n.nodeValue !== v) n.nodeValue = v;
+    }
+  };
+})();
+try { applyLang(); } catch (e) {}
+// v42: full Bangla — placeholders, menu options, and screens opened later
+(function () {
+  var _al = applyLang;
+  applyLang = function () {
+    _al();
+    document.querySelectorAll('option').forEach(function (o) {
+      if (o._key === undefined) { var t = o.textContent.trim(); if (!t || BN[t] === undefined) return; if (!o.hasAttribute('value')) o.setAttribute('value', o.textContent); o._key = t; o._orig = o.textContent; }
+      var v = LANG === 'bn' ? BN[o._key] : o._orig; if (o.textContent !== v) o.textContent = v;
+    });
+    document.querySelectorAll('[placeholder],[title],[aria-label]').forEach(function (el) {
+      ['placeholder', 'title', 'aria-label'].forEach(function (at) {
+        var k = '_l_' + at; if (!el.hasAttribute(at)) return;
+        if (el[k] === undefined) { var t = el.getAttribute(at).trim(); if (BN[t] === undefined) return; el[k] = t; }
+        var v = LANG === 'bn' ? BN[el[k]] : el[k]; if (el.getAttribute(at) !== v) el.setAttribute(at, v);
+      });
+    });
+  };
+  var busy = false, q = false;
+  try {
+    new MutationObserver(function () {
+      if (LANG !== 'bn' || busy || q) return; q = true;
+      requestAnimationFrame(function () { q = false; busy = true; try { applyLang(); } catch (e) {} busy = false; });
+    }).observe(document.body, { childList: true, subtree: true, characterData: false });
+  } catch (e) {}
+})();
 
 function initV29() {
   // the plain app link opens the login / register page directly
@@ -7616,6 +7771,32 @@ TV_VOICE = 'off'; try { lsSet('hird_tvvoice', 'off'); } catch (e) {}
 TOUR_SILENT_MS.forEach(function (ms, i) { TOUR_CAPS[i][2] = ms; TOUR_DUR0[i] = ms; TOUR_ORIG37[i] = ms; });
 tvSetVoice = function () { TV_VOICE = 'off'; };
 tvSpeak = function () {};
+
+// ═══ v41 design: filters folded on phones, getting-started guide, backup reminder can wait ═══
+function bkLater() { try { localStorage.setItem('hird_bklater', String(Date.now())); } catch (e) {} updateBkBanner(); }
+function paintFilterCount() {
+  var n = 0, v = function (id) { var el = document.getElementById(id); return el ? el.value : ''; };
+  if (v('flt-status')) n++; if (v('flt-rating')) n++; if (v('flt-scope') === 'all') n++; if (v('flt-exp')) n++; if (v('flt-sort') && v('flt-sort') !== 'new') n++;
+  var b = document.getElementById('flt-n'); if (b) { b.hidden = !n; b.textContent = n; }
+}
+function gettingStarted() {
+  var named = !!globalAuditor, has = findings.length > 0;
+  var step = function (done, n, t, d, btn) { return '<div class="gs-step' + (done ? ' done' : '') + '"><span class="gs-n">' + (done ? '&#10004;' : n) + '</span><div><b>' + t + '</b><span>' + d + '</span></div>' + (btn || '') + '</div>'; };
+  return '<div class="gs-card"><h3>Welcome! Start in 3 steps</h3><p>This list fills up as you add findings.</p>' +
+    step(named, 1, 'Choose your name', 'Your unit and designation fill in by themselves.', named ? '' : '<button class="btn btn-outline btn-sm" onclick="openSettings()">Choose</button>') +
+    step(has, 2, 'Add a finding', 'Take a photo, write what you found, pick the rating.', '<button class="btn btn-primary btn-sm" onclick="showTab(\'entry\')">+ New</button>') +
+    step(false, 3, 'End the audit', 'Menu &rarr; End audit &amp; export Excel gives the report.', '') +
+    '<p style="margin:12px 0 0;font-size:12.5px;color:#6b717a">New here? Watch the <a href="#" onclick="openTour();return false">App tour</a> (1 minute).</p></div>';
+}
+var _ra41 = renderAll;
+renderAll = function () {
+  _ra41();
+  try {
+    paintFilterCount();
+    var el = document.getElementById('full-list');
+    if (el && !findings.length && !(document.getElementById('srch') || {}).value) el.innerHTML = gettingStarted();
+  } catch (e) {}
+};
 function initV33() {
   [].forEach.call(document.querySelectorAll('#tv-vc button'), function (b) {
     b.addEventListener('click', function () { tvSetVoice(b.getAttribute('data-v')); });
@@ -7635,11 +7816,6 @@ initV33();
 
 
 
-</script>
-<script>
-if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
-  window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
-}
 </script>
 </body>
 </html>
